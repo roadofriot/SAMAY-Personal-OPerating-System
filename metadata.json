@@ -1,0 +1,11 @@
+{
+  "name": "SAMAY — Personal AI Operating System",
+  "description": "Modular personal AI operating system with adaptive voice conversation, multi-agent harness orchestration, grounded research, layered memory, portable skills, MCP tool hub, and automation.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

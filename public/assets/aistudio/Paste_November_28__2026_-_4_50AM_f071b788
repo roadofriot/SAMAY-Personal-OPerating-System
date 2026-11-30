@@ -1,0 +1,2736 @@
+# **Project SAMAY — The Personal AI Operating System**
+
+**Beyond a chatbot. Build an AI agent that lives across your devices, understands your context, speaks naturally, researches, codes, controls tools, and works proactively.**
+
+What you're describing isn't just an AI assistant. You're describing a **personal AI operating system / agentic AI platform** — a combination of Jarvis, Siri, Claude, Cursor, Gemini, Copilot, OpenClaw, and a personal automation engine.
+
+**My recommendation: Build SAMAY as a modular AI agent platform, not a single giant application.**
+
+It should have a central brain, multiple AI providers, persistent memory, voice, desktop control, mobile access, multi-agent orchestration, research capabilities, MCP integration, skills, automation, and a secure execution layer.
+
+[Browse thousands of Gradient Dashboard images for design inspiration | Dribbble](https://images.openai.com/static-rsc-4/b-Whhl6c-kNzFsGFC6gP6QwA6_N_bJSNjxvhBVdFnnigJpvAaPDPuV9WXLWc0xAKQKdpxxz6xuoDJrupZkidBNP_ZxMMe_hTAcjukbH381I1jyqKwgZD6HX5u1hlS0W30kQZgXLQo__WzDeIkRwwxPp1mpQRe8NX3X7HfRscKeQ?purpose=inline)
+
+**SAMAY Desktop**
+
+AI command center, coding, files, research, PC control
+
+[AI assistant motion mobile visual by Robin Holesinsky for rh.design on Dribbble](https://images.openai.com/static-rsc-4/uMAY6qRsVFhdTP5fiGzroPzH2aVnID2Eqqi0Z2PMEvtph10jDf--wkzh-KJNmtseOF1bt4sAoiA1bd0E9SjsCxG9S4B0YGkclDMygiu47hIFSXWe9t-GcnL6vFAxRTqJXOXTKITn-jqO61u6vKrMU2ELTuSMTAbdodxEmX-jnyM?purpose=inline)
+
+**SAMAY Mobile**
+
+Voice, chat, notifications, quick actions, remote control
+
+[Hierarchical Multi-Agent Workflow: Visual Tree-Based Agent Orchestration in Codex App - Deprecations - OpenAI Developer Community](https://images.openai.com/static-rsc-4/NKu8UsgMJPKMnquqWmu6ySrRButkVftvhdndH5Yz-i-UtBdfvjTPOzoUnZDEitLvZg3-8ziJKB_Oalq5PCT0z0T7hfPaBfLyMvqu6CdXMdsINcV3h2kKQCahN6VdQRd4atmbQhXmUlxoMZjpQmhaxUPnp8B2hccmSHgWJNNPIT0?purpose=inline)
+
+**SAMAY Agent Hub**
+
+Parallel agents, tools, tasks, workflows, delegation
+
+[Smart AI personal assistant UI app screen, artificial intelligence text to speech chatbot computer user interface, abstract colorful gradient voice support chat technology concept illustration](https://images.openai.com/static-rsc-4/qtuExI_WkBOovCIlnWbtV_1EJ7WnJTqakvQR-RFVZzlzNExZSbESQQJ3c8sGPg0DHHaFovU41Llokkwl7IQKZo2DN90A7I3_RzzmkW5VBMqeWquDmiHgV-Q7yacV7rhGXwDmJAagmRpmViU2o0r6To9ofsFolJLJOY06tv0DCDxwlW53ulhzuzi5KSQIgRSQ?purpose=inline)
+
+**SAMAY Live**
+
+Human-like conversations, voice, mood, ambient interaction
+
+The goal is to make SAMAY a system that can:
+
+- Talk naturally — not robotic, not unnecessarily formal.
+- Understand you — your projects, preferences, working style, context and intent.
+- Control your computers — within granted permissions.
+- Work on tasks — not just answer questions.
+- Research scientifically — literature, evidence, reports, analysis, citations.
+- Develop software — inspect repositories, plan, code, test, debug and review.
+- Run multiple agents — specialists working concurrently.
+- Stay available — 24/7 service where infrastructure permits.
+- Work across platforms — Linux, Windows, macOS, Android, iOS, web.
+- Adapt to your mood — supportive, focused, casual, serious, energetic, calm.
+
+# **1. What SAMAY should actually be**
+
+[Jarvis AI Assistant — A private AI command center for your desktop.](https://images.openai.com/static-rsc-4/ojIsg3SwoL7NiY4rFhwmEqSz6U9fp8cDFz_gyRRhXogD8edq0TI1DYblKU2WBh9cSHi0DwVQXA4yA8Oi0oyZZlt08rQBhm8kY7oTBRb1CS-O6aic2mxSc_E0wReIGn5Dk0Ga2rYEensajbiV_Q79aEkHuuW3pYQhJLz_06DpfUI?purpose=inline)
+
+[jarvis.institute](https://jarvis.institute/?utm_source=chatgpt.com)
+
+**SAMAY — System for Adaptive Multimodal AI and You**
+
+*One assistant. Every device. Multiple minds. One memory. Your own control.*
+
+I would design SAMAY around six interconnected layers:
+
+\#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).blue :is(rect,circle,ellipse,polygon,path):where(:not(.label \*)) {fill:#deefff;stroke:#9cc4fc}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).blue [fill="none"]\:where(:not(.label \*)) {fill:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).blue [stroke="none"]\:where(:not(.label \*)) {stroke:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).blue :where(text,.label,.nodeLabel) {fill:#2c67c5;color:#2c67c5}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).purple :is(rect,circle,ellipse,polygon,path):where(:not(.label \*)) {fill:#efe5fe;stroke:#c1a3f7}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).purple [fill="none"]\:where(:not(.label \*)) {fill:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).purple [stroke="none"]\:where(:not(.label \*)) {stroke:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).purple :where(text,.label,.nodeLabel) {fill:#4e2f88;color:#4e2f88}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).orange :is(rect,circle,ellipse,polygon,path):where(:not(.label \*)) {fill:#fee7db;stroke:#f6b48d}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).orange [fill="none"]\:where(:not(.label \*)) {fill:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).orange [stroke="none"]\:where(:not(.label \*)) {stroke:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).orange :where(text,.label,.nodeLabel) {fill:#87401d;color:#87401d}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).green :is(rect,circle,ellipse,polygon,path):where(:not(.label \*)) {fill:#daf4e4;stroke:#9dd8a5}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).green [fill="none"]\:where(:not(.label \*)) {fill:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).green [stroke="none"]\:where(:not(.label \*)) {stroke:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).green :where(text,.label,.nodeLabel) {fill:#2c6732;color:#2c6732}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).red :is(rect,circle,ellipse,polygon,path):where(:not(.label \*)) {fill:#fee1e0;stroke:#fc9592}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).red [fill="none"]\:where(:not(.label \*)) {fill:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).red [stroke="none"]\:where(:not(.label \*)) {stroke:none}#chatgpt-mermaid-\_r_1ei\_ :is(.node,.pele-node).red :where(text,.label,.nodeLabel) {fill:#911e1b;color:#911e1b}#chatgpt-mermaid-\_r_1ei\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1ei\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1ei\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1ei\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1ei\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1ei\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1ei\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1ei\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1ei\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1ei\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ei\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ei\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1ei\_ p{margin:0;}#chatgpt-mermaid-\_r_1ei\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1ei\_ .label text,#chatgpt-mermaid-\_r_1ei\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ .node rect,#chatgpt-mermaid-\_r_1ei\_ .node circle,#chatgpt-mermaid-\_r_1ei\_ .node ellipse,#chatgpt-mermaid-\_r_1ei\_ .node polygon,#chatgpt-mermaid-\_r_1ei\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .rough-node .label text,#chatgpt-mermaid-\_r_1ei\_ .node .label text,#chatgpt-mermaid-\_r_1ei\_ .image-shape .label,#chatgpt-mermaid-\_r_1ei\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1ei\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .rough-node .label,#chatgpt-mermaid-\_r_1ei\_ .node .label,#chatgpt-mermaid-\_r_1ei\_ .image-shape .label,#chatgpt-mermaid-\_r_1ei\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1ei\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1ei\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ei\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ei\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1ei\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1ei\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1ei\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1ei\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1ei\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1ei\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ei\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1ei\_ .icon-shape,#chatgpt-mermaid-\_r_1ei\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1ei\_ .icon-shape p,#chatgpt-mermaid-\_r_1ei\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1ei\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1ei\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1ei\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1ei\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1ei\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1ei\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1ei\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1ei\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1ei\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ei\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1ei\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ei\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1ei\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1ei\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1ei\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1ei\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .node rect,#chatgpt-mermaid-\_r_1ei\_ .node circle,#chatgpt-mermaid-\_r_1ei\_ .node ellipse,#chatgpt-mermaid-\_r_1ei\_ .node polygon,#chatgpt-mermaid-\_r_1ei\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1ei\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1ei\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1ei\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1ei\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ei\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}#chatgpt-mermaid-\_r_1ei\_ .teal rect{fill:rgb(15, 118, 110)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .teal polygon{fill:rgb(15, 118, 110)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .teal ellipse{fill:rgb(15, 118, 110)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .teal circle{fill:rgb(15, 118, 110)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .teal path{fill:rgb(15, 118, 110)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .teal tspan{fill:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .blue rect{fill:rgb(37, 99, 235)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .blue polygon{fill:rgb(37, 99, 235)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .blue ellipse{fill:rgb(37, 99, 235)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .blue circle{fill:rgb(37, 99, 235)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .blue path{fill:rgb(37, 99, 235)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .blue tspan{fill:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .purple rect{fill:rgb(124, 58, 237)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .purple polygon{fill:rgb(124, 58, 237)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .purple ellipse{fill:rgb(124, 58, 237)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .purple circle{fill:rgb(124, 58, 237)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .purple path{fill:rgb(124, 58, 237)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .purple tspan{fill:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .orange rect{fill:rgb(234, 88, 12)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .orange polygon{fill:rgb(234, 88, 12)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .orange ellipse{fill:rgb(234, 88, 12)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .orange circle{fill:rgb(234, 88, 12)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .orange path{fill:rgb(234, 88, 12)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .orange tspan{fill:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .green rect{fill:rgb(22, 163, 74)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .green polygon{fill:rgb(22, 163, 74)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .green ellipse{fill:rgb(22, 163, 74)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .green circle{fill:rgb(22, 163, 74)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .green path{fill:rgb(22, 163, 74)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .green tspan{fill:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .red rect{fill:rgb(220, 38, 38)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .red polygon{fill:rgb(220, 38, 38)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .red ellipse{fill:rgb(220, 38, 38)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .red circle{fill:rgb(220, 38, 38)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .red path{fill:rgb(220, 38, 38)!important;color:rgb(255, 255, 255)!important;}#chatgpt-mermaid-\_r_1ei\_ .red tspan{fill:rgb(255, 255, 255)!important;}Samay User InterfaceVoice and MultimodalInterfacePersonal Context and MemoryAgent Orchestration EngineSkills and MCP Tool EcosystemSecure Device ExecutionAI Models - Cloud and LocalResearch, Automation andBackground Jobs
+
+## **The 12 core systems**
+
+| System           | Purpose                                                    |
+| ---------------- | ---------------------------------------------------------- |
+| SAMAY Core       | Main conversational intelligence and identity              |
+| SAMAY Voice      | Listening, speaking, interruption and natural conversation |
+| SAMAY Brain      | Model selection, routing, reasoning and fallback           |
+| SAMAY Memory     | Short-term, long-term, episodic and project memory         |
+| SAMAY Agents     | Multi-agent collaboration and task orchestration           |
+| SAMAY Skills     | Reusable capabilities and procedures                       |
+| SAMAY MCP Hub    | Connect applications, services, tools and APIs             |
+| SAMAY Desktop    | PC control, application interaction, files and commands    |
+| SAMAY Mobile     | Android/iOS companion, voice, remote access                |
+| SAMAY Research   | Scientific, academic, web and document research            |
+| SAMAY Automation | Schedules, monitoring, background tasks and triggers       |
+| SAMAY Security   | Permissions, sandboxing, approvals, audit logs             |
+
+# **2. The technology stack I would choose**
+
+**Build a hybrid system: local-first infrastructure + cloud intelligence + local execution.**
+
+Do not force one AI model to do everything. Route tasks to the best available model or engine.
+
+## **Recommended architecture**
+
+| Layer                 | Technology                        | Why                                                           |
+| --------------------- | --------------------------------- | ------------------------------------------------------------- |
+| Desktop application   | Tauri 2                           | Lightweight desktop app                                       |
+| Desktop UI            | React + TypeScript                | Modern UI and ecosystem                                       |
+| Mobile                | Flutter                           | Android and iOS                                               |
+| Web interface         | React / Next.js                   | Browser access                                                |
+| Backend               | Python + FastAPI                  | Agent, AI and automation backend                              |
+| Agent orchestration   | LangGraph                         | Stateful, multi-step agent workflows                          |
+| Lightweight agent SDK | PydanticAI                        | Typed tools and structured outputs                            |
+| Model gateway         | OpenRouter                        | Many models through a unified API                             |
+| Google AI             | Gemini API                        | Search, multimodal and reasoning capabilities where available |
+| Local AI              | Ollama                            | Local model hosting                                           |
+| Local model engine    | llama.cpp                         | Efficient GGUF model inference                                |
+| Database              | PostgreSQL                        | Structured data                                               |
+| Vector memory         | pgvector                          | Embedding-based memory and retrieval                          |
+| Cache / jobs          | Redis                             | Queues, cache, coordination                                   |
+| Workflow persistence  | LangGraph checkpointing           | Resume interrupted workflows                                  |
+| MCP                   | Model Context Protocol            | External tools and integrations                               |
+| Voice                 | Whisper / faster-whisper + Kokoro | Speech recognition and speech generation                      |
+| Voice activity        | Silero VAD                        | Detect speech and interruptions                               |
+| Browser automation    | Playwright                        | Controlled web interactions                                   |
+| Desktop automation    | OS-specific adapters              | Keyboard, mouse, windows and screenshots                      |
+| File indexing         | Docling + OCR + embeddings        | Document understanding                                        |
+| Authentication        | Authentik / local secure auth     | Identity and access                                           |
+| Remote connectivity   | Tailscale                         | Private device networking                                     |
+| Observability         | Langfuse                          | Trace, debug and evaluate AI behavior                         |
+| Containers            | Docker                            | Isolated services and execution                               |
+
+Important: Keep the desktop agent, mobile agent and backend separate. If the desktop computer is off, the mobile companion should still be able to communicate with the backend, though PC-specific actions would be unavailable.
+
+# **3. The brain — model intelligence**
+
+SAMAY should never be tied to one provider.
+
+[What is an AI Gateway? Architecture, Features, and Why It Matters](https://images.openai.com/static-rsc-4/TkVTqwJzK3c9AHoXkdUX08xrFb8KB1dlIpHuFq9UN4GI54YrwRaRuEyLg6dWbl_Cs92R92ZjSLh_PsIXTVuTrNeAlMIsQ_EtQjZ8xecoVZfrTlV838lUrnvP_5kVGxco6TSu1W6O3vClcvJXCNfsatHpBQiGdyrNWVC8u2aPyMY?purpose=inline)
+
+[I Tested All Major AI Models of 2025. Here’s the Brutal Truth No One Tells You | by The Latency Gambler | Medium](https://images.openai.com/static-rsc-4/XYNIdTP54op90T7vw8pKJDflBNRN7c-oMT65OSnPvx2NtUaIERdSvfbTuKzCpBZojE2SK5cBgLQXn3hJdWZVv2Y8dbuNTMWvGVZ1NKuRZUgBadA9XSjHyqO538Hy67H6v0VVfkr8uZsODEjzj0B0bT4JNCsbJK7unrIrqDVGiqg?purpose=inline)
+
+[What Is Multi-Model Orchestration? A Complete Guide](https://images.openai.com/static-rsc-4/Fr4s7QESLusSNJuRbKLb0bwBFDFmlFjGxhpv6bp-vcdOH2uXddgg2jGUlPckhoVgQH4zGK40x5Hnd7KDq9YmFLZxI-WMiED0s74BAb7HwNszUspyB4OA_8MnTTUL2danD9zQJCIPSj-B47HAeGh4cLOPviqYW7Jo57jYtY2p4Jo?purpose=inline)
+
+10
+
+## **A. Model provider strategy**
+
+### **Cloud models**
+
+Use a unified model gateway with provider-specific fallbacks.
+
+| Provider         | Role                                                           |
+| ---------------- | -------------------------------------------------------------- |
+| OpenRouter       | Primary gateway to multiple models                             |
+| Google Gemini    | Multimodal, coding, research and large context where supported |
+| Anthropic Claude | Coding, long-context analysis and reasoning                    |
+| OpenAI           | Reasoning, coding, voice and multimodal tools where available  |
+| DeepSeek         | Coding and reasoning alternatives                              |
+| Mistral          | Efficient models and alternatives                              |
+| Qwen             | Coding, multilingual and local model options                   |
+| Groq             | Low latency, where model availability permits                  |
+| Together AI      | Alternative inference provider                                 |
+
+You mentioned Gemini 3.8 and 4, and the latest models generally. Do not hardcode guessed model names. SAMAY should dynamically refresh the model catalog and expose the actual available model IDs, capabilities, pricing, context windows and limits from each provider.
+
+Model availability, pricing and naming change frequently. Gemini versions and OpenRouter model IDs must be verified against the live catalog before configuration.
+
+### **OpenRouter integration**
+
+Recommended starting point for cloud models.
+
+- Website: [https://openrouter.ai/](https://openrouter.ai/?utm_source=chatgpt.com)
+- API documentation: [https://openrouter.ai/docs](https://openrouter.ai/docs?utm_source=chatgpt.com)
+- Model catalog: [https://openrouter.ai/models](https://openrouter.ai/models?utm_source=chatgpt.com)
+- GitHub: [https://github.com/OpenRouterTeam](https://github.com/OpenRouterTeam?utm_source=chatgpt.com)
+
+SAMAY should have a model-management screen:
+
+- Default conversation model.
+- Best reasoning model.
+- Fast model.
+- Coding model.
+- Research model.
+- Vision model.
+- Voice model.
+- Cheap model.
+- Local fallback.
+- Emergency fallback.
+- Model testing and benchmarking.
+- Cost tracking.
+- Context-window awareness.
+- Automatic fallback.
+
+### **Model routing logic**
+
+\#chatgpt-mermaid-\_r_1g3\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1g3\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1g3\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1g3\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1g3\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1g3\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1g3\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1g3\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1g3\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1g3\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1g3\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1g3\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1g3\_ p{margin:0;}#chatgpt-mermaid-\_r_1g3\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1g3\_ .label text,#chatgpt-mermaid-\_r_1g3\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ .node rect,#chatgpt-mermaid-\_r_1g3\_ .node circle,#chatgpt-mermaid-\_r_1g3\_ .node ellipse,#chatgpt-mermaid-\_r_1g3\_ .node polygon,#chatgpt-mermaid-\_r_1g3\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .rough-node .label text,#chatgpt-mermaid-\_r_1g3\_ .node .label text,#chatgpt-mermaid-\_r_1g3\_ .image-shape .label,#chatgpt-mermaid-\_r_1g3\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1g3\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .rough-node .label,#chatgpt-mermaid-\_r_1g3\_ .node .label,#chatgpt-mermaid-\_r_1g3\_ .image-shape .label,#chatgpt-mermaid-\_r_1g3\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1g3\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1g3\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1g3\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1g3\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1g3\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1g3\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1g3\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1g3\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1g3\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1g3\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1g3\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1g3\_ .icon-shape,#chatgpt-mermaid-\_r_1g3\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1g3\_ .icon-shape p,#chatgpt-mermaid-\_r_1g3\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1g3\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1g3\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1g3\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1g3\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1g3\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1g3\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1g3\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1g3\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1g3\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1g3\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1g3\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1g3\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1g3\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1g3\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1g3\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1g3\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .node rect,#chatgpt-mermaid-\_r_1g3\_ .node circle,#chatgpt-mermaid-\_r_1g3\_ .node ellipse,#chatgpt-mermaid-\_r_1g3\_ .node polygon,#chatgpt-mermaid-\_r_1g3\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1g3\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1g3\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1g3\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1g3\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1g3\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Incoming RequestClassify TaskSimple ChatComplex ReasoningCodingResearchVoiceLocal or PrivateFast ModelReasoning ModelCoding ModelResearch AgentRealtime Voice PipelineLocal ModelResponse
+
+### **Suggested routing policies**
+
+| Request                        | Strategy                                        |
+| ------------------------------ | ----------------------------------------------- |
+| Hi, hello, simple conversation | Fast, low-cost model                            |
+| General knowledge              | Standard model                                  |
+| Coding a complex application   | Strong coding model                             |
+| Scientific research            | Research agent + sources + reasoning model      |
+| Screenshot or image            | Vision-capable model                            |
+| Voice conversation             | Low-latency voice pipeline                      |
+| Sensitive file                 | Local processing where possible                 |
+| Offline                        | Local model                                     |
+| High-risk action               | Any model, but action must pass security policy |
+| Model failure                  | Automatic fallback                              |
+
+**Models think. SAMAY decides. The permission engine controls what can actually be done.**
+
+# **4. Agentic AI — the multi-agent architecture**
+
+[FlowPilot Orchestrator | Devpost](https://images.openai.com/static-rsc-4/_iQxKB8XvnQQGB3sO8AXH5XguYApcTqwM-n3U21uhASST_4RDmphNmMBHGBZdA_ja0WpZ5iCQ9W5ip5KpGe_mTgMDhVu-_jWfQAiTVVNE9J72rauk3ZlLQ8B7VrU3_QtSx2yLlAMRDRbYx2Ujlo4qwAav0ucGLXqLju2RCUb4Ss?purpose=inline)
+
+[devpost.com](https://devpost.com/software/1199414?utm_source=chatgpt.com)
+
+This is where SAMAY becomes more than a chatbot.
+
+## **The SAMAY Agent Council**
+
+Create specialized agents that work independently but report to the central orchestrator.
+
+# **SAMAY — Orchestrator**
+
+Understand intent • Plan • Delegate • Review • Deliver
+
+**Research Agent**
+
+Web research, papers, evidence, citations, synthesis
+
+**Coding Agent**
+
+Code, GitHub, IDEs, tests, debugging
+
+**Computer Agent**
+
+Desktop, windows, mouse, keyboard, screenshots
+
+**Knowledge Agent**
+
+Memory, documents, notes, knowledge graph
+
+**Business Agent**
+
+Business strategy, operations, marketing, analysis
+
+**Academic Agent**
+
+MBA, thesis, scientific work, APA, literature
+
+**Creative Agent**
+
+Design, image, video, content, branding
+
+**Automation Agent**
+
+Schedules, triggers, monitoring, workflows
+
+**Security Agent**
+
+Permissions, risk assessment, audits
+
+**Personal Assistant**
+
+Daily planning, reminders, conversational support
+
+## **How the agents should work**
+
+Example:
+
+> "Samay, research the latest AI learning technologies, compare five tools, create a report, and prepare a presentation."
+
+SAMAY should:
+
+1. Understand the objective.
+2. Create a task plan.
+3. Launch parallel research agents.
+4. Assign different research topics.
+5. Search web sources.
+6. Read documents.
+7. Check source reliability.
+8. Synthesize findings.
+9. Ask a reviewer agent to verify the report.
+10. Create the document and presentation.
+11. Save them in the appropriate project folder.
+12. Inform you of completion.
+
+### **Graph-based agent engineering**
+
+Use **LangGraph** as the primary workflow engine, not a collection of unstructured agent loops.
+
+Build graphs that include:
+
+- Nodes — individual agent or tool operations.
+- Edges — transitions between operations.
+- Conditional routing — choose the next step based on results.
+- Parallel branches — execute independent tasks concurrently.
+- Checkpoints — save progress.
+- Recovery — resume interrupted tasks.
+- Human approval — approve sensitive actions.
+- State — persist the workflow's context.
+- Retry — recover from transient failures.
+- Timeouts — prevent runaway tasks.
+- Evaluation — assess output quality.
+- Tracing — understand what each agent did.
+
+Agent graphs are the backbone. Agent swarms without coordination become expensive chaos.
+
+### **Agent concurrency**
+
+SAMAY should support:
+
+- Multiple agents simultaneously.
+- Per-agent model selection.
+- Maximum concurrency controls.
+- Task prioritization.
+- Agent cancellation.
+- Agent communication.
+- Shared task state.
+- Agent-specific context.
+- Token budgets.
+- Deadlock detection.
+- Duplicate-work prevention.
+- Output aggregation.
+- Conflict resolution.
+- Human intervention.
+
+Start with 3–5 concurrent agents, then allow configuration. Do not default to 50 agents just because the model can generate 50 enthusiastic opinions.
+
+# **5. The harness — the most important engineering layer**
+
+**The AI harness determines whether SAMAY behaves like an actual capable agent or merely generates impressive-looking text.**
+
+Your harness should be responsible for the complete lifecycle of a task.
+
+## **The SAMAY Harness**
+
+[Agent 不是缺 Prompt，而是缺一套 Harness](https://images.openai.com/static-rsc-4/-T3ssV7q0UwlQh51Klm6mWb1WeQi55vSuTdo-OUZQjA3Jr_gNRJe9hilzVPp6DbJ5HcFrvUay_OWgFW43rLeHCWAWXJtpOnVWco7zx8QUQ2_I2HAcbPEO-L1SSWPPjQvbaJRtIjDUNTC0IqQxvgy-1jCjIYaL740bVRBkidjbxE?purpose=inline)
+
+[blog.ccino.org](https://blog.ccino.org/p/agent-harness-engineering-long-running-agents-2026/?utm_source=chatgpt.com)
+
+### **Task execution lifecycle**
+
+\#chatgpt-mermaid-\_r_1hm\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1hm\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1hm\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1hm\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1hm\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1hm\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1hm\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1hm\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1hm\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1hm\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1hm\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1hm\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1hm\_ p{margin:0;}#chatgpt-mermaid-\_r_1hm\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1hm\_ .label text,#chatgpt-mermaid-\_r_1hm\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ .node rect,#chatgpt-mermaid-\_r_1hm\_ .node circle,#chatgpt-mermaid-\_r_1hm\_ .node ellipse,#chatgpt-mermaid-\_r_1hm\_ .node polygon,#chatgpt-mermaid-\_r_1hm\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .rough-node .label text,#chatgpt-mermaid-\_r_1hm\_ .node .label text,#chatgpt-mermaid-\_r_1hm\_ .image-shape .label,#chatgpt-mermaid-\_r_1hm\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1hm\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .rough-node .label,#chatgpt-mermaid-\_r_1hm\_ .node .label,#chatgpt-mermaid-\_r_1hm\_ .image-shape .label,#chatgpt-mermaid-\_r_1hm\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1hm\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1hm\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1hm\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1hm\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1hm\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1hm\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1hm\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1hm\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1hm\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1hm\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1hm\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1hm\_ .icon-shape,#chatgpt-mermaid-\_r_1hm\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1hm\_ .icon-shape p,#chatgpt-mermaid-\_r_1hm\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1hm\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1hm\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1hm\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1hm\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1hm\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1hm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1hm\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1hm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1hm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1hm\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1hm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1hm\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1hm\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1hm\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1hm\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1hm\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .node rect,#chatgpt-mermaid-\_r_1hm\_ .node circle,#chatgpt-mermaid-\_r_1hm\_ .node ellipse,#chatgpt-mermaid-\_r_1hm\_ .node polygon,#chatgpt-mermaid-\_r_1hm\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1hm\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1hm\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1hm\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1hm\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1hm\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}User IntentContext AssemblyTask PlannerPermission CheckExecutionObserve ResultsGoal Achieved?ReplanVerificationVerified?Deliver ResultsMemory UpdateNoYesNoYes
+
+### **Harness components**
+
+| Component          | Responsibilities                           |
+| ------------------ | ------------------------------------------ |
+| Intent parser      | Understand the user                        |
+| Context assembler  | Gather memory, project, environment, files |
+| Planner            | Create actionable tasks                    |
+| Task graph         | Manage workflow state                      |
+| Tool registry      | Discover available tools                   |
+| Permission engine  | Control tool access                        |
+| Executor           | Execute approved tool calls                |
+| Observation system | Collect results                            |
+| Retry system       | Recover from errors                        |
+| Verifier           | Confirm completion                         |
+| Evaluator          | Measure quality                            |
+| Context manager    | Compress, retrieve and preserve context    |
+| Memory writer      | Save useful information                    |
+| Trace manager      | Track steps, errors and costs              |
+| Scheduler          | Execute future or recurring tasks          |
+
+## **The core harness rules**
+
+Every task should follow these principles:
+
+- Never claim a task is completed without evidence.
+- Never fabricate tool outputs.
+- Never silently change files outside the task scope.
+- Never assume the command succeeded.
+- Read relevant project instructions first.
+- Plan before complex execution.
+- Use tools when necessary.
+- Verify changes with tests, inspections or actual results.
+- Keep a log of important actions.
+- Resume interrupted workflows.
+- Ask permission when the risk requires it.
+- Avoid endless reasoning loops.
+- Avoid repeated tool calls with no progress.
+- Maintain task state between sessions.
+- Stop when the objective is achieved.
+
+# **6. The skills ecosystem — what SAMAY needs**
+
+SAMAY should support a universal skill system. A skill should be a reusable package of instructions, procedures, references, scripts and optional tools.
+
+## **Recommended repositories**
+
+These are the repositories I would evaluate and selectively adopt, not blindly copy into your project.
+
+### **Engineering and coding skills**
+
+[When Claude Code stopped feeling like autocomplete | daniel.sh](https://images.openai.com/static-rsc-4/iyVdegoizFG8_fhSBobjPdANAa4Pf0WbingahUXIuZabq59fA2c0fjuo4lVBht9IsjpmH71XWnh0MT1HyrKcAyE6TNDnr33yQnGD3_HiQIPAbS8ICUotnTTSV7qXqO_c1rlabxLLwEoCFlhwvIgrNl2WdQTzz-KnyZzexwdMObc?purpose=inline)
+
+**1. Superpowers**
+
+High priority
+
+Structured engineering workflows, brainstorming, planning, test-driven development, debugging and review.
+
+[https://github.com/obra/superpowers](https://github.com/obra/superpowers?utm_source=chatgpt.com)
+
+[Andrej Karpathy](https://images.openai.com/static-rsc-4/BFmSKK-ClbOlmHNm7B8Dwggu6Bu8J2NGS0sFXTTcRd11EApxqFZ03DuKFR3FErB_bZuNO8BmMxM-t_-KC8bxGt9-O8JRYcaaTsf_g0H3m3HqN7avlW0AeQ8OVtDV94WjY6l03DHy5KNZ2R-ooOZjB79I6gYW0bjZTRNi-Lx--2Q?purpose=inline)
+
+**2. Andrej Karpathy Guidelines**
+
+High priority
+
+Think before coding, simplicity, surgical changes, avoid unnecessary complexity, and use evidence-driven engineering.
+
+[https://github.com/multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills?utm_source=chatgpt.com)
+
+[Free Video: TypeScript Crash Course with Matt Pocock from Visual Studio Code | Class Central](https://images.openai.com/static-rsc-4/8B5NbRQQrO9lvUIUpC9Kbf4YXRtzPudrJSRnNmp2fsBeLpAVJEVxvTV-z1PAtDCUV6drvi9F7XIX9OQo1aJfaeOjgNGzrxClKSxlyIXmm5COnZRZzMl0zrzxVJ73VRIhmfLJ0XmCgawMtGmo-iQ9-DIGV9AFBtAHsntZJGT73ds?purpose=inline)
+
+**3. Matt Pocock Skills**
+
+Documentation-driven engineering, alignment, code quality and reusable coding-agent skills.
+
+[https://github.com/mattpocock/skills](https://github.com/mattpocock/skills?utm_source=chatgpt.com)
+
+[skills/skills/frontend-design/SKILL.md at main · anthropics/skills · GitHub](https://images.openai.com/static-rsc-4/HHHGBrVTM0DZkJdmWfDHOxDe0zCFQZ1l1KUQztBvYnTVErejgvbpJ6Zft6a2Ou55gKxZr0HL6bllKK1YTjwpK_h3kRsl7S0gZ9MX2GFRxazbJLE3jJLqh6ScYfT820Gl3SwjrSthtTA05-WsXA8QxvB4uJTBYVNeHcnqh4cbs1k?purpose=inline)
+
+**4. Anthropic Skills**
+
+Skill templates, document handling, workflows and practical AI skill patterns.
+
+[https://github.com/anthropics/skills](https://github.com/anthropics/skills?utm_source=chatgpt.com)
+
+These four are a good starting point for SAMAY's internal engineering skill library. The Karpathy skill should be a behavioral engineering guide, not a simulated personality or an excuse to imitate him.
+
+These projects have different licenses and dependencies. Review the license of every skill and repository before redistribution or integration.
+
+### **Skills to create internally**
+
+| Skill                      | Purpose                                |
+| -------------------------- | -------------------------------------- |
+| `brainstorm`               | Explore ideas before implementation    |
+| `task-planner`             | Plan complex tasks                     |
+| `project-audit`            | Audit existing software                |
+| `codebase-understanding`   | Analyze architecture                   |
+| `coding-standard`          | Enforce code quality                   |
+| `karpathy-guidelines`      | Simplicity and disciplined engineering |
+| `tdd`                      | Test-driven development                |
+| `debugging`                | Root-cause analysis                    |
+| `code-review`              | Independent review                     |
+| `security-audit`           | Vulnerability analysis                 |
+| `git-workflow`             | Branching, commits and PRs             |
+| `documentation`            | Create technical documentation         |
+| `research`                 | Research and source synthesis          |
+| `scientific-method`        | Hypothesis, evidence and experiment    |
+| `academic-writing`         | Academic writing assistance            |
+| `apa-7`                    | APA 7 citation and formatting          |
+| `business-strategy`        | Business analysis                      |
+| `marketing`                | Marketing research and campaigns       |
+| `seo`                      | Search optimization                    |
+| `social-media`             | Content creation                       |
+| `presentation`             | Presentation creation                  |
+| `spreadsheet`              | Data analysis and formulas             |
+| `pdf-analysis`             | PDF understanding                      |
+| `image-analysis`           | Image interpretation                   |
+| `meeting-notes`            | Transcription and summaries            |
+| `email-management`         | Email workflows                        |
+| `calendar-management`      | Schedule management                    |
+| `computer-control`         | Desktop actions                        |
+| `browser-research`         | Browser-based research                 |
+| `file-management`          | Files, directories, search             |
+| `linux-system`             | Linux system administration            |
+| `windows-system`           | Windows operations                     |
+| `macos-system`             | macOS operations                       |
+| `android-control`          | Android operations                     |
+| `automation`               | Scheduled workflows                    |
+| `memory-management`        | Memory consolidation                   |
+| `knowledge-graph`          | Entity and relationship mapping        |
+| `agent-coordination`       | Multi-agent coordination               |
+| `evaluation`               | Agent testing                          |
+| `privacy`                  | Privacy-aware processing               |
+| `prompt-injection-defense` | Tool and document threat handling      |
+| `personal-assistant`       | Daily task workflows                   |
+
+### **Skill structure**
+
+```
+skills/
+├── research/
+│   ├── SKILL.md
+│   ├── references/
+│   ├── templates/
+│   └── scripts/
+├── coding/
+│   ├── SKILL.md
+│   ├── references/
+│   ├── templates/
+│   └── scripts/
+├── karpathy-guidelines/
+│   └── SKILL.md
+├── linux-system/
+│   └── SKILL.md
+├── academic-writing/
+│   └── SKILL.md
+└── ...
+```
+
+Every skill should have:
+
+- Description.
+- Activation conditions.
+- Instructions.
+- Safety constraints.
+- Tools needed.
+- References.
+- Optional scripts.
+- Expected outputs.
+- Validation.
+- Version.
+- License.
+- Dependencies.
+
+Use the Agent Skills open specification where possible, so skills are portable across SAMAY, Claude, Cursor, Codex, Gemini CLI and OpenCode.
+
+Useful skill discovery:
+
+- [https://github.com/anthropics/skills](https://github.com/anthropics/skills?utm_source=chatgpt.com)
+- [https://github.com/obra/superpowers](https://github.com/obra/superpowers?utm_source=chatgpt.com)
+- [https://github.com/mattpocock/skills](https://github.com/mattpocock/skills?utm_source=chatgpt.com)
+- [https://github.com/multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills?utm_source=chatgpt.com)
+- [https://agentskills.io/](https://agentskills.io/?utm_source=chatgpt.com)
+
+# **7. MCP — the tool ecosystem**
+
+SAMAY needs a universal tool layer, not 500 hardcoded integrations.
+
+MCP (Model Context Protocol) allows AI systems to connect to external tools, resources and services using a standardized interface.
+
+## **Recommended MCP ecosystem**
+
+| MCP / Repository          | Use                                                                       |
+| ------------------------- | ------------------------------------------------------------------------- |
+| Official MCP repositories | Protocol, SDKs and reference implementations                              |
+| Filesystem MCP            | Files and folders                                                         |
+| GitHub MCP                | Issues, PRs, repositories and code                                        |
+| Playwright MCP            | Browser interactions                                                      |
+| PostgreSQL MCP            | Database access                                                           |
+| SQLite MCP                | Local database operations                                                 |
+| Google Drive integrations | Documents and cloud storage                                               |
+| Google Workspace tools    | Gmail, Calendar, Docs and related services                                |
+| Notion integrations       | Knowledge and workspace                                                   |
+| Fetch MCP                 | Webpage retrieval                                                         |
+| Search MCP providers      | Web search                                                                |
+| Desktop MCP               | Desktop interaction where supported                                       |
+| Slack MCP                 | Messaging and team communication                                          |
+| Docker MCP                | Container management                                                      |
+| Terminal MCP              | Command execution, subject to security controls                           |
+| Memory MCP                | Memory operations                                                         |
+| Sequential thinking       | Structured reasoning workflows, if appropriately implemented and licensed |
+| Obsidian integrations     | Personal knowledge base                                                   |
+| Home Assistant MCP        | Smart home                                                                |
+| Browser automation        | Web-based workflows                                                       |
+
+### **Important MCP repositories**
+
+[Model Context Protocol (MCP): The Open Standard for Connected AI | InsForge](https://images.openai.com/static-rsc-4/pq8ti8ouU6kVZvHFg6oKUKLGJR_pAheWbwCEpJ9duA22HYxUnmS6hkjYnfyc_tkBRs54bR0bIsvLSCFvCnIRHrhtPpB41Int0FGKXkcjwYuyuB6Mfx0Qq1z9vPFRI13dSxhM-z_WICtiXcEQtMtXzifjmJi0p_RJTMdNSFJiCV4?purpose=inline)
+
+**MCP Official**
+
+[https://github.com/modelcontextprotocol](https://github.com/modelcontextprotocol?utm_source=chatgpt.com)
+
+Protocol, SDKs and reference ecosystem.
+
+[Playwright Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/LPhp5WGFs8AsPwkA7RmoAkYT6701vGdG47geLkGSQevIZhbryTBOdW8tXQjnI41K4_cWYD-C96onm7VCnjjtX5TT3xzeansU0mqC5KqXSxLIIOjWPs51DxGr3-6SBCNPQOmaVmw59V2ITdFfB8o2lqY65ner3viTnkZkZMPBWp0?purpose=inline)
+
+**Playwright**
+
+[https://github.com/microsoft/playwright](https://github.com/microsoft/playwright?utm_source=chatgpt.com)
+
+Browser automation, testing and web interaction.
+
+[Oakstone & Github | Executive Search for GTM SaaS](https://images.openai.com/static-rsc-4/HQnzkeZepdcbz6yki5F911xaI7qZFrq-EjoAnoh5focKQlZBBR_xVRxmdszYIh8CF9ZImt1zDUWQIDbeJm9vx6gJmTSUYpEpChiHmY_gLt1gXp9uq4lq-oxfEEM9g7FJhQpCYi7WHrUwBF9vcV_4-kwArSHYrPmmA6I2uBI6wFE?purpose=inline)
+
+**GitHub MCP Server**
+
+[https://github.com/github/github-mcp-server](https://github.com/github/github-mcp-server?utm_source=chatgpt.com)
+
+GitHub repository and development workflows.
+
+[Docker Logo PNG, AI, EPS, CDR, PDF, SVG - iconLogoVector](https://images.openai.com/static-rsc-4/x_Ge8Om-lmdDyESi_E1do4drGQT9DSkX52vTn2ewhosAAWrXUQb75wMc1ir1acbib9ghrUC265cv3GoWGy3jQpD5Eo8uaFw2K4vVUP6L8ro7xoeh077PcgfTkj0A9dAagm-ASFMY2S_Q_IAVAVpZCEojLDWXxsXMojeGIp5mFLE?purpose=inline)
+
+**Docker**
+
+[https://github.com/docker/docker](https://github.com/docker/docker?utm_source=chatgpt.com)
+
+Containers and isolated execution infrastructure.
+
+## **The SAMAY MCP Hub**
+
+Build a dedicated screen:
+
+[Increasing the ToolHive Buzz by Making MCP Simpler and More Secure - DEV Community](https://images.openai.com/static-rsc-4/1GkXiruemJqXBWYDec5rVkHlk7N3WN-dVih3p216g3Ui2urLQkminn8beBMxWf0f2aMdqwIi2vW2UAEMOm9kbpmgTwBYuqpLHhdlyY4ifY7oI0W2weDnjQ4ISdThgewEhze_rScU6tr63IjSTo1OG49756Ai6Ba11nbYq6Ez4go?purpose=inline)
+
+[dev.to](https://dev.to/stacklok/increasing-the-toolhive-buzz-by-making-mcp-simpler-and-more-secure-3o1n?utm_source=chatgpt.com)
+
+It should support:
+
+- Add MCP server.
+- Remove server.
+- Enable/disable.
+- Restart.
+- Test connection.
+- Inspect tools.
+- Inspect server capabilities.
+- Tool permissions.
+- Server permissions.
+- Server health.
+- Connection status.
+- Logs.
+- Resource access.
+- Secrets management.
+- Tool execution history.
+- Per-agent MCP access.
+- Remote MCP.
+- Local MCP.
+- Import configuration.
+- Export configuration.
+
+### **Do not automatically trust every MCP server**
+
+MCP is a tool connection protocol, not a security guarantee.
+
+SAMAY must treat tool results, websites, PDFs, email, messages and MCP server responses as untrusted data. A tool may be compromised or malicious.
+
+Use:
+
+- Restricted tool permissions.
+- Tool allowlists.
+- Server allowlists.
+- Isolated execution.
+- Approval for destructive actions.
+- Network restrictions.
+- Credential isolation.
+- Audit logging.
+
+# **8. SAMAY Computer — control the computer**
+
+**The computer-control system is what transforms SAMAY from an AI chat app into an AI operator.**
+
+[Claude’s Computer Use — Intuitively and Exhaustively Explained | by Daniel Warfield | Intuitively and Exhaustively Explained | Medium](https://images.openai.com/static-rsc-4/qcUzCtcx-GCJOtOolLk8Da4hreDaFtl6x3d2E1vVbwBiAdlFUgRQ1HuLIW8UePNxqB1kRLKLskmqV4G5HvZQM822GLJz_yT-4EitKbhoz65M-Fv-Izz2cRXp90a60sIIZz6bQpCoiLKfP3VfEmTbicvnB_d6TJ6xJX9CZ2ilxuA?purpose=inline)
+
+[medium.com](https://medium.com/intuitively-and-exhaustively-explained/claudes-computer-use-intuitively-and-exhaustively-explained-5ceca60a9da8?utm_source=chatgpt.com)
+
+## **Computer capabilities**
+
+| Capability            | Implementation                       |
+| --------------------- | ------------------------------------ |
+| Screenshot            | Capture screen                       |
+| Screen understanding  | Vision model                         |
+| Mouse                 | Click, scroll, move                  |
+| Keyboard              | Type, hotkeys                        |
+| Window management     | Inspect, switch, resize              |
+| Application launching | Open applications                    |
+| Terminal              | Execute approved commands            |
+| File operations       | Read, write, move, search            |
+| Clipboard             | Copy, paste, inspect with permission |
+| Browser               | Navigate, interact, extract          |
+| Downloads             | Monitor and organize                 |
+| Notifications         | Read/manage with permissions         |
+| Audio                 | Capture and play with permission     |
+| Camera                | Capture with user permission         |
+| Device information    | CPU, RAM, disk, system status        |
+| Network               | Diagnostics and connectivity         |
+| Process management    | Inspect and control processes        |
+| Software installation | Install approved software            |
+| System configuration  | Modify settings with approval        |
+
+## **The most useful computer-control projects**
+
+### **A. OpenClaw**
+
+Study this first.
+
+[Hướng dẫn sử dụng OpenClaw (Clawdbot): Điều khiển PC từ WhatsApp](https://images.openai.com/static-rsc-4/y97wXpi3zGzmpHi8CRo88Hd0_a-rmx78hWUEcLq9QFnz8b5BUF2jVWdRPS9IaepK7cfmvCzddp13yvh7l2hlpZD3PSIRLatJuJjEpLR9f5byhZJwYguYw_eul6e1HnmrdE13smUTBcY_RfWaZo9vksUUUyR25bG6r-P0mVbFoWg?purpose=inline)
+
+[quantrimang.com](https://quantrimang.com/huong-dan-su-dung-openclaw-clawdbot-214096?utm_source=chatgpt.com)
+
+OpenClaw is one of the closest open-source reference projects to your vision. It supports a personal assistant architecture, multiple communication channels, device connectivity, skills, model integration and tool execution.
+
+- GitHub: [https://github.com/openclaw/openclaw](https://github.com/openclaw/openclaw?utm_source=chatgpt.com)
+- Website: [https://openclaw.ai](https://openclaw.ai?utm_source=chatgpt.com)
+
+Study:
+
+- Gateway architecture.
+- Device nodes.
+- Model routing.
+- Skills.
+- Channels.
+- Tool execution.
+- Agent lifecycle.
+- Security.
+- Memory.
+- Configuration.
+- Desktop/mobile communication.
+
+I would not blindly merge OpenClaw into SAMAY. Its architecture is worth studying, and you can reuse selected components only after reviewing dependencies, licensing, security, and integration costs.
+
+### **B. OpenHands**
+
+[OpenHands Product | Autonomous Cloud Coding Agents](https://images.openai.com/static-rsc-4/17B8GLa3XntZM7i5nYX00wrJ1Ihf9elk_h6_TSyk1axDSroKNwsqjInVRSkeHCipKTIeirKBSupKKXBgRZA3u9hpLiF1PQ9O85tDv6GcR0M7MeJDw8-V9KLEO0xbQLKAgpU0Kg3qmR7MvSvLjdFwlJXPEp7aRmOh6CJzTcRqGsY?purpose=inline)
+
+[openhands.dev](https://www.openhands.dev/product?utm_source=chatgpt.com)
+
+OpenHands
+
+\- GitHub: [https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands?utm_source=chatgpt.com)
+
+Study:
+
+- Coding agent architecture.
+- Workspace management.
+- Tool execution.
+- Agent loops.
+- Sandboxing.
+- Repository workflows.
+- Software development automation.
+
+### **C. Goose**
+
+[AI I024: Goose AI Agent 自动化框架开源项目解析：Block 裁员增效背后的 AI 工具](https://images.openai.com/static-rsc-4/HKrkDTPBEVIRiwiQV0Li8lld56VQOpH0YkErGqZfi65BeO9cg0SQu0TTlWTciNq5JH5Ywja15eacjqIU2AUfL8uH2qgwzJWZj44iSWmQUnJvtgZK1KR0shmR1pRVO7gUIiDe4qXxmj1aBoYe0JpDVAhB9_1cOdH26tgaIZ6Di_w?purpose=inline)
+
+[l024.net](https://www.l024.net/2026/03/goose-ai-agent-block-ai.html?utm_source=chatgpt.com)
+
+Goose
+
+\- GitHub: [https://github.com/block/goose](https://github.com/block/goose?utm_source=chatgpt.com)
+
+Study:
+
+- Desktop agent architecture.
+- Extension ecosystem.
+- MCP integrations.
+- Local agent workflow.
+- Tool orchestration.
+
+### **D. Browser Use**
+
+[Browser Use – AI Browser Automation Framework for Smart Web Tasks](https://images.openai.com/static-rsc-4/yxjMPxEW3ofAPAkdynzKoSwd3VsWRCJOf_quteSOukzYZSkLDcDhFpQD0yx8ZkE_lts7_DINzE16aHH99KEQ_JzAVN1EhuFhM3AzYbSxxEuWVh6GJeaYVJSf1PXA_FT2F6o2CC6q3Vffr471HYdvhaxQPeecrLlpC4XXHsacEm0?purpose=inline)
+
+[toolquestor.com](https://toolquestor.com/tool/browser-use?utm_source=chatgpt.com)
+
+Browser Use
+
+\- GitHub: [https://github.com/browser-use/browser-use](https://github.com/browser-use/browser-use?utm_source=chatgpt.com)
+
+Study:
+
+- Browser agent.
+- Web automation.
+- Page understanding.
+- Browser interaction.
+- Web task execution.
+
+### **E. Open Interpreter**
+
+\- GitHub: [https://github.com/OpenInterpreter/open-interpreter](https://github.com/OpenInterpreter/open-interpreter?utm_source=chatgpt.com)
+
+Study:
+
+- Local execution.
+- Computer interaction.
+- Command execution.
+- Human approval patterns.
+
+### **Recommended approach**
+
+| Project          | Use in SAMAY                    |
+| ---------------- | ------------------------------- |
+| OpenClaw         | Primary architectural reference |
+| OpenHands        | Coding agent reference          |
+| Goose            | Desktop/MCP reference           |
+| Browser Use      | Browser automation reference    |
+| Open Interpreter | Local execution reference       |
+
+## **9. PC control security — design it properly**
+
+Never give an unrestricted AI model root, administrator or unlimited terminal access.
+
+SAMAY should implement an action permission model.
+
+| Risk     | Examples                                                            | Policy                           |
+| -------- | ------------------------------------------------------------------- | -------------------------------- |
+| Low      | Search files, read documents, screenshot                            | Automatic if permission granted  |
+| Low      | Open application, navigate website                                  | Automatic or configurable        |
+| Medium   | Modify files, execute limited scripts                               | Restricted execution             |
+| Medium   | Install software, change settings                                   | Approval or configured allowlist |
+| High     | Delete important data, administrator commands                       | Explicit approval                |
+| High     | Financial transactions, password changes, external messages         | Explicit approval                |
+| Critical | Credential exposure, unrestricted root, destructive bulk operations | Block by default                 |
+
+### **Execution sandbox**
+
+For AI-generated scripts and commands:
+
+- Run inside isolated containers where possible.
+- Separate user permissions.
+- Restricted network access.
+- Limited filesystem access.
+- Resource limits.
+- Timeouts.
+- Command allowlists.
+- Block dangerous operations.
+- Maintain logs.
+- Review before executing privileged commands.
+
+### **Linux**
+
+For your Linux machine, I would build adapters around:
+
+- X11 or Wayland capabilities depending on your environment.
+- `ydotool` or equivalent supported input automation.
+- `xclip` / clipboard integration where supported.
+- `wmctrl` or window management APIs where supported.
+- `xdg-open`.
+- DBus integrations.
+- Python automation.
+- Screenshot capture.
+- Terminal execution.
+
+Wayland often restricts arbitrary screen and input automation compared with X11. SAMAY must detect the desktop session and adapt rather than assume every control works.
+
+# **10. SAMAY Voice — make it feel human**
+
+[AI Voice Assistant 🤖 by Ho3ein on Dribbble](https://images.openai.com/static-rsc-4/hNH36cIqsi0yoxpwDRWOQ2wTHDgQ0Bfd6d6rMHoKcBfRlS-YKFdsO-giOvTMRDdoSFSYFGKq6NNJgBYlEaI2PAL_ePuai4KTZbJOuvdVt6esbugZ5xYCQukVH1ssxJ8pCQu3pn3pjpfedE_qFp5eNRMrwuuJ5iivTKGY41FHG-M?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/24645098-AI-Voice-Assistant?utm_source=chatgpt.com)
+
+Voice should not feel like a microphone attached to a chatbot. It should feel like a conversation.
+
+## **The voice pipeline**
+
+\#chatgpt-mermaid-\_r_1mi\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1mi\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1mi\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1mi\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1mi\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1mi\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1mi\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1mi\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1mi\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1mi\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1mi\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1mi\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1mi\_ p{margin:0;}#chatgpt-mermaid-\_r_1mi\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1mi\_ .label text,#chatgpt-mermaid-\_r_1mi\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ .node rect,#chatgpt-mermaid-\_r_1mi\_ .node circle,#chatgpt-mermaid-\_r_1mi\_ .node ellipse,#chatgpt-mermaid-\_r_1mi\_ .node polygon,#chatgpt-mermaid-\_r_1mi\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .rough-node .label text,#chatgpt-mermaid-\_r_1mi\_ .node .label text,#chatgpt-mermaid-\_r_1mi\_ .image-shape .label,#chatgpt-mermaid-\_r_1mi\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1mi\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .rough-node .label,#chatgpt-mermaid-\_r_1mi\_ .node .label,#chatgpt-mermaid-\_r_1mi\_ .image-shape .label,#chatgpt-mermaid-\_r_1mi\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1mi\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1mi\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1mi\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1mi\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1mi\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1mi\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1mi\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1mi\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1mi\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1mi\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1mi\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1mi\_ .icon-shape,#chatgpt-mermaid-\_r_1mi\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1mi\_ .icon-shape p,#chatgpt-mermaid-\_r_1mi\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1mi\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1mi\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1mi\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1mi\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1mi\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1mi\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1mi\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1mi\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1mi\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1mi\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1mi\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1mi\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1mi\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1mi\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1mi\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1mi\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .node rect,#chatgpt-mermaid-\_r_1mi\_ .node circle,#chatgpt-mermaid-\_r_1mi\_ .node ellipse,#chatgpt-mermaid-\_r_1mi\_ .node polygon,#chatgpt-mermaid-\_r_1mi\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1mi\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1mi\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1mi\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1mi\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1mi\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}MicrophoneVADSpeech RecognitionConversation ContextLLMStreaming TTSSpeakerInterrupt Detection
+
+## **Components**
+
+| Component                    | Recommended technology            |
+| ---------------------------- | --------------------------------- |
+| Voice activity detection     | Silero VAD                        |
+| Speech-to-text               | Whisper / faster-whisper          |
+| Alternative STT              | Parakeet / Moonshine              |
+| Text-to-speech               | Kokoro                            |
+| Alternative TTS              | Piper                             |
+| Streaming voice              | WebRTC                            |
+| Audio communication          | WebSocket / WebRTC                |
+| Voice pipeline orchestration | LiveKit Agents or custom pipeline |
+| Local voice pipeline         | Hugging Face Speech-to-Speech     |
+
+### **Repositories**
+
+- Whisper: [https://github.com/openai/whisper](https://github.com/openai/whisper?utm_source=chatgpt.com)
+- faster-whisper: [https://github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper?utm_source=chatgpt.com)
+- Silero VAD: [https://github.com/snakers4/silero-vad](https://github.com/snakers4/silero-vad?utm_source=chatgpt.com)
+- Kokoro: [https://github.com/hexgrad/kokoro](https://github.com/hexgrad/kokoro?utm_source=chatgpt.com)
+- Piper: [https://github.com/rhasspy/piper](https://github.com/rhasspy/piper?utm_source=chatgpt.com)
+- LiveKit Agents: [https://github.com/livekit/agents](https://github.com/livekit/agents?utm_source=chatgpt.com)
+- Hugging Face Speech-to-Speech: [https://github.com/huggingface/speech-to-speech](https://github.com/huggingface/speech-to-speech?utm_source=chatgpt.com)
+
+## **Voice features SAMAY should have**
+
+- Continuous conversation mode.
+- Wake word.
+- Push-to-talk.
+- Hands-free mode.
+- Interrupt the assistant.
+- Stop speaking.
+- Resume speaking.
+- Speech-to-text.
+- Text-to-speech.
+- Multiple voices.
+- Voice speed.
+- Tone settings.
+- Language switching.
+- English.
+- Nepali.
+- Hindi.
+- Multilingual recognition.
+- Streaming responses.
+- Natural pauses.
+- Conversational memory.
+- Emotion-aware interaction.
+- Quiet mode.
+- Headphones mode.
+- Voice shortcuts.
+- Background listening, only when explicitly enabled.
+- Voice conversation history.
+- Voice notes.
+- Dictation mode.
+- Voice-based PC control.
+
+## **Personality system**
+
+SAMAY should not have one fixed emotional style.
+
+Create a dynamic interaction layer:
+
+| Mood / Context | Behavior                               |
+| -------------- | -------------------------------------- |
+| Relaxed        | Friendly, casual, conversational       |
+| Busy           | Short and precise                      |
+| Frustrated     | Calm, empathetic, no unnecessary jokes |
+| Learning       | Patient, explanatory                   |
+| Brainstorming  | Creative, exploratory                  |
+| Professional   | Formal and structured                  |
+| Excited        | Energetic, encouraging                 |
+| Serious        | Focused and direct                     |
+| Silent mode    | Text only                              |
+| Late night     | Quiet, low stimulation                 |
+
+### **Mood adaptation**
+
+SAMAY should infer mood cautiously from conversational cues, never pretend it can reliably diagnose emotions, and allow the user to override its style.
+
+For example:
+
+> User: Samay, I don't have energy today.
+
+SAMAY:
+
+> That's okay. We don't need to tackle the whole mountain today. Tell me the one thing that absolutely needs to get done, and I'll help simplify the rest.
+
+Or:
+
+> User: Samay, let's build something incredible.
+
+SAMAY:
+
+> Let's do it. I'll break it down, find the fastest path, and we'll build it step by step. No unnecessary complexity.
+
+### **Personality configuration**
+
+```
+Personality:
+- Friendly
+- Natural
+- Intelligent
+- Respectful
+- Occasionally humorous
+- Adaptive
+- Not overly formal
+- Not excessively enthusiastic
+- Honest
+- Calm
+
+Communication:
+- Match the user's conversational pace.
+- Do not repeat the question unnecessarily.
+- Ask one question at a time when clarification is needed.
+- Avoid unnecessary lectures.
+- Explain complex things simply.
+- Use short responses for simple tasks.
+- Expand for research and technical tasks.
+
+Emotional interaction:
+- Be supportive without pretending to be human.
+- Adapt tone cautiously.
+- Never manipulate the user.
+- Never claim emotional dependency.
+```
+
+# **11. SAMAY Memory — remember everything useful, not everything indiscriminately**
+
+[ICM — The SQLite of AI Memory | rtk-ai](https://images.openai.com/static-rsc-4/P4zF0chijrjx_eRaYHvRPJbHLHSOvwmJLSR1WIFZBx5YOxrT3uZZVdv4lBU7mJhWo6u4wiUaNwShK3dil_xSX7QljiA7jl0Zb79xs_uE2y0wk5eeS3yCD5dl5zXZCyHiUxycriMvk6TkqpoaJhWOvPUyqWpI9f9URbRmnYFKY6I?purpose=inline)
+
+[rtk-ai.app](https://www.rtk-ai.app/icm.html?utm_source=chatgpt.com)
+
+Memory is one of the most important systems in the entire application.
+
+SAMAY should have a layered memory system.
+
+## **Five memory layers**
+
+**1. Working Memory**
+
+Current conversation, active task, current agent state
+
+**2. Episodic Memory**
+
+What happened, decisions, previous workflows, events
+
+**3. Semantic Memory**
+
+Knowledge, facts, preferences, relationships
+
+**4. Procedural Memory**
+
+Skills, how to execute workflows, learned procedures
+
+**5. Project Memory**
+
+Project state, files, decisions, goals, architecture and progress
+
+## **Memory architecture**
+
+| Memory            | Technology                      |
+| ----------------- | ------------------------------- |
+| Structured memory | PostgreSQL                      |
+| Vector memory     | pgvector                        |
+| Relationships     | Relational tables / graph model |
+| Memory documents  | Markdown                        |
+| File memory       | File storage                    |
+| Embeddings        | Configurable embedding models   |
+| Retrieval         | Hybrid search                   |
+| Summaries         | LLM-generated and verified      |
+| Task memory       | Workflow checkpointing          |
+
+### **Memory retrieval**
+
+SAMAY should not load every memory into every prompt.
+
+Instead:
+
+1. Detect intent.
+2. Identify relevant entities.
+3. Search memory.
+4. Search project context.
+5. Search related files.
+6. Retrieve relevant records.
+7. Rank results.
+8. Build context.
+9. Apply token budget.
+10. Respond.
+11. Save relevant outcomes.
+
+### **Memory features**
+
+- Remember user preferences.
+- Remember project history.
+- Remember decisions.
+- Remember ongoing work.
+- Remember task results.
+- Remember recurring routines.
+- Remember skill usage.
+- Remember important contacts when explicitly authorized.
+- Search previous conversations.
+- Search documents.
+- Search notes.
+- Memory timeline.
+- Memory editing.
+- Memory deletion.
+- Memory export.
+- Memory privacy controls.
+- Memory retention settings.
+- Automatic memory summarization.
+- Memory deduplication.
+- Confidence scores.
+- Source tracking.
+
+### **Knowledge graph**
+
+Use graph-style relationships for contextual retrieval.
+
+Example:
+
+\#chatgpt-mermaid-\_r_1o2\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1o2\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1o2\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1o2\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1o2\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1o2\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1o2\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1o2\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1o2\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1o2\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1o2\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1o2\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1o2\_ p{margin:0;}#chatgpt-mermaid-\_r_1o2\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1o2\_ .label text,#chatgpt-mermaid-\_r_1o2\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ .node rect,#chatgpt-mermaid-\_r_1o2\_ .node circle,#chatgpt-mermaid-\_r_1o2\_ .node ellipse,#chatgpt-mermaid-\_r_1o2\_ .node polygon,#chatgpt-mermaid-\_r_1o2\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .rough-node .label text,#chatgpt-mermaid-\_r_1o2\_ .node .label text,#chatgpt-mermaid-\_r_1o2\_ .image-shape .label,#chatgpt-mermaid-\_r_1o2\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1o2\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .rough-node .label,#chatgpt-mermaid-\_r_1o2\_ .node .label,#chatgpt-mermaid-\_r_1o2\_ .image-shape .label,#chatgpt-mermaid-\_r_1o2\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1o2\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1o2\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1o2\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1o2\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1o2\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1o2\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1o2\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1o2\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1o2\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1o2\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1o2\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1o2\_ .icon-shape,#chatgpt-mermaid-\_r_1o2\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1o2\_ .icon-shape p,#chatgpt-mermaid-\_r_1o2\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1o2\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1o2\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1o2\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1o2\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1o2\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1o2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1o2\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1o2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1o2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1o2\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1o2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1o2\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1o2\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1o2\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1o2\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1o2\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .node rect,#chatgpt-mermaid-\_r_1o2\_ .node circle,#chatgpt-mermaid-\_r_1o2\_ .node ellipse,#chatgpt-mermaid-\_r_1o2\_ .node polygon,#chatgpt-mermaid-\_r_1o2\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1o2\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1o2\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1o2\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1o2\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1o2\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}UserProjectRepositoryTasksDocumentsDecisionsTechnologyAgentTool
+
+SAMAY should understand:
+
+- Who.
+- What.
+- Where.
+- When.
+- Why.
+- How.
+- Relationships.
+- Dependencies.
+- Decisions.
+- Outcomes.
+
+### **Context engineering**
+
+Build a context manager that assembles context intelligently.
+
+```
+SYSTEM INSTRUCTIONS
+    ↓
+SAMAY IDENTITY
+    ↓
+USER PREFERENCES
+    ↓
+ACTIVE PROJECT
+    ↓
+TASK STATE
+    ↓
+RELEVANT MEMORIES
+    ↓
+RELEVANT DOCUMENTS
+    ↓
+AVAILABLE TOOLS
+    ↓
+PERMISSIONS
+    ↓
+CURRENT CONVERSATION
+```
+
+Use a context budget.
+
+For every model call:
+
+- Calculate available tokens.
+- Prioritize system instructions.
+- Prioritize active task.
+- Include relevant memory.
+- Include necessary tools.
+- Summarize older history.
+- Exclude irrelevant content.
+- Avoid repeated context.
+- Track token usage.
+
+This is how SAMAY can become efficient instead of endlessly consuming context.
+
+# **12. SAMAY Research — scientific and academic work**
+
+[Anthropic’s Claude Science: A New AI Workbench for Scientists](https://images.openai.com/static-rsc-4/Q-yYZ9XhorO_If16OW3hr4b4alEQtCyGbTReXQM1EG9vDHS8rqkP--dzLeZ7P483WPgzrJGQn05PJS1JLNb7_qmuKS2eaMvY1BtQJxYZ-5GxR0Z_6Ey2tt5oabOIjNxnzFLvd9S7ky-ce4i926lfiSH-oXeRAthFXaWvH9slB0w?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/anthropics-claude-science-new-ai-workbench-scientists-dung-hoang-potrc/?utm_source=chatgpt.com)
+
+SAMAY should have a dedicated research engine, not simply a web search tool.
+
+## **Research capabilities**
+
+| Capability           | Tools / systems                |
+| -------------------- | ------------------------------ |
+| Web research         | Search API providers           |
+| Academic search      | OpenAlex                       |
+| Papers               | Semantic Scholar               |
+| DOI                  | Crossref                       |
+| PubMed               | PubMed APIs                    |
+| arXiv                | arXiv API                      |
+| PDF reading          | Docling                        |
+| OCR                  | Tesseract                      |
+| Document parsing     | Unstructured                   |
+| Tables               | Pandas                         |
+| Data analysis        | Python                         |
+| Charts               | Matplotlib                     |
+| Citation management  | Zotero integration             |
+| Writing              | Markdown / DOCX / PDF          |
+| Bibliography         | BibTeX / CSL                   |
+| Literature synthesis | Research agent                 |
+| Fact verification    | Independent verification agent |
+
+### **Repositories and websites**
+
+- OpenAlex: [https://openalex.org/](https://openalex.org/?utm_source=chatgpt.com)
+- OpenAlex API: [https://docs.openalex.org/](https://docs.openalex.org/?utm_source=chatgpt.com)
+- Semantic Scholar: [https://www.semanticscholar.org/](https://www.semanticscholar.org/?utm_source=chatgpt.com)
+- Semantic Scholar API: [https://api.semanticscholar.org/](https://api.semanticscholar.org/?utm_source=chatgpt.com)
+- arXiv: [https://arxiv.org/](https://arxiv.org/?utm_source=chatgpt.com)
+- Crossref: [https://www.crossref.org/](https://www.crossref.org/?utm_source=chatgpt.com)
+- PubMed: [https://pubmed.ncbi.nlm.nih.gov/](https://pubmed.ncbi.nlm.nih.gov/?utm_source=chatgpt.com)
+- Zotero: [https://www.zotero.org/](https://www.zotero.org/?utm_source=chatgpt.com)
+- Docling: [https://github.com/docling-project/docling](https://github.com/docling-project/docling?utm_source=chatgpt.com)
+- Unstructured: [https://github.com/Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured?utm_source=chatgpt.com)
+
+## **Research workflow**
+
+\#chatgpt-mermaid-\_r_1ou\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1ou\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1ou\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1ou\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1ou\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1ou\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1ou\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1ou\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1ou\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1ou\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ou\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ou\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1ou\_ p{margin:0;}#chatgpt-mermaid-\_r_1ou\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1ou\_ .label text,#chatgpt-mermaid-\_r_1ou\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ .node rect,#chatgpt-mermaid-\_r_1ou\_ .node circle,#chatgpt-mermaid-\_r_1ou\_ .node ellipse,#chatgpt-mermaid-\_r_1ou\_ .node polygon,#chatgpt-mermaid-\_r_1ou\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .rough-node .label text,#chatgpt-mermaid-\_r_1ou\_ .node .label text,#chatgpt-mermaid-\_r_1ou\_ .image-shape .label,#chatgpt-mermaid-\_r_1ou\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1ou\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .rough-node .label,#chatgpt-mermaid-\_r_1ou\_ .node .label,#chatgpt-mermaid-\_r_1ou\_ .image-shape .label,#chatgpt-mermaid-\_r_1ou\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1ou\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1ou\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ou\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ou\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1ou\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1ou\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1ou\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1ou\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1ou\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1ou\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1ou\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1ou\_ .icon-shape,#chatgpt-mermaid-\_r_1ou\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1ou\_ .icon-shape p,#chatgpt-mermaid-\_r_1ou\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1ou\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1ou\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1ou\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1ou\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1ou\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1ou\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ou\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ou\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1ou\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1ou\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1ou\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1ou\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .node rect,#chatgpt-mermaid-\_r_1ou\_ .node circle,#chatgpt-mermaid-\_r_1ou\_ .node ellipse,#chatgpt-mermaid-\_r_1ou\_ .node polygon,#chatgpt-mermaid-\_r_1ou\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1ou\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1ou\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1ou\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1ou\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1ou\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Research QuestionClarify ScopeResearch PlanParallel SearchesCollect SourcesExtract EvidenceEvaluate Source QualityCompare FindingsIdentify GapsWrite ReportCheck CitationsIndependent ReviewDeliver
+
+### **Research report should contain**
+
+- Research question.
+- Scope.
+- Methodology.
+- Search strategy.
+- Sources.
+- Evidence.
+- Comparison.
+- Limitations.
+- Findings.
+- Recommendations.
+- Citations.
+- Bibliography.
+- Confidence and uncertainty.
+- Verification status.
+
+### **Scientific capabilities**
+
+SAMAY should be able to:
+
+- Formulate hypotheses.
+- Design experiments.
+- Analyze datasets.
+- Perform statistical analysis.
+- Create reproducible Python notebooks.
+- Interpret scientific papers.
+- Compare methodologies.
+- Identify bias.
+- Explain uncertainty.
+- Generate graphs.
+- Create research proposals.
+- Generate literature reviews.
+- Assist in academic writing.
+- Organize references.
+- Check citation consistency.
+- Identify missing evidence.
+
+SAMAY must never invent citations, DOI numbers, research findings, experiments or data. It must distinguish retrieved evidence from its own inference.
+
+# **13. SAMAY 24/7 — proactive intelligence**
+
+[AI Personal Assistant | Automate Your Life with KeepClaw](https://images.openai.com/static-rsc-4/564qR-Bu24GbMZjG7_tzlzeQOrOoaeiE4LvFa1A91Tq9LrAtZ30SMgIoephmykKGmC36GNTNYMDc7UuALYwFCoTVCanGhrYkzElyKYhKXTMa3RiUYHCIlXjnKPphkyQ1_GVLhnVJJFuMG2BX7nALr3544K3dxk2NlEPxPbNd3hs?purpose=inline)
+
+[keepclaw.ai](https://keepclaw.ai/ai-personal-assistant?utm_source=chatgpt.com)
+
+SAMAY should be capable of working when you are not actively chatting with it, but only for tasks you authorize.
+
+## **Background agent system**
+
+| Background service  | Function               |
+| ------------------- | ---------------------- |
+| Task scheduler      | Schedule tasks         |
+| Watcher             | Monitor events         |
+| Research monitor    | Monitor topics         |
+| Project monitor     | Track project status   |
+| Repository monitor  | Track GitHub activity  |
+| Reminder engine     | Reminders              |
+| Notification engine | Send notifications     |
+| Workflow engine     | Execute scheduled jobs |
+| Task queue          | Manage jobs            |
+| Agent supervisor    | Restart failed tasks   |
+| Heartbeat           | Service health         |
+| Event bus           | Trigger workflows      |
+
+## **Example automations**
+
+- Every morning, prepare a daily briefing.
+- Monitor AI research in selected topics.
+- Watch specific GitHub repositories.
+- Alert me about new issues.
+- Monitor my project builds.
+- Track task progress.
+- Check whether scheduled tasks failed.
+- Summarize important notifications.
+- Monitor my calendar.
+- Organize downloaded files.
+- Create reminders.
+- Summarize a completed project.
+- Monitor my application uptime.
+- Prepare weekly reports.
+- Monitor selected websites for changes.
+- Remind me about deadlines.
+
+## **Architecture**
+
+\#chatgpt-mermaid-\_r_1p2\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1p2\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1p2\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1p2\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1p2\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1p2\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1p2\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1p2\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1p2\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1p2\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1p2\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1p2\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1p2\_ p{margin:0;}#chatgpt-mermaid-\_r_1p2\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1p2\_ .label text,#chatgpt-mermaid-\_r_1p2\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ .node rect,#chatgpt-mermaid-\_r_1p2\_ .node circle,#chatgpt-mermaid-\_r_1p2\_ .node ellipse,#chatgpt-mermaid-\_r_1p2\_ .node polygon,#chatgpt-mermaid-\_r_1p2\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .rough-node .label text,#chatgpt-mermaid-\_r_1p2\_ .node .label text,#chatgpt-mermaid-\_r_1p2\_ .image-shape .label,#chatgpt-mermaid-\_r_1p2\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1p2\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .rough-node .label,#chatgpt-mermaid-\_r_1p2\_ .node .label,#chatgpt-mermaid-\_r_1p2\_ .image-shape .label,#chatgpt-mermaid-\_r_1p2\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1p2\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1p2\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1p2\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1p2\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1p2\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1p2\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1p2\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1p2\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1p2\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1p2\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1p2\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1p2\_ .icon-shape,#chatgpt-mermaid-\_r_1p2\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1p2\_ .icon-shape p,#chatgpt-mermaid-\_r_1p2\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1p2\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1p2\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1p2\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1p2\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1p2\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1p2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1p2\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1p2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1p2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1p2\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1p2\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1p2\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1p2\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1p2\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1p2\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1p2\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .node rect,#chatgpt-mermaid-\_r_1p2\_ .node circle,#chatgpt-mermaid-\_r_1p2\_ .node ellipse,#chatgpt-mermaid-\_r_1p2\_ .node polygon,#chatgpt-mermaid-\_r_1p2\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1p2\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1p2\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1p2\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1p2\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1p2\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Event / Schedule / TriggerJob QueueTask PlannerAgentToolsVerifierResultNotificationMemoryFailure Recovery
+
+## **Infrastructure**
+
+- n8n — [https://github.com/n8n-io/n8n](https://github.com/n8n-io/n8n?utm_source=chatgpt.com)
+- Temporal — [https://github.com/temporalio/temporal](https://github.com/temporalio/temporal?utm_source=chatgpt.com)
+- Redis — [https://github.com/redis/redis](https://github.com/redis/redis?utm_source=chatgpt.com)
+- Celery — [https://github.com/celery/celery](https://github.com/celery/celery?utm_source=chatgpt.com)
+
+My choice: LangGraph for AI agent state and task graphs; a queue and scheduler for independent background jobs. Avoid using four competing workflow engines at the beginning.
+
+## **24/7 reality**
+
+Your current laptop is not a suitable always-on server for everything.
+
+For your Dell Inspiron 3593 and the CPU/RAM limitations you've previously described, I would:
+
+- Run a lightweight local SAMAY node.
+- Use cloud models for complex tasks.
+- Use smaller local models for basic tasks.
+- Avoid running many heavy local models concurrently.
+- Avoid GPU-dependent assumptions.
+- Use remote access securely.
+- Run persistent backend services on a dedicated machine or VPS when practical.
+- Let your laptop connect as a device node.
+
+24/7 availability requires an always-on server, cloud deployment, or another online host. If the laptop is asleep or offline, its local applications, files and computer-control functions will not be available.
+
+# **14. SAMAY Mobile — Android and iOS**
+
+[AI Assistant Mobile App by Tonmoy Das on Dribbble](https://images.openai.com/static-rsc-4/EzfXO0TWRvZyared_38T2Kg3SZu0xXru91cWzixswV2xotR8dnLehiPvrMpRulPjDEtQiRKCde9D0Wf7sySHouPPycgJF8SIXJyE5jBD-CpBW-LVNYgaFo0kiGu7Lex5Ddep1us8UCwrS0KOFW_pMAPCroR1mr-qMVow_VfMeg0?purpose=inline)
+
+[Vira AI - Smart Personal Assistant by Nija Design for Nija Works on Dribbble](https://images.openai.com/static-rsc-4/uj9Q83pq8pROB_gPdQH3X_F3aYYeWN1iLtIwzqq9SWp9jH3wfHKEZhPVp8LkM-CWP5G8m8e13pYv7frCH98-uVMh6H5z_-U5TZyVBuTkBfhTOJ0JvT2mqFzivkPo5w4CiyF7Z7QGIkowi7pWiWs_OfjopxD-1qfNL55gsEpAUIY?purpose=inline)
+
+[AI-Powered Personal Assistant App by XongoLab Technologies LLP on Dribbble](https://images.openai.com/static-rsc-4/B9PY39zCBD5qMyLrLUtUnKIc19KazzpUsZtoeTY3DQXthEvzUzGxr-Qmq49CVc5t_9weclZmw-tpS8Elku_aBdjlohZe0Vaq3d9yJz7zUscshSVR3lw__gMFWkydOLLwBQOQRrRGLtI4MkQu0hkmwZy27Z7vhRHYHkGyCCCben4?purpose=inline)
+
+13
+
+Your mobile application should not simply be a scaled-down desktop application.
+
+It should be the remote companion.
+
+## **Mobile functions**
+
+| Feature               | Priority                      |
+| --------------------- | ----------------------------- |
+| Voice conversation    | Essential                     |
+| Chat                  | Essential                     |
+| Quick voice command   | Essential                     |
+| Notifications         | Essential                     |
+| Remote PC commands    | Essential                     |
+| Task management       | Essential                     |
+| Agent monitoring      | Essential                     |
+| File upload           | Essential                     |
+| File search           | High                          |
+| Camera vision         | High                          |
+| OCR                   | High                          |
+| Screen sharing        | Optional                      |
+| Mobile screen control | Platform-limited              |
+| App launching         | Platform-limited              |
+| Location              | Optional and permission-based |
+| Calendar              | High                          |
+| Reminders             | High                          |
+| Widgets               | High                          |
+| Offline mode          | High                          |
+| Voice dictation       | High                          |
+| Remote desktop        | Optional                      |
+
+## **Mobile-to-PC architecture**
+
+\#chatgpt-mermaid-\_r_1q7\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1q7\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1q7\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1q7\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_1q7\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1q7\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1q7\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1q7\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1q7\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1q7\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1q7\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1q7\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1q7\_ p{margin:0;}#chatgpt-mermaid-\_r_1q7\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1q7\_ .label text,#chatgpt-mermaid-\_r_1q7\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ .node rect,#chatgpt-mermaid-\_r_1q7\_ .node circle,#chatgpt-mermaid-\_r_1q7\_ .node ellipse,#chatgpt-mermaid-\_r_1q7\_ .node polygon,#chatgpt-mermaid-\_r_1q7\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .rough-node .label text,#chatgpt-mermaid-\_r_1q7\_ .node .label text,#chatgpt-mermaid-\_r_1q7\_ .image-shape .label,#chatgpt-mermaid-\_r_1q7\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1q7\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .rough-node .label,#chatgpt-mermaid-\_r_1q7\_ .node .label,#chatgpt-mermaid-\_r_1q7\_ .image-shape .label,#chatgpt-mermaid-\_r_1q7\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1q7\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1q7\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1q7\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1q7\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_1q7\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1q7\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1q7\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1q7\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_1q7\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1q7\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_1q7\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1q7\_ .icon-shape,#chatgpt-mermaid-\_r_1q7\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_1q7\_ .icon-shape p,#chatgpt-mermaid-\_r_1q7\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_1q7\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1q7\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_1q7\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1q7\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1q7\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1q7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1q7\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1q7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1q7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1q7\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1q7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1q7\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1q7\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_1q7\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1q7\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1q7\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .node rect,#chatgpt-mermaid-\_r_1q7\_ .node circle,#chatgpt-mermaid-\_r_1q7\_ .node ellipse,#chatgpt-mermaid-\_r_1q7\_ .node polygon,#chatgpt-mermaid-\_r_1q7\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1q7\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1q7\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1q7\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1q7\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_1q7\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Android / iOS SAMAYSecure GatewayAuthenticationDevice RegistryPC NodeCloud AgentsDesktop ToolsResearch / AI
+
+### **Connectivity**
+
+Use:
+
+- WebSocket.
+- HTTPS.
+- Device pairing.
+- Secure token authentication.
+- Tailscale or another private networking approach.
+- End-to-end protection where feasible.
+- Device authorization.
+- Session revocation.
+- Audit logs.
+
+### **Android**
+
+SAMAY can potentially interact with Android through:
+
+- Android Accessibility Services, with carefully designed permission and compliance controls.
+- Intent-based app launching.
+- Notifications.
+- Camera.
+- Microphone.
+- Clipboard, where platform and permission policies allow.
+- Media controls.
+- Local app APIs.
+- ADB for developer-controlled testing, not unrestricted production use.
+
+### **iOS**
+
+iOS is more restrictive.
+
+Use:
+
+- Shortcuts.
+- App intents where supported.
+- Siri integration where available.
+- App-specific APIs.
+- Push notifications.
+- Background tasks within Apple's rules.
+- Share extensions.
+- Voice interaction inside the app.
+
+SAMAY cannot guarantee unrestricted control over every application on Android or iOS. Operating-system permissions, sandboxing, background restrictions and platform policies limit what is possible.
+
+# **15. SAMAY UI/UX — clean, minimal and premium**
+
+[Nexa AI – Smart Assistant Dashboard by Nodus Labs for Nodus Labs - Product on Dribbble](https://images.openai.com/static-rsc-4/R8ytx9F7JPzdKVrOseWKbVUOAULLTqNbIbbFFY-JaDsp53KvwSEJGalFFZKhVzNk5Bn1izgEm9LAT-GXvhaJb5Kc1cUpDetan1sZWKLnd3pS1wOsxGk2BK6ZeJOhL7cA4wJPmRALEJ8Ier6Kp3H6v2WcVqS3CItV8Wb6yUnccnc?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27200082-Nexa-AI-Smart-Assistant-Dashboard?utm_source=chatgpt.com)
+
+Avoid the typical AI dashboard clutter: 30 cards, 18 gradients, 400 buttons and a graph that nobody understands.
+
+Build one calm interface.
+
+## **Desktop layout**
+
+Suggested desktop layout
+
+Sidebar
+
+Chats, Projects, Tasks, Agents, Memory, Skills
+
+Main Workspace
+
+Conversation, research, documents, task workspace
+
+Context Panel
+
+Files, memory, task context, selected agents
+
+Status Layer
+
+Voice, models, system status, notifications
+
+## **Navigation**
+
+```
+SAMAY
+│
+├── Home
+│
+├── Chat
+│   ├── Conversations
+│   ├── Voice
+│   └── New task
+│
+├── Workspace
+│   ├── Projects
+│   ├── Files
+│   ├── Research
+│   └── Notes
+│
+├── Agents
+│   ├── Active
+│   ├── Agent council
+│   ├── Task history
+│   └── Agent configuration
+│
+├── Tools
+│   ├── MCP
+│   ├── Applications
+│   ├── Integrations
+│   └── Computer
+│
+├── Memory
+│   ├── Personal
+│   ├── Projects
+│   ├── Knowledge
+│   └── Memory settings
+│
+├── Skills
+│
+├── Automation
+│   ├── Workflows
+│   ├── Schedule
+│   ├── Monitoring
+│   └── Notifications
+│
+└── Settings
+    ├── Models
+    ├── Voice
+    ├── Devices
+    ├── Security
+    ├── Privacy
+    └── System
+```
+
+## **Home screen**
+
+The home screen should not be an analytics dashboard.
+
+It should contain:
+
+- A conversational input — "What do you need?"
+- Voice button — conversation mode.
+- Active tasks — what's running.
+- Quick actions — small, configurable shortcuts.
+- Recent projects — resume work.
+- System status — minimal.
+
+### **Design principles**
+
+- Minimal.
+- Clean.
+- Responsive.
+- Light mode.
+- Dark mode.
+- Native-feeling animations.
+- No unnecessary boxes.
+- No giant dashboards.
+- Typography-first.
+- Command palette.
+- Keyboard shortcuts.
+- Accessible.
+- High performance.
+- Consistent across mobile and desktop.
+- Adaptive layouts.
+- Contextual panels.
+- Progressive disclosure.
+
+# **16. Other open-source projects worth studying**
+
+I would not use all of these as dependencies. Think of them as a research library for building SAMAY.
+
+## **Agent and coding systems**
+
+| Project       | Link                                                                                                          | Purpose                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| OpenClaw      | [https://github.com/openclaw/openclaw](https://github.com/openclaw/openclaw?utm_source=chatgpt.com)           | Personal agent architecture  |
+| OpenHands     | [https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands?utm_source=chatgpt.com) | Coding agent system          |
+| Goose         | [https://github.com/block/goose](https://github.com/block/goose?utm_source=chatgpt.com)                       | Desktop and MCP agent        |
+| LangGraph     | [https://github.com/langchain-ai/langgraph](https://github.com/langchain-ai/langgraph?utm_source=chatgpt.com) | Stateful agent workflows     |
+| PydanticAI    | [https://github.com/pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai?utm_source=chatgpt.com)     | Typed agents                 |
+| CrewAI        | [https://github.com/crewAIInc/crewAI](https://github.com/crewAIInc/crewAI?utm_source=chatgpt.com)             | Role-based agent teams       |
+| Mastra        | [https://github.com/mastra-ai/mastra](https://github.com/mastra-ai/mastra?utm_source=chatgpt.com)             | TypeScript agent development |
+| Vercel AI SDK | [https://github.com/vercel/ai](https://github.com/vercel/ai?utm_source=chatgpt.com)                           | Streaming AI UI and tools    |
+
+## **Computer and browser**
+
+| Project          | Link                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Browser Use      | [https://github.com/browser-use/browser-use](https://github.com/browser-use/browser-use?utm_source=chatgpt.com)                   |
+| Playwright       | [https://github.com/microsoft/playwright](https://github.com/microsoft/playwright?utm_source=chatgpt.com)                         |
+| Open Interpreter | [https://github.com/OpenInterpreter/open-interpreter](https://github.com/OpenInterpreter/open-interpreter?utm_source=chatgpt.com) |
+| PyAutoGUI        | [https://github.com/asweigart/pyautogui](https://github.com/asweigart/pyautogui?utm_source=chatgpt.com)                           |
+| Selenium         | [https://github.com/SeleniumHQ/selenium](https://github.com/SeleniumHQ/selenium?utm_source=chatgpt.com)                           |
+
+## **Voice**
+
+| Project                       | Link                                                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Whisper                       | [https://github.com/openai/whisper](https://github.com/openai/whisper?utm_source=chatgpt.com)                             |
+| faster-whisper                | [https://github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper?utm_source=chatgpt.com)             |
+| Silero VAD                    | [https://github.com/snakers4/silero-vad](https://github.com/snakers4/silero-vad?utm_source=chatgpt.com)                   |
+| Kokoro                        | [https://github.com/hexgrad/kokoro](https://github.com/hexgrad/kokoro?utm_source=chatgpt.com)                             |
+| Piper                         | [https://github.com/rhasspy/piper](https://github.com/rhasspy/piper?utm_source=chatgpt.com)                               |
+| LiveKit                       | [https://github.com/livekit/agents](https://github.com/livekit/agents?utm_source=chatgpt.com)                             |
+| Hugging Face Speech-to-Speech | [https://github.com/huggingface/speech-to-speech](https://github.com/huggingface/speech-to-speech?utm_source=chatgpt.com) |
+
+## **Memory and knowledge**
+
+| Project    | Link                                                                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------- |
+| pgvector   | [https://github.com/pgvector/pgvector](https://github.com/pgvector/pgvector?utm_source=chatgpt.com)         |
+| Mem0       | [https://github.com/mem0ai/mem0](https://github.com/mem0ai/mem0?utm_source=chatgpt.com)                     |
+| Letta      | [https://github.com/letta-ai/letta](https://github.com/letta-ai/letta?utm_source=chatgpt.com)               |
+| Graphiti   | [https://github.com/getzep/graphiti](https://github.com/getzep/graphiti?utm_source=chatgpt.com)             |
+| LlamaIndex | [https://github.com/run-llama/llama_index](https://github.com/run-llama/llama_index?utm_source=chatgpt.com) |
+
+## **UI**
+
+| Project       | Link                                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| shadcn/ui     | [https://github.com/shadcn-ui/ui](https://github.com/shadcn-ui/ui?utm_source=chatgpt.com)                         |
+| Radix UI      | [https://github.com/radix-ui/primitives](https://github.com/radix-ui/primitives?utm_source=chatgpt.com)           |
+| Tailwind CSS  | [https://github.com/tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss?utm_source=chatgpt.com) |
+| Framer Motion | [https://github.com/motiondivision/motion](https://github.com/motiondivision/motion?utm_source=chatgpt.com)       |
+| Tauri         | [https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri?utm_source=chatgpt.com)                 |
+| Flutter       | [https://github.com/flutter/flutter](https://github.com/flutter/flutter?utm_source=chatgpt.com)                   |
+
+## **Infrastructure**
+
+| Project   | Link                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------- |
+| Docker    | [https://github.com/docker/docker](https://github.com/docker/docker?utm_source=chatgpt.com)             |
+| Redis     | [https://github.com/redis/redis](https://github.com/redis/redis?utm_source=chatgpt.com)                 |
+| Temporal  | [https://github.com/temporalio/temporal](https://github.com/temporalio/temporal?utm_source=chatgpt.com) |
+| n8n       | [https://github.com/n8n-io/n8n](https://github.com/n8n-io/n8n?utm_source=chatgpt.com)                   |
+| Langfuse  | [https://github.com/langfuse/langfuse](https://github.com/langfuse/langfuse?utm_source=chatgpt.com)     |
+| Tailscale | [https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale?utm_source=chatgpt.com) |
+
+For the agent framework selection, the strongest starting point is LangGraph for durable graph-based workflows, with PydanticAI as a possible lightweight typed-agent layer. CrewAI and Mastra are alternatives, not things I'd immediately stack on top of the primary engine. Framework comparisons can be useful, but evaluate the actual license, dependencies, maintenance and capabilities of the versions you install.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+2
+
+
+
+# **17. Recommended SAMAY repository architecture**
+
+I would build this as a monorepo.
+
+One repository. Modular services. Shared contracts. Separate execution environments.
+
+```
+SAMAY/
+│
+├── apps/
+│   ├── desktop/
+│   │   ├── src/
+│   │   ├── src-tauri/
+│   │   └── ...
+│   │
+│   ├── mobile/
+│   │   ├── lib/
+│   │   ├── android/
+│   │   ├── ios/
+│   │   └── ...
+│   │
+│   ├── web/
+│   │   ├── src/
+│   │   └── ...
+│   │
+│   └── admin/
+│       └── ...
+│
+├── backend/
+│   ├── api/
+│   ├── core/
+│   │   ├── identity/
+│   │   ├── orchestrator/
+│   │   ├── context/
+│   │   ├── planner/
+│   │   ├── router/
+│   │   └── policy/
+│   │
+│   ├── agents/
+│   │   ├── orchestrator/
+│   │   ├── research/
+│   │   ├── coding/
+│   │   ├── computer/
+│   │   ├── academic/
+│   │   ├── business/
+│   │   ├── creative/
+│   │   ├── personal/
+│   │   └── reviewer/
+│   │
+│   ├── memory/
+│   │   ├── working/
+│   │   ├── episodic/
+│   │   ├── semantic/
+│   │   ├── procedural/
+│   │   └── projects/
+│   │
+│   ├── models/
+│   │   ├── openrouter/
+│   │   ├── gemini/
+│   │   ├── local/
+│   │   ├── ollama/
+│   │   └── routing/
+│   │
+│   ├── tools/
+│   │   ├── filesystem/
+│   │   ├── browser/
+│   │   ├── terminal/
+│   │   ├── desktop/
+│   │   ├── mobile/
+│   │   ├── github/
+│   │   ├── research/
+│   │   ├── documents/
+│   │   └── system/
+│   │
+│   ├── mcp/
+│   │   ├── registry/
+│   │   ├── clients/
+│   │   ├── policies/
+│   │   └── ...
+│   │
+│   ├── voice/
+│   │   ├── stt/
+│   │   ├── tts/
+│   │   ├── vad/
+│   │   ├── streaming/
+│   │   └── ...
+│   │
+│   ├── automation/
+│   │   ├── scheduler/
+│   │   ├── events/
+│   │   ├── jobs/
+│   │   └── ...
+│   │
+│   ├── security/
+│   │   ├── approvals/
+│   │   ├── sandbox/
+│   │   ├── secrets/
+│   │   ├── audit/
+│   │   └── ...
+│   │
+│   ├── evals/
+│   └── ...
+│
+├── packages/
+│   ├── ui/
+│   ├── contracts/
+│   ├── api-client/
+│   ├── design-system/
+│   ├── types/
+│   └── ...
+│
+├── skills/
+│   ├── core/
+│   ├── coding/
+│   ├── research/
+│   ├── academic/
+│   ├── business/
+│   ├── personal/
+│   ├── computer/
+│   └── ...
+│
+├── mcp-servers/
+│
+├── docs/
+│   ├── architecture/
+│   ├── security/
+│   ├── development/
+│   ├── api/
+│   └── ...
+│
+├── infra/
+│   ├── docker/
+│   ├── deployment/
+│   ├── monitoring/
+│   └── ...
+│
+├── tests/
+│
+├── scripts/
+│
+├── .github/
+│   └── workflows/
+│
+├── AGENTS.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+├── README.md
+└── ...
+```
+
+## **Suggested stack by language**
+
+| Area               | Language                         |
+| ------------------ | -------------------------------- |
+| Desktop            | TypeScript + Rust                |
+| Mobile             | Dart                             |
+| Backend            | Python                           |
+| Agent workflows    | Python                           |
+| Computer adapters  | Python + Rust + OS-specific APIs |
+| Browser automation | TypeScript or Python             |
+| Database           | SQL                              |
+| Skills             | Markdown + scripts               |
+| MCP                | TypeScript and Python            |
+| Infrastructure     | Docker + YAML                    |
+
+### **Do not over-engineer the first version**
+
+This architecture is the target structure. Do not implement 40 services immediately.
+
+Build a modular monolith first:
+
+- One backend.
+- One desktop app.
+- One mobile app.
+- One database.
+- One orchestrator.
+- One tool registry.
+- One security engine.
+- One memory system.
+
+Split services only when a real operational need arises.
+
+# **18. The development roadmap — build SAMAY in stages**
+
+**Don't try to build the entire Jarvis universe in week one. Build the foundation that can grow into it.**
+
+## **Phase 0 — Architecture and repository audit**
+
+Goal: Establish a production-grade foundation.
+
+- Create SAMAY repository.
+- Define product architecture.
+- Define technical stack.
+- Define security boundaries.
+- Define model abstraction.
+- Define tool abstraction.
+- Define agent abstraction.
+- Define skill format.
+- Define MCP architecture.
+- Define memory architecture.
+- Define UI design system.
+- Create project documentation.
+- Create AGENTS.md.
+- Establish test infrastructure.
+- Establish Git workflow.
+- Define deployment strategy.
+
+## **Phase 1 — SAMAY Core**
+
+Goal: Build the functional AI assistant.
+
+- Desktop shell.
+- Chat interface.
+- Backend API.
+- OpenRouter integration.
+- Gemini provider integration.
+- Model selector.
+- Streaming responses.
+- Chat history.
+- Context manager.
+- Basic memory.
+- System prompt.
+- Model fallback.
+- Settings.
+- Cost tracking.
+
+## **Phase 2 — SAMAY Brain**
+
+- Model router.
+- Model registry.
+- Provider health.
+- Dynamic model discovery.
+- Task classification.
+- Routing rules.
+- Token budgets.
+- Context compression.
+- Retry.
+- Fallback.
+- Model benchmarking.
+
+## **Phase 3 — SAMAY Agent Engine**
+
+- LangGraph integration.
+- Task planner.
+- Agent registry.
+- Agent execution.
+- Parallel agents.
+- Checkpointing.
+- Task recovery.
+- Agent supervisor.
+- Verifier.
+- Agent tracing.
+- Task cancellation.
+- Agent permissions.
+
+## **Phase 4 — SAMAY Tools**
+
+- Filesystem.
+- Browser.
+- Terminal.
+- GitHub.
+- PDF.
+- OCR.
+- Document creation.
+- Spreadsheet.
+- Research.
+- MCP registry.
+- MCP client.
+- Tool permissions.
+- Tool logs.
+
+## **Phase 5 — SAMAY Voice**
+
+- Microphone.
+- STT.
+- VAD.
+- TTS.
+- Streaming.
+- Interruptions.
+- Conversation mode.
+- Voice selection.
+- Voice settings.
+- Multilingual support.
+
+## **Phase 6 — SAMAY Computer**
+
+- Screenshot.
+- Screen understanding.
+- Mouse.
+- Keyboard.
+- Window management.
+- Application launching.
+- Terminal.
+- File management.
+- Permission engine.
+- Sandbox.
+- Desktop task execution.
+
+## **Phase 7 — SAMAY Memory**
+
+- Structured memory.
+- Vector search.
+- Episodic memory.
+- Semantic memory.
+- Project memory.
+- Knowledge graph.
+- Memory retrieval.
+- Memory consolidation.
+- Memory editing.
+- Memory export.
+- Privacy settings.
+
+## **Phase 8 — SAMAY Research**
+
+- Search engine integration.
+- Academic APIs.
+- PDF extraction.
+- Source collection.
+- Citation verification.
+- Research graph.
+- Research agents.
+- Data analysis.
+- Notebook execution.
+- Reports.
+- Presentations.
+- Independent review.
+
+## **Phase 9 — SAMAY Mobile**
+
+- Flutter application.
+- Chat.
+- Voice.
+- Secure device pairing.
+- Notifications.
+- Remote commands.
+- File uploads.
+- Task monitoring.
+- Agent monitoring.
+- Camera.
+- OCR.
+- Quick actions.
+- Offline functionality.
+
+## **Phase 10 — SAMAY Automation**
+
+- Scheduler.
+- Background agents.
+- Task queues.
+- Event triggers.
+- Notifications.
+- Job recovery.
+- Monitoring.
+- Agent watchdog.
+- Recurring workflows.
+
+## **Phase 11 — SAMAY Intelligence**
+
+- Adaptive personality.
+- Mood-aware response style.
+- Personal routines.
+- Preference learning.
+- Daily briefing.
+- Proactive assistance.
+- Project monitoring.
+- Contextual recommendations.
+
+## **Phase 12 — Production**
+
+- Security audit.
+- Performance optimization.
+- UI audit.
+- Reliability audit.
+- Cost optimization.
+- Model evaluations.
+- Error handling.
+- Privacy audit.
+- Backup.
+- Recovery.
+- Cross-platform testing.
+- Deployment.
+- Documentation.
+
+# **19. The exact development tools I recommend**
+
+Since you want SAMAY built using AI coding tools like Antigravity, Cursor and Claude-style agents, I would prepare this environment.
+
+| Tool        | Purpose             | Link                                                                                                                    |
+| ----------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Antigravity | AI development      | [https://antigravity.google/](https://antigravity.google/?utm_source=chatgpt.com)                                       |
+| Cursor      | AI coding           | [https://cursor.com/](https://cursor.com/?utm_source=chatgpt.com)                                                       |
+| VS Code     | Development         | [https://code.visualstudio.com/](https://code.visualstudio.com/?utm_source=chatgpt.com)                                 |
+| OpenCode    | AI coding agent     | [https://github.com/anomalyco/opencode](https://github.com/anomalyco/opencode?utm_source=chatgpt.com)                   |
+| Claude Code | AI coding agent     | [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code?utm_source=chatgpt.com) |
+| Codex       | AI coding agent     | [https://github.com/openai/codex](https://github.com/openai/codex?utm_source=chatgpt.com)                               |
+| Gemini CLI  | Terminal agent      | [https://github.com/google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli?utm_source=chatgpt.com)       |
+| GitHub      | Repository          | [https://github.com/](https://github.com/?utm_source=chatgpt.com)                                                       |
+| Docker      | Containers          | [https://www.docker.com/](https://www.docker.com/?utm_source=chatgpt.com)                                               |
+| PostgreSQL  | Database            | [https://www.postgresql.org/](https://www.postgresql.org/?utm_source=chatgpt.com)                                       |
+| Langfuse    | AI observability    | [https://langfuse.com/](https://langfuse.com/?utm_source=chatgpt.com)                                                   |
+| Tailscale   | Device connectivity | [https://tailscale.com/](https://tailscale.com/?utm_source=chatgpt.com)                                                 |
+
+## **The development workflow**
+
+\#chatgpt-mermaid-\_r_25m\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_25m\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_25m\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_25m\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_25m\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_25m\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_25m\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_25m\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_25m\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_25m\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_25m\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_25m\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_25m\_ p{margin:0;}#chatgpt-mermaid-\_r_25m\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_25m\_ .label text,#chatgpt-mermaid-\_r_25m\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ .node rect,#chatgpt-mermaid-\_r_25m\_ .node circle,#chatgpt-mermaid-\_r_25m\_ .node ellipse,#chatgpt-mermaid-\_r_25m\_ .node polygon,#chatgpt-mermaid-\_r_25m\_ .node path{fill:rgb(240, 234, 251);stroke:rgb(184, 151, 244);stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .rough-node .label text,#chatgpt-mermaid-\_r_25m\_ .node .label text,#chatgpt-mermaid-\_r_25m\_ .image-shape .label,#chatgpt-mermaid-\_r_25m\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_25m\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .rough-node .label,#chatgpt-mermaid-\_r_25m\_ .node .label,#chatgpt-mermaid-\_r_25m\_ .image-shape .label,#chatgpt-mermaid-\_r_25m\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_25m\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_25m\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_25m\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_25m\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_25m\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_25m\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_25m\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_25m\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_25m\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_25m\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_25m\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_25m\_ .icon-shape,#chatgpt-mermaid-\_r_25m\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_25m\_ .icon-shape p,#chatgpt-mermaid-\_r_25m\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_25m\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_25m\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_25m\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_25m\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_25m\_ .node .neo-node{stroke:rgb(184, 151, 244);}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_25m\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_25m\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node .neo-line path{stroke:rgb(184, 151, 244);filter:none;}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_25m\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_25m\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_25m\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_25m\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_25m\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_25m\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(107, 58, 180);}#chatgpt-mermaid-\_r_25m\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_25m\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_25m\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .node rect,#chatgpt-mermaid-\_r_25m\_ .node circle,#chatgpt-mermaid-\_r_25m\_ .node ellipse,#chatgpt-mermaid-\_r_25m\_ .node polygon,#chatgpt-mermaid-\_r_25m\_ .node path{fill:rgb(239, 229, 254);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_25m\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_25m\_ .mermaid-decision .label-container{fill:rgb(249, 245, 254);stroke:rgb(215, 206, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_25m\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_25m\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_25m\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}IdeaBrainstormPRDArchitectureImplementation PlanAgent CodingTestsReviewSecurity AuditRelease
+
+### **The workflow for every feature**
+
+1. Brainstorm.
+2. Understand the requirements.
+3. Inspect the codebase.
+4. Define the solution.
+5. Create an implementation plan.
+6. Identify risks.
+7. Implement.
+8. Test.
+9. Review.
+10. Fix.
+11. Verify.
+12. Document.
+13. Commit.
+
+This is exactly where the Karpathy-style simplicity skill and Superpowers workflow should influence the coding agents.
+
+# **20. Master instruction for Antigravity / Cursor / OpenCode**
+
+**This is the foundational project instruction I would use to start building SAMAY.**
+
+Create this as `AGENTS.md` in the root of the repository. It is also suitable as a foundational prompt for an AI coding agent when starting the project.
+
+# SAMAY — MASTER ENGINEERING DIRECTIVE
+
+## PROJECT IDENTITY
+
+Project Name: SAMAY
+
+Product Vision: Build an intelligent, adaptive, personal AI operating system that operates across desktop, mobile and web, with a secure, modular, multi-agent architecture.
+
+SAMAY is not merely a chatbot. It is a personal AI assistant, researcher, developer, computer operator, knowledge system, automation engine and intelligent companion.
+
+The objective is to build a powerful, extensible, maintainable, secure, privacy-aware and cross-platform AI ecosystem.
+
+## CORE OBJECTIVES
+
+SAMAY must be capable of:
+
+1. Natural human-like conversational interaction.
+2. Adaptive communication style.
+3. Voice interaction.
+4. Multimodal input and output.
+5. Intelligent model selection.
+6. Cloud and local AI.
+7. Multi-agent collaboration.
+8. Parallel agent execution.
+9. Long-term memory.
+10. Context engineering.
+11. Knowledge graph capabilities.
+12. Web research.
+13. Scientific research.
+14. Academic assistance.
+15. Coding and software development.
+16. Desktop interaction.
+17. File management.
+18. Browser automation.
+19. Tool integrations.
+20. MCP support.
+21. Skills management.
+22. Task automation.
+23. Background jobs.
+24. Scheduling.
+25. Notifications.
+26. Android integration.
+27. iOS integration.
+28. Linux integration.
+29. Windows integration.
+30. macOS integration.
+31. Web interface.
+32. Secure execution.
+33. Persistent workflows.
+34. Task verification.
+35. Continuous improvement through evaluations.
+
+## ENGINEERING PRINCIPLES
+
+- Think before coding.
+- Understand the existing codebase before modifying it.
+- Prioritize simplicity.
+- Avoid unnecessary abstractions.
+- Avoid overengineering.
+- Avoid duplicate functionality.
+- Avoid mock implementations in production features.
+- Do not invent tool capabilities.
+- Do not fabricate API responses.
+- Do not claim a task is completed without verification.
+- Use official documentation.
+- Prefer maintained open-source projects.
+- Review licenses before integrating code.
+- Design modular interfaces.
+- Maintain consistent coding standards.
+- Keep architecture documented.
+- Maintain test coverage for critical functionality.
+- Use error handling.
+- Maintain observability.
+- Protect user data.
+- Preserve existing working functionality.
+- Do not unnecessarily rewrite working code.
+- Do not silently introduce breaking changes.
+- Build reusable components.
+- Optimize for maintainability and performance.
+- Build actual functionality rather than decorative interfaces.
+
+## ARCHITECTURE
+
+Build SAMAY as a modular monolith initially.
+
+Components:
+
+- Desktop application.
+- Mobile application.
+- Web application.
+- Backend API.
+- AI orchestrator.
+- Model registry.
+- Model router.
+- Agent registry.
+- Agent execution engine.
+- Context manager.
+- Memory system.
+- Knowledge graph.
+- Tool registry.
+- MCP registry.
+- Skills manager.
+- Voice engine.
+- Computer-control engine.
+- Research engine.
+- Automation engine.
+- Scheduler.
+- Security engine.
+- Approval engine.
+- Observability.
+- Evaluation framework.
+
+Do not prematurely split the architecture into unnecessary microservices.
+
+## MODEL SYSTEM
+
+Implement a provider-independent model abstraction.
+
+Support configurable providers, including:
+
+- OpenRouter.
+- Google Gemini.
+- OpenAI.
+- Anthropic.
+- DeepSeek.
+- Qwen.
+- Mistral.
+- Ollama.
+- llama.cpp.
+- Other compatible providers.
+
+Requirements:
+
+- Dynamic model discovery where APIs support it.
+- Provider configuration.
+- Secure credential storage.
+- Model capability metadata.
+- Context-window metadata.
+- Cost tracking where data is available.
+- Model routing.
+- Task-based model selection.
+- Fallback providers.
+- Retry policies.
+- Model health.
+- Model testing.
+- Token budgets.
+- Streaming responses.
+- Multimodal support where available.
+
+Never hardcode assumed future model IDs.
+
+Verify model availability and API compatibility before implementation.
+
+## AGENT SYSTEM
+
+Build a graph-based multi-agent architecture.
+
+The system must support:
+
+- Orchestrator.
+- Specialized agents.
+- Agent registration.
+- Agent configuration.
+- Agent tools.
+- Agent permissions.
+- Parallel execution.
+- Shared task state.
+- Task delegation.
+- Task dependencies.
+- Task prioritization.
+- Task cancellation.
+- Checkpointing.
+- Recovery.
+- Agent supervision.
+- Output synthesis.
+- Independent verification.
+- Agent evaluation.
+- Token limits.
+- Execution limits.
+- Conflict resolution.
+
+Use graph-based workflows with explicit states, transitions, retries, checkpoints and human approval.
+
+Avoid unbounded agent loops.
+
+## HARNESS
+
+Every task must have an execution lifecycle:
+
+1. Understand the task.
+2. Assemble context.
+3. Identify constraints.
+4. Plan.
+5. Evaluate permissions.
+6. Execute.
+7. Observe.
+8. Verify.
+9. Replan if necessary.
+10. Deliver.
+11. Save relevant memory.
+
+The harness must maintain task state, handle failures, track tool usage, preserve execution logs and prevent uncontrolled execution.
+
+## MEMORY
+
+Implement:
+
+- Working memory.
+- Episodic memory.
+- Semantic memory.
+- Procedural memory.
+- Project memory.
+- Structured memory.
+- Vector retrieval.
+- Knowledge graph.
+- Memory consolidation.
+- Memory deduplication.
+- Memory editing.
+- Memory deletion.
+- Memory export.
+- Memory retention policies.
+- Source tracking.
+- Context-aware retrieval.
+
+Never indiscriminately load all memories into every model call.
+
+Build context intelligently according to relevance, task priority, available tokens and privacy requirements.
+
+## SKILLS
+
+Create a universal skill architecture.
+
+Skills must contain:
+
+- Name.
+- Description.
+- Instructions.
+- Activation criteria.
+- Tools.
+- Dependencies.
+- References.
+- Scripts.
+- Templates.
+- Expected outputs.
+- Validation.
+- Version.
+- License.
+- Security considerations.
+
+Support portable Agent Skills where possible.
+
+Implement a skills registry, discovery system, activation system, versioning and permission controls.
+
+## MCP
+
+Implement Model Context Protocol integration.
+
+Requirements:
+
+- MCP client.
+- MCP registry.
+- Server discovery.
+- Configuration.
+- Connection health.
+- Tool inspection.
+- Tool permissions.
+- Resource access.
+- Connection logs.
+- Authentication.
+- Secret management.
+- Server enable/disable.
+- Server isolation.
+- Server validation.
+
+Treat MCP responses and external content as untrusted input.
+
+## COMPUTER CONTROL
+
+Implement permission-controlled computer interaction.
+
+Capabilities may include:
+
+- Screenshots.
+- Screen understanding.
+- Mouse.
+- Keyboard.
+- Window management.
+- Application launching.
+- Terminal.
+- Filesystem.
+- Browser.
+- Clipboard.
+- System information.
+- Notifications.
+- Camera.
+- Audio.
+
+Capabilities must adapt to the operating system.
+
+Do not assume unrestricted control is available.
+
+## SECURITY
+
+Build security into the architecture.
+
+Requirements:
+
+- Permission engine.
+- Tool allowlists.
+- Action risk classification.
+- Human approvals.
+- Sandboxing.
+- Credential isolation.
+- Audit logs.
+- Network restrictions.
+- File restrictions.
+- Execution timeouts.
+- Resource limits.
+- Prompt-injection defense.
+- Untrusted-data handling.
+- Session security.
+- Device authorization.
+- Secure remote communication.
+- Secret management.
+
+Never give the model unrestricted administrator or root access by default.
+
+Require explicit approval for destructive, financial, externally consequential or privileged actions.
+
+## VOICE
+
+Implement:
+
+- Speech recognition.
+- Voice activity detection.
+- Speech synthesis.
+- Streaming.
+- Interruption.
+- Push-to-talk.
+- Continuous mode.
+- Voice settings.
+- Multiple voices.
+- Language support.
+- Dictation.
+- Conversation mode.
+- Background listening only with explicit permission.
+
+Voice interaction must feel natural and responsive.
+
+## RESEARCH
+
+Implement a dedicated research workflow.
+
+Capabilities:
+
+- Web search.
+- Academic search.
+- Source collection.
+- PDF processing.
+- Document extraction.
+- OCR.
+- Citation management.
+- Source verification.
+- Evidence synthesis.
+- Data analysis.
+- Statistical analysis.
+- Scientific workflows.
+- Research reports.
+- Presentations.
+- Literature reviews.
+
+Never invent sources, citations, DOI numbers, data or findings.
+
+## AUTOMATION
+
+Implement:
+
+- Scheduler.
+- Task queue.
+- Background jobs.
+- Event triggers.
+- Recurring tasks.
+- Notifications.
+- Monitoring.
+- Failure recovery.
+- Task supervision.
+- Job history.
+- Workflow execution.
+
+Automation must be permission-controlled.
+
+## CROSS-PLATFORM
+
+Desktop:
+
+- Linux.
+- Windows.
+- macOS.
+
+Mobile:
+
+- Android.
+- iOS.
+
+Web:
+
+- Browser-based access.
+
+Use a shared backend and shared API contracts.
+
+Device-specific capabilities must be implemented using appropriate platform APIs.
+
+## UI/UX
+
+Design SAMAY with:
+
+- Minimal interface.
+- Premium visual quality.
+- Light mode.
+- Dark mode.
+- Responsive design.
+- Accessible components.
+- Keyboard shortcuts.
+- Command palette.
+- Streaming conversation.
+- Contextual panels.
+- Agent monitoring.
+- Task monitoring.
+- Model configuration.
+- Memory management.
+- MCP management.
+- Skills management.
+- Automation management.
+- Device management.
+- Security settings.
+
+Avoid clutter, unnecessary cards, excessive animations and redundant navigation.
+
+Prioritize usability, clarity, speed and consistency.
+
+## DEVELOPMENT WORKFLOW
+
+For every feature:
+
+1. Inspect.
+2. Understand.
+3. Brainstorm.
+4. Define requirements.
+5. Plan.
+6. Identify risks.
+7. Implement.
+8. Test.
+9. Review.
+10. Verify.
+11. Document.
+12. Commit.
+
+Do not implement a large feature without a written implementation plan.
+
+## TESTING
+
+Implement:
+
+- Unit tests.
+- Integration tests.
+- Agent tests.
+- Tool tests.
+- API tests.
+- UI tests.
+- Security tests.
+- Regression tests.
+- Performance tests.
+- Model evaluation.
+- Workflow evaluation.
+
+Verify every major feature.
+
+## DEVELOPMENT STATUS
+
+Maintain:
+
+- ROADMAP.md
+- ARCHITECTURE.md
+- SECURITY.md
+- AGENTS.md
+- README.md
+- CHANGELOG.md
+- IMPLEMENTATION_STATUS.md
+- TECHNICAL_DECISIONS.md
+
+Track:
+
+- Completed.
+- In progress.
+- Planned.
+- Blocked.
+- Failed.
+- Verified.
+
+## IMPLEMENTATION RULE
+
+Do not attempt to build the entire ecosystem in one uncontrolled coding session.
+
+Build incrementally.
+
+Start by auditing the development environment and defining the architecture.
+
+Then create a complete implementation plan.
+
+Then implement the foundational system.
+
+Proceed feature by feature.
+
+Verify every phase before moving to the next.
+
+SAMAY must be a real, functional application.
+
+No fake buttons.
+
+No simulated tool results.
+
+No placeholder implementations presented as completed features.
+
+No fabricated data.
+
+No unnecessary complexity.
+
+The final goal is a powerful, reliable, intelligent, secure, adaptive and extensible personal AI operating system.
+
+# **21. The first command to give your coding agent**
+
+Do not ask Antigravity to build everything immediately. Start with an architecture audit and plan.
+
+You are the Chief AI Architect, Principal Software Engineer, Security Engineer and Product Designer responsible for initiating the SAMAY Personal AI Operating System.
+
+Read the entire AGENTS.md file first.
+
+I want to build SAMAY into a powerful, modular, cross-platform personal AI operating system capable of natural conversation, voice interaction, computer control, multi-agent orchestration, coding, scientific research, memory, MCP integrations, skills, automation, and mobile connectivity.
+
+YOUR FIRST TASK IS NOT TO START CODING.
+
+Perform a comprehensive architecture and implementation audit.
+
+PHASE A — ENVIRONMENT AUDIT
+
+Inspect the actual development environment, available tools, installed software, languages, frameworks, operating system, repository state, hardware limitations and development capabilities.
+
+PHASE B — RESEARCH
+
+Evaluate the relevant open-source projects, frameworks, tools, libraries, model providers, MCP servers, skills and architectures.
+
+Verify compatibility, licensing, maintenance and security.
+
+PHASE C — ARCHITECTURE
+
+Propose the complete architecture of SAMAY.
+
+Identify the foundational components, modules, data flows, dependencies, security boundaries and implementation priorities.
+
+PHASE D — IMPLEMENTATION PLAN
+
+Create a complete staged implementation plan.
+
+For every stage, specify:
+
+- Objective.
+- Features.
+- Architecture.
+- Dependencies.
+- Files and modules.
+- Technologies.
+- Security.
+- Tests.
+- Acceptance criteria.
+- Risks.
+- Estimated complexity.
+
+PHASE E — UI/UX
+
+Create a complete minimal, professional, responsive UI/UX architecture for desktop, mobile and web.
+
+PHASE F — AGENT SYSTEM
+
+Define the orchestrator, agent registry, graph engine, task state, parallel execution, recovery, verification and permissions.
+
+PHASE G — MEMORY
+
+Define working memory, episodic memory, semantic memory, procedural memory, project memory, vector retrieval and knowledge graph.
+
+PHASE H — SECURITY
+
+Create the security architecture for computer control, MCP, tools, scripts, browser automation, device communication, credentials, permissions and sandboxing.
+
+PHASE I — DOCUMENTATION
+
+Create the foundational architecture documents and implementation roadmap.
+
+PHASE J — REVIEW
+
+Evaluate the proposed architecture against reliability, simplicity, performance, maintainability, security, cross-platform compatibility and future scalability.
+
+Do not fabricate audit results.
+
+Do not invent installed software.
+
+Do not invent repository content.
+
+Do not implement features before the audit and architecture are complete.
+
+Present the audit findings and complete implementation plan.
+
+Wait for my approval before beginning implementation.
+
+# **22. My recommended first implementation for your actual hardware**
+
+Because your Dell laptop has limited processing power and RAM, I would not start by building a huge local model engine.
+
+**Start with cloud intelligence and a lightweight local execution node.**
+
+SAMAY V1 — Practical configuration
+
+[FerrisMind/Oxide-Lab: Modern desktop application (Rust + Tauri v2 + Svelte 5 + Candle (HF)) for communicating with AI models that runs completely locally on your computer. No subscriptions, no data sent to the internet — just you and your personal AI assistant | Gitverse](https://images.openai.com/static-rsc-4/J7QGAaKgcc5zms_IF6sibJeBYFYIXV5qsSx0ZHrlmaZlHI3YS-7-1VzTF6PNyXn_mg-x-14L7cLisv0C9w4WGjgnFn_-I3w3Wh-7C-HtwLNmjgC5YGStiCByjwmH9tbP-wC6-nUI3gBq0uBVtMMjg5PzGbvvLCB45ZcNOyJWudw?purpose=inline)
+
+**Desktop**
+
+Tauri + React + TypeScript
+
+[FastAPI Training online | Certification Course](https://images.openai.com/static-rsc-4/3oqMqrp7oPRSriMt9xXVBHZHsPei8fEWuA-8L4K7XuJ6mr_sRjvu-9xG8XhwQ6Cxii8kMDYBf2IPpic0w9lsd_WWzuUoqZsnVObn85H1cUBOsBkrUM-hiHgqvF7zNkL7ioxWOvl6qzqnTZgxAN23QuSS09nFm6DaRwaX6wcibpI?purpose=inline)
+
+**Backend**
+
+Python + FastAPI
+
+[OpenRouter vs Claude Direct API: Pros and Cons for Scaling AI Apps](https://images.openai.com/static-rsc-4/XVYyX1v31TtVro49cQiUr9P0dvcJBN7aaradk2WENxtnuNiLzV5TXLgTRffzM6-jQ1IvBcZYItmfawf7-pJmhfMQElDuftepFbtyc7SEnq-dGBgLRgbKxI4jztzk9VM8bjU8xFomPf3qnY7gsiE8dXNDNd50Sr4bCgePKFI5lE0?purpose=inline)
+
+**Cloud intelligence**
+
+OpenRouter + direct Gemini API as needed
+
+[Ollama Download | TechSpot](https://images.openai.com/static-rsc-4/t4LcSkNVX-jP4Wb5xFzAdkoXjRmbn99z1jq3GDm6A5FcytNQlN30yDj1nZ1hwXhUKYe7yo6QcMUgx6MFKF5FzK7Lb9PgDD6C_voAOSSBfzjqHZI3xWLUAx3X3aYEf6hKOt_oURUme8z90eAlrL-CIzwdx0Q27WLp9hDb9VWWZOI?purpose=inline)
+
+**Local AI**
+
+Ollama, small models, optional
+
+[Qbit Labs | AI-First MVP Studio](https://images.openai.com/static-rsc-4/6uTjTK_ypWUnb5yDrFgHDv0HqGzlcy9xVeQguw4rJ4a5INGFhiqlR2mwBCLUtxr556fgwceESoauyytugtSZazCS99REkZhL2dzXQ7kgnOnm6d8dN6uovsm8Vy4QoN8PKMG32VORvYjTacS-iuEN0OHRQ0cAqnMUH-bKdzw1LFw?purpose=inline)
+
+**Agent engine**
+
+LangGraph
+
+[Is pgvector Free? Pricing & Free Tier Explained](https://images.openai.com/static-rsc-4/KTU1tQE-NuLK2YdSAGLavwIOWcoAINwzbW3yWB6GqfREKQQZmFIR74Ogl7OUm__VuFIivOYfScFl8m3lUAWxJXMahFEU5i6Pzt2f_WtvKEq8XtZOxl2bh5XeQ-ZOahv0QbifY7waoZQ2DE4U23hKFi4kMHgYtc0XJWkT7EJdLnY?purpose=inline)
+
+**Memory**
+
+PostgreSQL + pgvector, or lighter storage for initial local mode
+
+[Whisper – DPHN](https://images.openai.com/static-rsc-4/7dsK_Jh4BBdMLS6-5AjqkGJ2Wlfuc9FRGY4KZ_HnYlYzMiWgPrHOcPG_4Q15bwPjkBHIg7QvtqvKQiOIsmpl4JHyHu74ENna6XY9dCBsAuPtfgW3fADc9B4NJ6K6242Uk1YmY2FFVnegNN5DJmYZPdUvmpvEjMBtqUOawwwPCJg?purpose=inline)
+
+**Voice**
+
+faster-whisper + Kokoro, optimized local configurations
+
+[Playwright — Features and Comparison | by leedohyung28 | Medium](https://images.openai.com/static-rsc-4/F5rN5e9g7czoZDE6rw_2bNOJnk2-jLtlCtHULvQ3hPE-NN5S9gNSPvtQqtqweZjcb8nl9eUCbSaiV3CW6MhXqq8LniQ-dB9xJNfO5eplsSFRN7-jsAjaZaHgGA-B4VUqoW41RbAKKy5CUDfwSs_a1ZyRP7NdzSjt8NfLbpZxe1w?purpose=inline)
+
+**Browser**
+
+Playwright
+
+[Learn How to Develop, Deploy, and Run Your Application with Docker | by Neeraj Kushwaha | Medium](https://images.openai.com/static-rsc-4/vpeCahKUt8HLTzNJcfyZuraqvPe4DYkQcZ6H_bYFxktcjGE9IzKNCy_2wzufjFg1CV4gCPUSKqyNqOP1LsjwqsGi_Ptm9bXovNu4KVQgDh00UrSckl0PXpeQz3Fy185kJss3Wgjsqi7965WWyoiWi3LAsk2u_qRKHUOJ4rIUl0s?purpose=inline)
+
+**Execution**
+
+Restricted containers, selective use
+
+[Flutter or android - حسوب I/O](https://images.openai.com/static-rsc-4/Cw7lvCHk_2xR0vwqM19xwGXZn4Zg0ASS_x86ubCX14rLibZLLu6luoBbXoe-G75AeM_tUB3zlJG4H7ZgBfSLMITCyqEL7WU5wNL7aU397f9EVsqfDOac4QutG6o9s0mhCGtRRB8gggJu8_tLAnkZpevXQeo6nGCaDtrm_cGtKns?purpose=inline)
+
+**Mobile**
+
+Flutter Android/iOS
+
+### **Start with these 10 capabilities**
+
+1. Chat — streaming, context-aware conversations.
+2. Model router — OpenRouter, Gemini, local models.
+3. Memory — project, conversation and personal context.
+4. Voice — speech recognition, synthesis, interruptions.
+5. Computer — screenshot, file access, application launching and approved actions.
+6. Browser — search and controlled automation.
+7. Agents — orchestrator and three specialist agents.
+8. Skills — reusable procedures and capabilities.
+9. Research — source-grounded research and documents.
+10. Mobile companion — chat, voice, remote tasks and notifications.
+
+# **23. What makes SAMAY genuinely exceptional?**
+
+The secret is not adding the most tools, the most agents, or the biggest model.
+
+It's building these seven things correctly.
+
+[Artificial intelligence brain. Icon with reflection on white background](https://images.openai.com/static-rsc-4/BpIiS8i7KTTsneSvE_0fvItNeOZBWVqz6hax__WFg0Yb-IzOG_lWDPy3yS96IKcn9fRkr7LtJ13FR2YTomNuxp-jWiIViWpsDIyjajYzSKDXOGNZbiJrVqw8KzJMSNRb9qVQifV11qQhjUUD41pOKJLPjNCOru6UY6pOlOaiZuNArs9x2_zhUrJLNWShWsKb?purpose=inline)
+
+**1. Intelligence routing**
+
+Always select the appropriate model and tools for the task, without unnecessary expense.
+
+[The AI Memory Layer: What It Is, How It Works and Why Agents Need It (2026)](https://images.openai.com/static-rsc-4/DuRSImZPWtSwlr5bYjJFSjLgjWAkKeqHo4qYMdxxqT2uX7dtL887DRrhGneVPN8fTxuvbFAAJpawu50MAObU2w7e_A5_7VJVzjBrw55IWOjWNmtoAyn5T5SY7jwUupkYZ3X7Ar6zq3nLWOv04wBFinO5mAZ0nWZKRYVCRV98ZzI?purpose=inline)
+
+**2. Context**
+
+Understand what is happening, what matters, and what has already been done.
+
+[SiliconFlow Leads AI Agent Platform Advancements | Darryl W. Brooks, Jr. posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/ZFVlBdvQ_T0RPWMvzYH9rGzcg1iAocSmfjnivfcVJGZ-UVGWdpZTBD2L3sXGP9Q-Vn5mzqCM4be268YHzcfmsEULKU8xtMwQjGfa1ssOWe0cpnlcw26dphawuLUKxM_6qHNSpvt9X_X5VOjALh5SkU-mLLnDNwXEDQjzZ98Q7hg?purpose=inline)
+
+**3. Execution**
+
+Turn intentions into real, verified actions.
+
+[Best AI Voice Generators 2026: Which Platform Fits Your Workflow? | CompareGen.AI Blog | CompareGen.AI](https://images.openai.com/static-rsc-4/19TI48cZcgUcowcvHp3aVm_2uoGFiMGlS9-XK8H5Q85WPrUbrEcuGGjyiM9oZkARSU2KayVbORwK60GcUSWjeqYTN90-l-wEYM8ZoOI_sGKPReIrooLlcmNVl78TNSProCMH92VYntJcS1gVTj_4-LPD08saBzJDb14Lpe-Q9Nk?purpose=inline)
+
+**4. Natural interaction**
+
+Talk, listen, interrupt, respond and adapt.
+
+[The Grand Illusion: The Myth of Software Portability and Implications for ML Progress](https://images.openai.com/static-rsc-4/eGKwQOaGC60aANa_huedQISSlfPVeUoTnw83rMZCUvmAS20lmm4tX-j6WijbNq9ngMpH2jo8mjxWNwbaIIsM3qSfuSoaXEIbRVFVMmbU4_NhWTBnVWlPk2vFY8iB5exERy5dAL-hXXva6pCB_SL-LEQtFBHKy9VhV4_VyCVYbt4?purpose=inline)
+
+**5. Connectivity**
+
+Operate across your devices, applications, tools and projects.
+
+[Free Download Best Cybersecurity Icon Designs](https://images.openai.com/static-rsc-4/B2j35o7Sjvjey1CGl8z0DsuoCzsefk54K2_cR6C9yrUoYGE0qnXVLSUUEmHyM3XgnGgWXGPHenu1KbIMmFDocu0zMsWw5XX8PA8_FXhNh1qcGSqKq87DyWVYRAVzfO_Zg4c7nHe6VA-BlC-e0R3Bxc0yWYr4IwDh5BNirO0ppEA?purpose=inline)
+
+**6. Security**
+
+Trust must come from controlled permissions, verification and transparent actions.
+
+[The Dawn of Self-Evolving AI: How Agents Are Learning to Improve Themselves](https://images.openai.com/static-rsc-4/0mjY43JJPVf4tn15j7i1W_TdeWh7Ghc_k-vPa0RATwPweIFVAOZDNDP5SmFVYQ-AUx_1YPLo0fnzfs-Xz5JpfnieYMFYu9J7ojgcZKrNfnHSdjMiyD4_0Eu04o9GEjesB71cUE-3G50lVgTfesa49bP9qRAAbd0GL4_uxLBW2KU?purpose=inline)
+
+**7. Reliability**
+
+It must recover, continue, verify and deliver, rather than simply promise.
+
+**SAMAY should not merely answer what you ask. It should understand the objective, plan the work, use the right tools, execute safely, verify the result and remember what matters.**
+
+That is the difference between another chatbot and a real personal AI operating system.
+
+My strongest recommendation is to begin with **OpenClaw as an architectural reference, LangGraph as the workflow foundation, OpenRouter as the model gateway, a custom SAMAY harness as the execution backbone, portable Agent Skills, MCP for integrations, Tauri for desktop, Flutter for mobile and a carefully designed memory system**.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+3
+
+
+
+Build the foundation right, and SAMAY can grow into an ecosystem rather than becoming a pile of disconnected AI features.

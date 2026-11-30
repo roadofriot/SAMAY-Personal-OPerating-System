@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Luminous Day & Emerald-Obsidian Night Atmospheric Canvases */
+.samay-canvas {
+  background-color: #f3f7fe;
+  background-image:
+    radial-gradient(62% 52% at 14% 12%, rgba(186, 222, 255, 0.58) 0%, rgba(186, 222, 255, 0) 70%),
+    radial-gradient(50% 48% at 88% 18%, rgba(213, 245, 233, 0.55) 0%, rgba(213, 245, 233, 0) 68%),
+    radial-gradient(56% 52% at 78% 82%, rgba(255, 226, 228, 0.52) 0%, rgba(255, 226, 228, 0) 72%),
+    radial-gradient(48% 45% at 18% 86%, rgba(219, 234, 254, 0.45) 0%, rgba(219, 234, 254, 0) 70%),
+    linear-gradient(135deg, #eef5ff 0%, #f8fbff 48%, #fdf5f6 100%);
+  transition: background-color 420ms ease, color 320ms ease;
+}
+
+.dark .samay-canvas {
+  background-color: #030e0a;
+  background-image:
+    radial-gradient(58% 52% at 50% 24%, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 68%),
+    radial-gradient(44% 44% at 86% 14%, rgba(52, 211, 153, 0.14) 0%, rgba(52, 211, 153, 0) 65%),
+    radial-gradient(52% 48% at 12% 84%, rgba(6, 78, 59, 0.34) 0%, rgba(6, 78, 59, 0) 70%),
+    linear-gradient(160deg, #030d09 0%, #051811 52%, #020806 100%);
+}
+
+/* Frosted Glass Panel Surfaces */
+.samay-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 32px -12px rgba(14, 58, 93, 0.08), 0 1px 2px rgba(14, 58, 93, 0.04);
+}
+
+.dark .samay-glass {
+  background: rgba(8, 28, 21, 0.72);
+  border: 1px solid rgba(52, 211, 153, 0.14);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(167, 243, 208, 0.06);
+}
+
+.samay-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(203, 213, 225, 0.65);
+  box-shadow: 0 8px 24px -12px rgba(14, 58, 93, 0.08);
+}
+
+.dark .samay-card {
+  background: rgba(9, 30, 22, 0.76);
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Orb & Playful Theme Animations */
+@keyframes samay-orb-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes samay-aurora-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes samay-aurora-counter {
+  0% {
+    transform: rotate(360deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.96);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.04);
+  }
+}
+
+@keyframes samay-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes samay-cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes samay-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.animate-orb-float {
+  animation: samay-orb-float 4.8s ease-in-out infinite;
+}
+
+.animate-aurora-spin {
+  animation: samay-aurora-spin 11s linear infinite;
+}
+
+.animate-aurora-counter {
+  animation: samay-aurora-counter 14s linear infinite;
+}
+
+.animate-twinkle {
+  animation: samay-twinkle 2.4s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: samay-cloud-drift 3.4s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: samay-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Clean prose styling for Markdown outputs in Chat, Research, and Agent deliverables */
+.samay-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: inherit;
+}
+
+.samay-prose h1,
+.samay-prose h2,
+.samay-prose h3,
+.samay-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.35em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.samay-prose h1 { font-size: 1.375rem; }
+.samay-prose h2 { font-size: 1.15rem; }
+.samay-prose h3 { font-size: 1rem; }
+
+.samay-prose p {
+  margin-bottom: 0.85em;
+}
+
+.samay-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.samay-prose ul,
+.samay-prose ol {
+  margin: 0.6em 0 0.9em;
+  padding-left: 1.35rem;
+}
+
+.samay-prose ul { list-style-type: disc; }
+.samay-prose ol { list-style-type: decimal; }
+
+.samay-prose li {
+  margin-bottom: 0.35em;
+}
+
+.samay-prose code {
+  font-size: 0.84em;
+  padding: 0.15em 0.38em;
+  border-radius: 0.3rem;
+  background-color: rgba(14, 58, 93, 0.08);
+}
+
+.dark .samay-prose code {
+  background-color: rgba(52, 211, 153, 0.14);
+}
+
+.samay-prose pre {
+  margin: 0.9em 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  background-color: #071913;
+  color: #ecfdf5;
+  border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.samay-prose pre code {
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.samay-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.samay-prose th,
+.samay-prose td {
+  border-bottom: 1px solid rgba(113, 113, 122, 0.22);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.samay-prose th {
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+
+.samay-prose a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .samay-prose a {
+  color: #34d399;
+}
+
+.samay-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.5rem 0.9rem;
+  background-color: rgba(113, 113, 122, 0.07);
+  border-radius: 0.5rem;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
