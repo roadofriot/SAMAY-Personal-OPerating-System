@@ -26,6 +26,7 @@ interface CommandPaletteProps {
   onNavigate: (section: NavSection) => void;
   onQuickPrompt: (prompt: string) => void;
   onToggleTheme: () => void;
+  onOpenVoiceGuide?: () => void;
 }
 
 interface PaletteItem {
@@ -44,6 +45,7 @@ export function CommandPalette({
   onNavigate,
   onQuickPrompt,
   onToggleTheme,
+  onOpenVoiceGuide,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
 
@@ -78,6 +80,18 @@ export function CommandPalette({
     ];
 
     const quickPrompts: PaletteItem[] = [
+      ...(onOpenVoiceGuide
+        ? [
+            {
+              id: 'qp-voice-guide',
+              group: 'Voice Guide',
+              label: 'Open Voice Commands Cheat Sheet (?)',
+              hint: 'Searchable English & Nepali hands-free voice patterns',
+              icon: 'nav' as const,
+              action: onOpenVoiceGuide,
+            },
+          ]
+        : []),
       {
         id: 'qp-brief',
         group: 'Quick Actions',
@@ -109,7 +123,14 @@ export function CommandPalette({
     }));
 
     return [...navItems, ...quickPrompts, ...memItems];
-  }, [state.memories, state.settings.theme, onNavigate, onQuickPrompt, onToggleTheme]);
+  }, [
+    state.memories,
+    state.settings.theme,
+    onNavigate,
+    onQuickPrompt,
+    onToggleTheme,
+    onOpenVoiceGuide,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -127,7 +148,8 @@ export function CommandPalette({
   const iconFor = (item: PaletteItem) => {
     if (item.id === 'nav-home') return <Home className="w-4 h-4" />;
     if (item.id === 'nav-chat') return <MessageSquare className="w-4 h-4" />;
-    if (item.id === 'nav-live-voice') return <AudioLines className="w-4 h-4" />;
+    if (item.id === 'nav-live-voice' || item.id === 'qp-voice-guide')
+      return <AudioLines className="w-4 h-4" />;
     if (item.id === 'nav-vibe-code') return <Terminal className="w-4 h-4" />;
     if (item.id === 'nav-companion') return <ShieldCheck className="w-4 h-4" />;
     if (item.id === 'nav-files') return <FolderKanban className="w-4 h-4" />;
@@ -143,7 +165,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/45 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center samay-safe-modal pt-[max(env(safe-area-inset-top,0px),10vh)] bg-black/45 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -153,25 +175,26 @@ export function CommandPalette({
         className="w-full max-w-xl rounded-3xl samay-glass shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200/70 dark:border-emerald-400/15">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200/70 dark:border-emerald-400/15">
           <Search className="w-4 h-4 text-slate-400 shrink-0" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to Live Voice, Files, Profile, or search memory..."
-            className="w-full bg-transparent text-sm text-slate-900 dark:text-emerald-50 placeholder:text-slate-400 focus:outline-none"
+            placeholder="Jump to Voice Guide, Live Voice, Files, or search memory..."
+            className="w-full min-h-[36px] bg-transparent text-sm text-slate-900 dark:text-emerald-50 placeholder:text-slate-400 focus:outline-none"
           />
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-emerald-200 rounded"
+            className="min-w-[44px] min-h-[44px] md:min-w-[34px] md:min-h-[34px] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-emerald-200 rounded-xl cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[54vh] overflow-y-auto py-2">
+        <div className="max-h-[54dvh] overflow-y-auto py-2">
           {filtered.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-slate-500 dark:text-emerald-200/65">
               No matching commands or memories.
@@ -180,11 +203,12 @@ export function CommandPalette({
             filtered.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => {
                   item.action();
                   onClose();
                 }}
-                className="w-full flex items-center justify-between gap-4 px-4 py-2.5 text-left hover:bg-slate-900/5 dark:hover:bg-emerald-400/12 transition-colors cursor-pointer"
+                className="w-full min-h-[48px] flex items-center justify-between gap-4 px-4 py-2.5 text-left hover:bg-slate-900/5 dark:hover:bg-emerald-400/12 transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="text-slate-400 dark:text-emerald-300/75 shrink-0">

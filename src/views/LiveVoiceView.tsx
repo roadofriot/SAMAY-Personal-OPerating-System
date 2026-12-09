@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpen,
   Camera,
   CheckCircle2,
   Keyboard,
@@ -14,8 +15,16 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
-import type { MoodMode, NavSection, SamayState, VoiceName } from '../../shared/types';
+import type {
+  MoodMode,
+  NavSection,
+  SamayState,
+  ToneAdaptationSnapshot,
+  VoiceName,
+} from '../../shared/types';
 import { SamayOrb } from '../components/SamayOrb';
+import { TonePersonalityManager } from '../components/TonePersonalityManager';
+import { VoiceCommandsOverlay } from '../components/VoiceCommandsOverlay';
 import { samayApi } from '../lib/api';
 
 interface LiveVoiceViewProps {
@@ -23,6 +32,11 @@ interface LiveVoiceViewProps {
   onStateChange: (next: SamayState) => void;
   onNavigate: (section: NavSection) => void;
   onTriggerCamera: (autoCapture: boolean) => void;
+  onToggleTheme: () => void;
+  onToggleStealth: () => void;
+  onOpenVoiceGuide?: () => void;
+  pendingVoiceCommand?: string;
+  onConsumePendingVoiceCommand?: () => void;
 }
 
 interface TranscriptTurn {
@@ -32,6 +46,21 @@ interface TranscriptTurn {
   intent?: string;
 }
 
+type JarvisPersonaId =
+  | 'auto'
+  | 'kopila'
+  | 'open-jarvis'
+  | 'vibe-architect'
+  | 'calm-companion';
+
+const PERSONAS: Array<{ id: JarvisPersonaId; label: string; description: string }> = [
+  { id: 'auto', label: 'Auto-Adapt', description: 'Matches how you talk in real time' },
+  { id: 'kopila', label: 'Kopila', description: 'Warm Nepali & English co-pilot' },
+  { id: 'open-jarvis', label: 'Open Jarvis', description: 'Sharp executive OS command' },
+  { id: 'vibe-architect', label: 'Vibe Architect', description: 'Pair-programming dev partner' },
+  { id: 'calm-companion', label: 'Calm Companion', description: 'Unhurried & supportive' },
+];
+
 const VOICES: Array<{ id: VoiceName; label: string; character: string }> = [
   { id: 'Zephyr', label: 'Zephyr', character: 'Warm & calm' },
   { id: 'Kore', label: 'Kore', character: 'Crisp & articulate' },
@@ -39,8 +68,6 @@ const VOICES: Array<{ id: VoiceName; label: string; character: string }> = [
   { id: 'Charon', label: 'Charon', character: 'Deep & grounded' },
   { id: 'Fenrir', label: 'Fenrir', character: 'Focused & direct' },
 ];
-
-const MOODS: MoodMode[] = ['adaptive', 'focused', 'relaxed', 'brainstorming', 'calm', 'direct'];
 
 function float32ToBase64Pcm16(float32: Float32Array): string {
   const int16 = new Int16Array(float32.length);
@@ -87,8 +114,19 @@ export function LiveVoiceView({
   onStateChange,
   onNavigate,
   onTriggerCamera,
+  onToggleTheme,
+  onToggleStealth,
+  onOpenVoiceGuide,
+  pendingVoiceCommand,
+  onConsumePendingVoiceCommand,
 }: LiveVoiceViewProps) {
-  const [engineMode, setEngineMode] = useState<'handsfree-stt' | 'gemini-live'>('handsfree-stt');
+  const [engineMode, setEngineMode] = useState<'handsfree-stt' | 'gemini-live'>('gemini-live');
+  const [persona, setPersona] = useState<JarvisPersonaId>('auto');
+  const [detectedSituation, setDetectedSituation] = useState<string>('Auto-Adapting to your tone');
+  const [adaptedTone, setAdaptedTone] = useState<string>('Open Jarvis × Kopila');
+  const [liveToneSnapshot, setLiveToneSnapshot] = useState<ToneAdaptationSnapshot | null>(
+    state.toneProfile?.currentSnapshot ?? null
+  );
   const [continuousMode, setContinuousMode] = useState(true);
   const [speakReplies, setSpeakReplies] = useState(true);
   const [status, setStatus] = useState<'idle' | 'connecting' | 'listening' | 'speaking'>('idle');
@@ -102,10 +140,12 @@ export function LiveVoiceView({
   const [liveAiCaption, setLiveAiCaption] = useState('');
   const [textNudge, setTextNudge] = useState('');
   const [showTextBar, setShowTextBar] = useState(false);
+  const [commandsOpen, setCommandsOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Gemini Live WebSocket refs
   const wsRef = useRef<WebSocket | null>(null);
+  const liveReadyRef = useRef<boolean>(false);
   const micStreamRef = useRef<MediaStream | null>(null);
   const inputCtxRef = useRef<AudioContext | null>(null);
   const processorRef = useRef<ScriptProcessorNode | null>(null);
@@ -124,11 +164,58 @@ export function LiveVoiceView({
   const sttActiveRef = useRef<boolean>(false);
   const sttContinuousRef = useRef<boolean>(true);
   const speakRepliesRef = useRef<boolean>(true);
+  const personaRef = useRef<JarvisPersonaId>('auto');
+  const moodRef = useRef<MoodMode>(state.settings.defaultMood || 'adaptive');
+  const voiceRef = useRef<VoiceName>(state.settings.voiceName || 'Zephyr');
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const sttAnalyserRef = useRef<AnalyserNode | null>(null);
   const sttPeakRmsRef = useRef<number>(0);
   const sttSegmentTimerRef = useRef<number | null>(null);
   const sttAudioElRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    setMood(state.settings.defaultMood || 'adaptive');
+  }, [state.settings.defaultMood]);
+
+  useEffect(() => {
+    setVoice(state.settings.voiceName || 'Zephyr');
+  }, [state.settings.voiceName]);
+
+  useEffect(() => {
+    personaRef.current = persona;
+    const found = PERSONAS.find((p) => p.id === persona);
+    if (found) {
+      setAdaptedTone(found.id === 'auto' ? 'Open Jarvis × Kopila' : found.label);
+    }
+    // Live mid-call persona steering for Gemini Live
+    if (
+      engineMode === 'gemini-live' &&
+      liveReadyRef.current &&
+      wsRef.current?.readyState === WebSocket.OPEN &&
+      found
+    ) {
+      wsRef.current.send(
+        JSON.stringify({
+          steerTone: `${found.label} (${found.description})`,
+        })
+      );
+    }
+  }, [persona, engineMode]);
+
+  useEffect(() => {
+    moodRef.current = mood;
+    if (
+      engineMode === 'gemini-live' &&
+      liveReadyRef.current &&
+      wsRef.current?.readyState === WebSocket.OPEN
+    ) {
+      wsRef.current.send(JSON.stringify({ steerTone: `Conversational mood: ${mood}` }));
+    }
+  }, [mood, engineMode]);
+
+  useEffect(() => {
+    voiceRef.current = voice;
+  }, [voice]);
 
   useEffect(() => {
     sttContinuousRef.current = continuousMode;
@@ -208,6 +295,7 @@ export function LiveVoiceView({
       playbackAnalyserRef.current = null;
     }
 
+    liveReadyRef.current = false;
     if (wsRef.current) {
       try {
         wsRef.current.close();
@@ -231,13 +319,71 @@ export function LiveVoiceView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Keyboard '?' shortcut fallback when rendered without global voice guide handler
+  useEffect(() => {
+    if (onOpenVoiceGuide) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === '?') {
+        e.preventDefault();
+        setCommandsOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onOpenVoiceGuide]);
+
+  const executeVoiceIntent = (intent: string, autoCapturePhoto?: boolean): boolean => {
+    if (intent === 'open_camera') {
+      cleanupSession();
+      onTriggerCamera(Boolean(autoCapturePhoto));
+      return true;
+    }
+    if (intent === 'vibe_code') {
+      cleanupSession();
+      onNavigate('vibe-code');
+      return true;
+    }
+    if (intent === 'open_files') {
+      cleanupSession();
+      onNavigate('files');
+      return true;
+    }
+    if (intent === 'open_research') {
+      cleanupSession();
+      onNavigate('research');
+      return true;
+    }
+    if (intent === 'open_settings') {
+      cleanupSession();
+      onNavigate('settings');
+      return true;
+    }
+    if (intent === 'open_agents') {
+      cleanupSession();
+      onNavigate('agents');
+      return true;
+    }
+    if (intent === 'toggle_theme') {
+      onToggleTheme();
+      return false;
+    }
+    if (intent === 'toggle_stealth') {
+      cleanupSession();
+      onToggleStealth();
+      return true;
+    }
+    return false;
+  };
+
   // --- Mode 1: Real-Time MediaRecorder Voice-to-Text Hands-Free Engine ---
   const processRecordedSegment = async (blob: Blob, mimeType: string, hadSpeech: boolean) => {
     if (!hadSpeech || blob.size < 900) {
       return;
     }
     setTranscribing(true);
-    setLiveUserCaption('Transcribing via Gemini 3.5 Transcribe...');
+    setLiveUserCaption('Transcribing voice audio...');
     setErrorMsg(null);
     try {
       const audioBase64 = await blobToBase64(blob);
@@ -246,9 +392,14 @@ export function LiveVoiceView({
         mimeType: mimeType.split(';')[0] || 'audio/webm',
         language: state.settings.voiceLanguage || 'Multilingual',
         speakReply: speakRepliesRef.current,
+        persona: personaRef.current,
+        mood: moodRef.current,
+        voiceName: voiceRef.current,
       });
 
       onStateChange(res.state);
+      if (res.detectedSituation) setDetectedSituation(res.detectedSituation);
+      if (res.adaptedTone) setAdaptedTone(res.adaptedTone);
 
       if (res.transcript) {
         setLiveUserCaption('');
@@ -269,14 +420,7 @@ export function LiveVoiceView({
         ]);
 
         // Execute recognized hands-free actions seamlessly
-        if (res.intent === 'open_camera') {
-          cleanupSession();
-          onTriggerCamera(Boolean(res.autoCapturePhoto));
-          return;
-        }
-        if (res.intent === 'vibe_code') {
-          cleanupSession();
-          onNavigate('vibe-code');
+        if (executeVoiceIntent(res.intent, res.autoCapturePhoto)) {
           return;
         }
 
@@ -519,7 +663,7 @@ export function LiveVoiceView({
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${proto}//${window.location.host}/api/live-voice?voice=${encodeURIComponent(
         voice
-      )}&mood=${encodeURIComponent(mood)}`;
+      )}&mood=${encodeURIComponent(mood)}&persona=${encodeURIComponent(persona)}`;
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
@@ -530,10 +674,23 @@ export function LiveVoiceView({
             data?: string;
             text?: string;
             message?: string;
+            action?: string;
+            section?: NavSection;
+            autoCapture?: boolean;
+            state?: SamayState;
+            snapshot?: ToneAdaptationSnapshot;
           };
 
           if (msg.type === 'ready') {
+            liveReadyRef.current = true;
+            setDetectedSituation('Live Full-Duplex · Reading your tone');
             setStatus('listening');
+          } else if (msg.type === 'tone_adapted' && msg.snapshot) {
+            setLiveToneSnapshot(msg.snapshot);
+            setAdaptedTone(
+              `${msg.snapshot.recommendedStyle.charAt(0).toUpperCase() + msg.snapshot.recommendedStyle.slice(1)} · ${msg.snapshot.emotionalState}`
+            );
+            setDetectedSituation(msg.snapshot.detectedContext);
           } else if (msg.type === 'audio' && msg.data) {
             schedulePcm24kAudio(msg.data);
           } else if (msg.type === 'interrupted') {
@@ -546,15 +703,28 @@ export function LiveVoiceView({
           } else if (msg.type === 'output_transcript' && msg.text) {
             aiDraftRef.current = (aiDraftRef.current + msg.text).trimStart();
             setLiveAiCaption(aiDraftRef.current);
+          } else if (msg.type === 'jarvis_action') {
+            if (msg.state) onStateChange(msg.state);
+            if (msg.action === 'toggle_theme') {
+              onToggleTheme();
+            } else if (msg.action === 'open_camera') {
+              cleanupSession();
+              onTriggerCamera(Boolean(msg.autoCapture));
+            } else if (msg.action === 'navigate' && msg.section) {
+              cleanupSession();
+              onNavigate(msg.section);
+            }
           } else if (msg.type === 'turn_complete') {
             commitDrafts();
             if (activeSourcesRef.current.size === 0) {
               setStatus('listening');
             }
           } else if (msg.type === 'error') {
-            setErrorMsg(msg.message || 'Live voice session encountered an error.');
+            liveReadyRef.current = false;
+            setErrorMsg(msg.message || 'Live voice stream encountered an error.');
             cleanupSession();
           } else if (msg.type === 'closed') {
+            liveReadyRef.current = false;
             commitDrafts();
             cleanupSession();
           }
@@ -564,11 +734,13 @@ export function LiveVoiceView({
       };
 
       ws.onerror = () => {
-        setErrorMsg('Unable to reach SAMAY Live Voice WebSocket. Try Voice-to-Text mode or retry.');
+        liveReadyRef.current = false;
+        setErrorMsg('Unable to reach Open Jarvis Live WebSocket. You can retry or switch to Voice-to-Text mode.');
         cleanupSession();
       };
 
       ws.onclose = () => {
+        liveReadyRef.current = false;
         if (wsRef.current === ws) {
           commitDrafts();
           cleanupSession();
@@ -590,7 +762,7 @@ export function LiveVoiceView({
         const rms = Math.sqrt(sum / channel.length);
         inputLevelRef.current = mutedRef.current ? 0 : Math.min(1, rms * 5.2);
 
-        if (mutedRef.current) return;
+        if (mutedRef.current || !liveReadyRef.current) return;
         const activeWs = wsRef.current;
         if (activeWs && activeWs.readyState === WebSocket.OPEN) {
           const base64 = float32ToBase64Pcm16(channel);
@@ -641,11 +813,9 @@ export function LiveVoiceView({
     setIsMuted(next);
   };
 
-  const sendLiveTextNudge = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = textNudge.trim();
+  const executeTextCommand = async (rawText: string) => {
+    const text = rawText.trim();
     if (!text) return;
-    setTextNudge('');
 
     if (engineMode === 'gemini-live' && wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ text }));
@@ -653,28 +823,27 @@ export function LiveVoiceView({
       return;
     }
 
-    // In Hands-Free STT mode, route typed text directly through the hands-free voice command router
+    // Route text/cheat-sheet phrase directly through the hands-free voice command router
     setTranscribing(true);
+    setErrorMsg(null);
     try {
       const res = await samayApi.handsFreeVoice({
         transcript: text,
         speakReply: speakReplies,
+        persona,
+        mood,
+        voiceName: voice,
       });
       onStateChange(res.state);
+      if (res.detectedSituation) setDetectedSituation(res.detectedSituation);
+      if (res.adaptedTone) setAdaptedTone(res.adaptedTone);
       setLiveAiCaption(res.spokenReply);
       setTurns((prev) => [
         ...prev.slice(-14),
         { id: `u-${Date.now()}`, role: 'user', text },
         { id: `a-${Date.now() + 1}`, role: 'assistant', text: res.spokenReply, intent: res.intent },
       ]);
-      if (res.intent === 'open_camera') {
-        cleanupSession();
-        onTriggerCamera(Boolean(res.autoCapturePhoto));
-        return;
-      }
-      if (res.intent === 'vibe_code') {
-        cleanupSession();
-        onNavigate('vibe-code');
+      if (executeVoiceIntent(res.intent, res.autoCapturePhoto)) {
         return;
       }
       if (res.audioBase64 && res.audioMimeType && speakReplies) {
@@ -687,6 +856,23 @@ export function LiveVoiceView({
       setTranscribing(false);
     }
   };
+
+  const sendLiveTextNudge = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = textNudge.trim();
+    if (!text) return;
+    setTextNudge('');
+    await executeTextCommand(text);
+  };
+
+  // Auto-run command triggered from the global Voice Commands Cheat Sheet modal
+  useEffect(() => {
+    const phrase = pendingVoiceCommand?.trim();
+    if (!phrase) return;
+    onConsumePendingVoiceCommand?.();
+    void executeTextCommand(phrase);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingVoiceCommand]);
 
   const isActive = status !== 'idle';
   const latestCaption =
@@ -727,54 +913,79 @@ export function LiveVoiceView({
             cleanupSession();
             onNavigate('home');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full samay-card text-xs font-medium text-slate-700 dark:text-emerald-100 cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-[34px] px-3.5 py-1.5 rounded-xl samay-card text-xs font-medium text-slate-700 dark:text-emerald-100 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back</span>
         </button>
 
-        {/* Engine Mode Switcher: Hands-Free MediaRecorder STT vs Gemini Live WebSocket */}
-        <div className="inline-flex items-center p-1 rounded-full samay-glass border border-white/60 dark:border-emerald-400/20">
-          <button
-            type="button"
-            onClick={() => {
-              cleanupSession();
-              setEngineMode('handsfree-stt');
-            }}
-            className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-              engineMode === 'handsfree-stt'
-                ? 'bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 shadow-sm'
-                : 'text-slate-600 dark:text-emerald-200/80'
-            }`}
-          >
-            <Mic className="w-3 h-3" />
-            <span>Voice-to-Text</span>
-          </button>
+        {/* Engine Mode Switcher: Open Jarvis Live vs Continuous Voice-to-Text */}
+        <div className="inline-flex items-center p-1 rounded-xl samay-glass border border-slate-200/75 dark:border-emerald-400/20">
           <button
             type="button"
             onClick={() => {
               cleanupSession();
               setEngineMode('gemini-live');
             }}
-            className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`min-h-[38px] md:min-h-[30px] px-3 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               engineMode === 'gemini-live'
-                ? 'bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 shadow-sm'
+                ? 'bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 shadow-xs'
                 : 'text-slate-600 dark:text-emerald-200/80'
             }`}
           >
             <Radio className="w-3 h-3" />
-            <span>Gemini Live</span>
+            <span>Open Jarvis Live</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              cleanupSession();
+              setEngineMode('handsfree-stt');
+            }}
+            className={`min-h-[38px] md:min-h-[30px] px-3 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              engineMode === 'handsfree-stt'
+                ? 'bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 shadow-xs'
+                : 'text-slate-600 dark:text-emerald-200/80'
+            }`}
+          >
+            <Mic className="w-3 h-3" />
+            <span>Continuous STT</span>
           </button>
         </div>
 
-        {/* Compact Voice & Mood Selectors */}
-        <div className="flex items-center gap-1.5">
+        {/* Compact Tone Manager, Voice & Commands Cheat Sheet Trigger */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <TonePersonalityManager
+            state={state}
+            liveSnapshot={liveToneSnapshot}
+            onStateChange={onStateChange}
+            onStyleChanged={(style, directive) => {
+              setAdaptedTone(
+                style === 'auto'
+                  ? 'Auto-Adapt · Open Jarvis × Kopila'
+                  : `${style.charAt(0).toUpperCase() + style.slice(1)} style`
+              );
+              if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+                wsRef.current.send(JSON.stringify({ steerTone: directive }));
+              }
+            }}
+            compact
+          />
+          <button
+            type="button"
+            onClick={() => (onOpenVoiceGuide ? onOpenVoiceGuide() : setCommandsOpen(true))}
+            title="Voice Commands Cheat Sheet (Press ?)"
+            className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-[34px] px-3 py-1 rounded-xl border border-slate-200 dark:border-emerald-400/25 text-xs md:text-[11px] font-medium text-slate-700 dark:text-emerald-100 hover:bg-slate-900/5 dark:hover:bg-emerald-400/10 cursor-pointer whitespace-nowrap"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Commands</span>
+          </button>
           <select
             value={voice}
             disabled={isActive}
             onChange={(e) => setVoice(e.target.value as VoiceName)}
             aria-label="Select voice persona"
-            className="rounded-full samay-card px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-emerald-100 focus:outline-none disabled:opacity-60"
+            className="min-h-[44px] md:min-h-[34px] rounded-xl samay-card px-2.5 py-1 text-xs md:text-[11px] font-medium text-slate-700 dark:text-emerald-100 focus:outline-none disabled:opacity-60"
           >
             {VOICES.map((v) => (
               <option key={v.id} value={v.id} className="bg-white dark:bg-[#071D15]">
@@ -782,61 +993,68 @@ export function LiveVoiceView({
               </option>
             ))}
           </select>
-          <select
-            value={mood}
-            disabled={isActive}
-            onChange={(e) => setMood(e.target.value as MoodMode)}
-            aria-label="Select voice tone"
-            className="hidden sm:block rounded-full samay-card px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-emerald-100 capitalize focus:outline-none disabled:opacity-60"
-          >
-            {MOODS.map((m) => (
-              <option key={m} value={m} className="bg-white dark:bg-[#071D15]">
-                {m}
-              </option>
-            ))}
-          </select>
         </div>
       </div>
 
-      {/* Hands-Free Options Strip (for MediaRecorder STT mode) */}
-      {engineMode === 'handsfree-stt' && (
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-3">
-          <button
-            type="button"
-            onClick={() => setContinuousMode((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer transition-colors ${
-              continuousMode
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-                : 'samay-card text-slate-600 dark:text-emerald-200/75'
-            }`}
-          >
-            <Repeat className="w-3 h-3" />
-            <span>Continuous: {continuousMode ? 'ON' : 'OFF'}</span>
-          </button>
+      {/* Open Jarvis × Kopila Adaptive Persona Strip */}
+      <div className="pt-3 flex flex-col items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-slate-200/55 dark:bg-emerald-950/60 border border-slate-200/70 dark:border-emerald-400/15">
+          {PERSONAS.map((p) => {
+            const active = persona === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPersona(p.id)}
+                title={p.description}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  active
+                    ? 'bg-white dark:bg-emerald-500 text-slate-950 dark:text-emerald-950 font-semibold shadow-xs'
+                    : 'text-slate-600 dark:text-emerald-200/75 hover:text-slate-950 dark:hover:text-emerald-50'
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
 
-          <button
-            type="button"
-            onClick={() => setSpeakReplies((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer transition-colors ${
-              speakReplies
-                ? 'bg-sky-500/15 text-sky-700 dark:text-emerald-300 border border-sky-500/30 dark:border-emerald-500/30'
-                : 'samay-card text-slate-600 dark:text-emerald-200/75'
-            }`}
-          >
-            <Volume2 className="w-3 h-3" />
-            <span>Spoken Replies: {speakReplies ? 'ON' : 'OFF'}</span>
-          </button>
-
+        {/* Clean Unboxed Situational Tone Telemetry */}
+        <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500 dark:text-emerald-200/70">
+          <span className="font-medium text-slate-700 dark:text-emerald-100">{adaptedTone}</span>
+          <span aria-hidden="true">·</span>
+          <span>{detectedSituation}</span>
+          {engineMode === 'handsfree-stt' && (
+            <>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => setContinuousMode((v) => !v)}
+                className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-emerald-100 cursor-pointer"
+              >
+                Continuous {continuousMode ? 'ON' : 'OFF'}
+              </button>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => setSpeakReplies((v) => !v)}
+                className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-emerald-100 cursor-pointer"
+              >
+                Audio {speakReplies ? 'ON' : 'OFF'}
+              </button>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
           <button
             type="button"
             onClick={() => onTriggerCamera(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full samay-card text-[11px] font-medium text-slate-600 dark:text-emerald-200/80 cursor-pointer"
+            className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-emerald-100 cursor-pointer"
           >
             <Camera className="w-3 h-3" />
             <span>Quick Photo</span>
           </button>
         </div>
-      )}
+      </div>
 
       {/* Compact Center Stage: Reactive Orb + Waveform + Captions */}
       <div className="flex-1 flex flex-col items-center justify-center py-5 text-center space-y-5">
@@ -874,9 +1092,23 @@ export function LiveVoiceView({
             {latestCaption}
           </h2>
           {errorMsg && (
-            <p className="text-xs font-medium text-rose-600 dark:text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-1.5">
-              {errorMsg}
-            </p>
+            <div className="text-xs font-medium text-rose-600 dark:text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3.5 py-2 space-y-2">
+              <p>{errorMsg}</p>
+              {engineMode === 'gemini-live' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMsg(null);
+                    setEngineMode('handsfree-stt');
+                    void startHandsFreeSttSession();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 text-[11px] font-semibold cursor-pointer"
+                >
+                  <Repeat className="w-3 h-3" />
+                  <span>Switch to Continuous Voice-to-Text</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
@@ -1011,6 +1243,12 @@ export function LiveVoiceView({
           </button>
         </div>
       </div>
+
+      <VoiceCommandsOverlay
+        open={commandsOpen}
+        onClose={() => setCommandsOpen(false)}
+        onTryCommand={(phrase) => void executeTextCommand(phrase)}
+      />
     </div>
   );
 }

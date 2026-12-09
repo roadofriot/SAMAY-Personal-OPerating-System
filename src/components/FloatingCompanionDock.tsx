@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Bell,
+  BookOpen,
   Camera,
+  ChevronLeft,
+  ChevronRight,
+  EyeOff,
   Gamepad2,
   Inbox,
   Loader2,
   Mic,
   MicOff,
-  Minimize2,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -18,13 +21,19 @@ import type {
   ScheduledNotification,
 } from '../../shared/types';
 import { samayApi } from '../lib/api';
+import { sendBrowserNotification } from '../lib/notifications';
 
 interface FloatingCompanionDockProps {
   state: SamayState;
   onStateChange: (next: SamayState) => void;
   onNavigate: (section: NavSection) => void;
   onTriggerCamera: (autoCapture: boolean) => void;
+  onOpenVoiceGuide?: () => void;
 }
+
+type DockVisibility = 'hidden' | 'icon' | 'open';
+
+const STORAGE_KEY = 'samay_side_dock_mode_v2';
 
 function playGentleChime() {
   try {
@@ -63,8 +72,19 @@ export function FloatingCompanionDock({
   onStateChange,
   onNavigate,
   onTriggerCamera,
+  onOpenVoiceGuide,
 }: FloatingCompanionDockProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [dockMode, setDockMode] = useState<DockVisibility>(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'hidden' || saved === 'icon') return saved;
+    } catch {
+      // ignore
+    }
+    // Start tucked cleanly on the side edge so it never disturbs content or bottom navigation
+    return 'hidden';
+  });
+
   const [listening, setListening] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [lastHeard, setLastHeard] = useState('');
@@ -73,7 +93,6 @@ export function FloatingCompanionDock({
   const [dueAlert, setDueAlert] = useState<ReminderItem | null>(null);
   const [dueNotif, setDueNotif] = useState<ScheduledNotification | null>(null);
 
-  const lastTapRef = useRef<number>(0);
   const listeningRef = useRef<boolean>(false);
   const streamRef = useRef<MediaStream | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -84,6 +103,17 @@ export function FloatingCompanionDock({
   const segmentTimerRef = useRef<number | null>(null);
 
   const stealthMode = state.privacyConsent?.stealthGameMode ?? false;
+
+  const updateDockMode = (next: DockVisibility) => {
+    setDockMode(next);
+    if (next === 'hidden' || next === 'icon') {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // ignore
+      }
+    }
+  };
 
   // Lightweight 20s state refresh when background API polling is active
   useEffect(() => {
@@ -97,7 +127,7 @@ export function FloatingCompanionDock({
     return () => window.clearInterval(syncId);
   }, [state.pollingEnabled, state.pollSources?.length, onStateChange]);
 
-  // Exact-time Reminder & Scheduled AI Urgency Notification Watcher (checks every 10 seconds)
+  // Exact-time Reminder & Scheduled AI Urgency Notification Watcher
   useEffect(() => {
     const checkDue = () => {
       const now = Date.now();
@@ -110,6 +140,10 @@ export function FloatingCompanionDock({
         if (readyNotif.urgency === 'critical' || readyNotif.urgency === 'high') {
           playGentleChime();
         }
+        sendBrowserNotification(readyNotif.title, {
+          body: readyNotif.body,
+          tag: `samay-notif-${readyNotif.id}`,
+        });
         void samayApi
           .updateNotification(readyNotif.id, { delivered: true })
           .then(({ state: next }) => onStateChange(next))
@@ -123,6 +157,10 @@ export function FloatingCompanionDock({
       if (due) {
         setDueAlert(due);
         playGentleChime();
+        sendBrowserNotification('SAMAY Reminder', {
+          body: due.title,
+          tag: `samay-rem-${due.id}`,
+        });
         void samayApi
           .updateReminder(due.id, { triggered: true })
           .then(({ state: next }) => onStateChange(next))
@@ -309,20 +347,9 @@ export function FloatingCompanionDock({
     try {
       const { state: next } = await samayApi.updatePrivacyConsent({ stealthGameMode: nextVal });
       onStateChange(next);
-      if (nextVal) setExpanded(false);
+      if (nextVal) updateDockMode('hidden');
     } catch {
       // ignore
-    }
-  };
-
-  // Double-tap / double-click handler for Stealth Game Mode wake-up
-  const handleStealthTap = () => {
-    const now = Date.now();
-    if (now - lastTapRef.current < 360) {
-      setExpanded(true);
-      lastTapRef.current = 0;
-    } else {
-      lastTapRef.current = now;
     }
   };
 
@@ -332,8 +359,8 @@ export function FloatingCompanionDock({
       {dueNotif && (
         <div
           className={`fixed ${
-            dueAlert ? 'top-44' : 'top-16'
-          } right-3 z-50 w-76 samay-glass rounded-2xl p-3.5 border shadow-2xl space-y-1.5 ${
+            dueAlert ? 'samay-safe-toast-stacked' : 'samay-safe-toast-top'
+          } z-50 w-76 max-w-[calc(100vw-1.5rem)] samay-glass rounded-2xl p-3.5 border shadow-2xl space-y-1.5 ${
             dueNotif.urgency === 'critical'
               ? 'border-rose-500/60'
               : dueNotif.urgency === 'high'
@@ -356,7 +383,7 @@ export function FloatingCompanionDock({
                 setDueNotif(null);
               }}
               aria-label="Dismiss notification"
-              className="p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-emerald-100 cursor-pointer"
+              className="min-w-[32px] min-h-[32px] -mr-1 -mt-1 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-emerald-100 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -372,17 +399,17 @@ export function FloatingCompanionDock({
 
       {/* Exact-Time Reminder Alert Toast */}
       {dueAlert && (
-        <div className="fixed top-16 right-3 z-50 w-72 samay-glass rounded-2xl p-3.5 border border-amber-400/50 shadow-2xl space-y-2 animate-in fade-in">
+        <div className="fixed samay-safe-toast-top z-50 w-72 max-w-[calc(100vw-1.5rem)] samay-glass rounded-2xl p-3.5 border border-amber-400/50 shadow-2xl space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 text-xs font-bold">
-              <Bell className="w-4 h-4 shrink-0 animate-bounce" />
+              <Bell className="w-4 h-4 shrink-0" />
               <span>SAMAY Reminder</span>
             </div>
             <button
               type="button"
               onClick={() => setDueAlert(null)}
               aria-label="Dismiss reminder alert"
-              className="p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-emerald-100 cursor-pointer"
+              className="min-w-[32px] min-h-[32px] -mr-1 -mt-1 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-emerald-100 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -400,7 +427,7 @@ export function FloatingCompanionDock({
                 onStateChange(next);
                 setDueAlert(null);
               }}
-              className="px-2.5 py-1 rounded-lg bg-emerald-500 text-emerald-950 text-[11px] font-semibold cursor-pointer"
+              className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-500 text-emerald-950 text-xs font-semibold cursor-pointer"
             >
               Mark Done
             </button>
@@ -408,78 +435,78 @@ export function FloatingCompanionDock({
         </div>
       )}
 
-      {/* Floating Mini-Popup / Stealth Edge Dot */}
-      <div className="fixed bottom-3 right-3 z-40">
-        {!expanded ? (
-          stealthMode ? (
-            /* Ultra-minimal Stealth / Game Mode edge dot — double-tap to wake */
+      {/* Side-Edge Hideable SAMAY Companion System (Mid-Right Edge — Safe Inset Aware) */}
+      <div className="fixed samay-safe-right-edge top-1/2 -translate-y-1/2 z-40 flex items-center">
+        {dockMode === 'hidden' && (
+          <button
+            type="button"
+            onClick={() => updateDockMode('icon')}
+            title="Show SAMAY Quick Companion"
+            aria-label="Unhide SAMAY Quick Companion"
+            className={`group flex items-center justify-center w-6 min-h-[52px] rounded-l-xl border border-r-0 backdrop-blur-md transition-all duration-200 hover:w-8 cursor-pointer shadow-sm ${
+              listening
+                ? 'bg-emerald-500/85 border-emerald-300/60 text-emerald-950'
+                : 'bg-white/75 dark:bg-[#071F17]/85 border-slate-200/80 dark:border-emerald-400/25 text-slate-500 dark:text-emerald-300 hover:text-slate-900 dark:hover:text-emerald-50'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+        )}
+
+        {dockMode === 'icon' && (
+          <div className="flex flex-col items-center gap-1.5 pr-2">
+            {/* Compact Icon-Only SAMAY Companion Trigger */}
             <button
               type="button"
-              onClick={handleStealthTap}
-              onDoubleClick={() => setExpanded(true)}
-              title="SAMAY Stealth Mode — Double-tap or double-click to open mini-popup"
-              aria-label="SAMAY Stealth Mode — Double-tap to wake"
-              className={`w-6 h-6 rounded-full flex items-center justify-center transition-opacity cursor-pointer shadow-md border ${
+              onClick={() => updateDockMode('open')}
+              title="Open SAMAY Companion"
+              aria-label="Open SAMAY Companion"
+              className={`w-11 h-11 rounded-xl flex items-center justify-center border shadow-lg transition-all duration-200 hover:scale-105 cursor-pointer ${
                 listening
-                  ? 'bg-emerald-500/80 border-emerald-200/80 opacity-65 hover:opacity-100 animate-pulse'
-                  : 'bg-[#0E3A5D]/70 dark:bg-emerald-500/50 border-white/40 opacity-35 hover:opacity-85'
+                  ? 'bg-emerald-500 text-emerald-950 border-emerald-300/70'
+                  : 'bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 border-white/25 dark:border-emerald-300/40'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-white" />
+              {processing ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : listening ? (
+                <Mic className="w-4 h-4" />
+              ) : (
+                <Sparkles className="w-4 h-4" />
+              )}
             </button>
-          ) : (
-            /* Compact Normal Minimized Pill */
-            <div className="flex items-center gap-1.5 p-1 rounded-full samay-glass shadow-xl border border-white/60 dark:border-emerald-400/25">
-              <button
-                type="button"
-                onClick={() => void toggleBackgroundListening()}
-                title={listening ? 'Stop background listening' : 'Start background listening'}
-                aria-label={listening ? 'Stop background listening' : 'Start background listening'}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                  listening
-                    ? 'bg-emerald-500 text-emerald-950 shadow-md animate-pulse'
-                    : 'bg-[#0E3A5D] text-white dark:bg-emerald-500/20 dark:text-emerald-200'
-                }`}
-              >
-                {processing ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : listening ? (
-                  <Mic className="w-3.5 h-3.5" />
-                ) : (
-                  <MicOff className="w-3.5 h-3.5" />
-                )}
-              </button>
 
-              <button
-                type="button"
-                onClick={() => setExpanded(true)}
-                className="pr-2.5 pl-1 py-1 text-[11px] font-semibold text-slate-800 dark:text-emerald-100 flex items-center gap-1.5 cursor-pointer"
-              >
-                <Sparkles className="w-3 h-3 text-sky-600 dark:text-emerald-400" />
-                <span>{listening ? 'Listening' : 'SAMAY'}</span>
-              </button>
-            </div>
-          )
-        ) : (
-          /* Compact Expanded Background Mini-Popup */
-          <div className="w-72 sm:w-80 samay-glass rounded-3xl p-3.5 shadow-2xl border border-white/70 dark:border-emerald-400/25 space-y-3">
+            {/* Quick Hide Back to Side Edge */}
+            <button
+              type="button"
+              onClick={() => updateDockMode('hidden')}
+              title="Hide SAMAY icon to side edge"
+              aria-label="Hide SAMAY icon"
+              className="w-9 h-8 rounded-lg flex items-center justify-center bg-white/85 dark:bg-[#071F17]/90 border border-slate-200/80 dark:border-emerald-400/20 text-slate-500 dark:text-emerald-300 hover:text-slate-900 dark:hover:text-emerald-50 shadow-sm cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {dockMode === 'open' && (
+          <div className="mr-2 w-72 max-w-[calc(100vw-1.5rem)] samay-glass rounded-2xl p-3.5 shadow-2xl border border-slate-200/80 dark:border-emerald-400/20 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span
-                  className={`w-2.5 h-2.5 rounded-full ${
-                    listening ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400 dark:bg-emerald-600'
-                  }`}
-                />
+                <span className="w-6 h-6 rounded-lg bg-[#0E3A5D] dark:bg-emerald-500 text-white dark:text-emerald-950 flex items-center justify-center">
+                  <Sparkles className="w-3.5 h-3.5" />
+                </span>
                 <span className="font-display text-xs font-bold text-slate-900 dark:text-emerald-50">
-                  SAMAY Background Mini
+                  SAMAY Companion
                 </span>
               </div>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => void toggleStealthMode()}
-                  title="Stealth Game Mode (double-tap edge dot to wake)"
-                  className={`p-1.5 rounded-lg text-xs cursor-pointer ${
+                  title="Stealth Game Mode"
+                  aria-label="Toggle Stealth Game Mode"
+                  className={`p-1.5 rounded-lg cursor-pointer ${
                     stealthMode
                       ? 'bg-emerald-500 text-emerald-950'
                       : 'text-slate-500 dark:text-emerald-200/75 hover:bg-slate-900/5 dark:hover:bg-emerald-400/10'
@@ -489,23 +516,33 @@ export function FloatingCompanionDock({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setExpanded(false)}
-                  aria-label="Minimize popup"
+                  onClick={() => updateDockMode('hidden')}
+                  title="Hide to side edge"
+                  aria-label="Hide companion to side edge"
                   className="p-1.5 rounded-lg text-slate-500 dark:text-emerald-200/75 hover:bg-slate-900/5 dark:hover:bg-emerald-400/10 cursor-pointer"
                 >
-                  <Minimize2 className="w-3.5 h-3.5" />
+                  <EyeOff className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateDockMode('icon')}
+                  title="Close to icon"
+                  aria-label="Close companion panel"
+                  className="p-1.5 rounded-lg text-slate-500 dark:text-emerald-200/75 hover:bg-slate-900/5 dark:hover:bg-emerald-400/10 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
-            {/* Continuous Background Listening Switch */}
+            {/* Continuous Background Listening Toggle */}
             <button
               type="button"
               onClick={() => void toggleBackgroundListening()}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 listening
-                  ? 'bg-emerald-500 text-emerald-950 shadow-md'
-                  : 'samay-card text-slate-800 dark:text-emerald-100'
+                  ? 'bg-emerald-500 text-emerald-950 shadow-sm'
+                  : 'border border-slate-200/80 dark:border-emerald-400/20 bg-white/70 dark:bg-[#051811]/70 text-slate-800 dark:text-emerald-100'
               }`}
             >
               <span className="flex items-center gap-2">
@@ -518,10 +555,10 @@ export function FloatingCompanionDock({
                 )}
                 <span>
                   {processing
-                    ? 'Transcribing speech...'
+                    ? 'Transcribing...'
                     : listening
-                    ? 'Background Listening: ON'
-                    : 'Background Listening: OFF'}
+                    ? 'Voice Listening: On'
+                    : 'Voice Listening: Off'}
                 </span>
               </span>
               <span className="text-[10px] font-mono opacity-80">
@@ -530,13 +567,13 @@ export function FloatingCompanionDock({
             </button>
 
             {dockError && (
-              <p className="text-[11px] text-rose-600 dark:text-rose-300 bg-rose-500/10 rounded-xl px-2.5 py-1.5">
+              <p className="text-[11px] text-rose-600 dark:text-rose-300 bg-rose-500/10 rounded-lg px-2.5 py-1.5">
                 {dockError}
               </p>
             )}
 
             {(lastHeard || lastReply) && (
-              <div className="rounded-2xl samay-card p-2.5 space-y-1 text-[11px] max-h-28 overflow-y-auto">
+              <div className="rounded-xl border border-slate-200/70 dark:border-emerald-400/15 bg-white/60 dark:bg-[#051811]/60 p-2.5 space-y-1 text-[11px] max-h-28 overflow-y-auto">
                 {lastHeard && (
                   <p className="text-slate-500 dark:text-emerald-200/70">
                     <span className="font-semibold">You:</span> {lastHeard}
@@ -550,29 +587,29 @@ export function FloatingCompanionDock({
               </div>
             )}
 
-            {/* Compact Quick Personal Companion Actions */}
+            {/* Quick Companion Actions */}
             <div className="grid grid-cols-3 gap-1.5">
               <button
                 type="button"
                 onClick={() => {
                   onTriggerCamera(true);
-                  setExpanded(false);
+                  updateDockMode('icon');
                 }}
-                className="flex flex-col items-center gap-1 p-2 rounded-xl samay-card text-[10px] font-semibold text-slate-700 dark:text-emerald-100 hover:border-sky-300 dark:hover:border-emerald-400/40 cursor-pointer"
+                className="min-h-[48px] flex flex-col items-center justify-center gap-1 p-2 rounded-xl border border-slate-200/75 dark:border-emerald-400/15 bg-white/65 dark:bg-[#051811]/65 text-[10px] font-semibold text-slate-700 dark:text-emerald-100 hover:border-sky-300 dark:hover:border-emerald-400/40 cursor-pointer"
               >
-                <Camera className="w-3.5 h-3.5 text-sky-600 dark:text-emerald-400" />
-                <span>Snap Photo</span>
+                <Camera className="w-3.5 h-3.5 text-[#0E3A5D] dark:text-emerald-400" />
+                <span>Photo</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => {
                   onNavigate('companion');
-                  setExpanded(false);
+                  updateDockMode('icon');
                 }}
-                className="flex flex-col items-center gap-1 p-2 rounded-xl samay-card text-[10px] font-semibold text-slate-700 dark:text-emerald-100 hover:border-sky-300 dark:hover:border-emerald-400/40 cursor-pointer"
+                className="min-h-[48px] flex flex-col items-center justify-center gap-1 p-2 rounded-xl border border-slate-200/75 dark:border-emerald-400/15 bg-white/65 dark:bg-[#051811]/65 text-[10px] font-semibold text-slate-700 dark:text-emerald-100 hover:border-sky-300 dark:hover:border-emerald-400/40 cursor-pointer"
               >
-                <Inbox className="w-3.5 h-3.5 text-sky-600 dark:text-emerald-400" />
+                <Inbox className="w-3.5 h-3.5 text-[#0E3A5D] dark:text-emerald-400" />
                 <span>Sandbox</span>
               </button>
 
@@ -580,19 +617,27 @@ export function FloatingCompanionDock({
                 type="button"
                 onClick={() => {
                   onNavigate('live-voice');
-                  setExpanded(false);
+                  updateDockMode('icon');
                 }}
-                className="flex flex-col items-center gap-1 p-2 rounded-xl samay-card text-[10px] font-semibold text-slate-700 dark:text-emerald-100 hover:border-sky-300 dark:hover:border-emerald-400/40 cursor-pointer"
+                className="min-h-[48px] flex flex-col items-center justify-center gap-1 p-2 rounded-xl border border-slate-200/75 dark:border-emerald-400/15 bg-white/65 dark:bg-[#051811]/65 text-[10px] font-semibold text-slate-700 dark:text-emerald-100 hover:border-sky-300 dark:hover:border-emerald-400/40 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-emerald-400" />
-                <span>Full Voice</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#0E3A5D] dark:text-emerald-400" />
+                <span>Voice</span>
               </button>
             </div>
 
-            {stealthMode && (
-              <p className="text-[10px] text-center text-slate-500 dark:text-emerald-200/65">
-                Stealth Mode active · Minimize hides into a tiny corner dot (double-tap to wake).
-              </p>
+            {onOpenVoiceGuide && (
+              <button
+                type="button"
+                onClick={() => {
+                  updateDockMode('icon');
+                  onOpenVoiceGuide();
+                }}
+                className="w-full min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200/75 dark:border-emerald-400/20 bg-white/60 dark:bg-[#051811]/60 text-xs font-medium text-slate-700 dark:text-emerald-100 hover:bg-slate-900/5 dark:hover:bg-emerald-400/10 cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#0E3A5D] dark:text-emerald-400" />
+                <span>Voice Commands Cheat Sheet</span>
+              </button>
             )}
           </div>
         )}

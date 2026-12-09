@@ -4,7 +4,12 @@ import fs from 'fs';
 import http from 'http';
 import express from 'express';
 import path from 'path';
-import { Modality, type LiveServerMessage } from '@google/genai';
+import {
+  Modality,
+  Type,
+  type FunctionDeclaration,
+  type LiveServerMessage,
+} from '@google/genai';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { createServer as createViteServer } from 'vite';
 import type {
@@ -14,10 +19,13 @@ import type {
   MemoryItem,
   MessagePollSource,
   MoodMode,
+  PersonalityStyle,
   PrivacyConsentSettings,
   ReminderItem,
   SandboxMessage,
+  SharedArtifact,
   SkillItem,
+  ToneAdaptationSnapshot,
   UserProfile,
   VibeCodeRun,
   VibeLanguageStack,
@@ -30,9 +38,18 @@ import type {
 } from './shared/types.ts';
 import {
   analyzeCameraCapture,
+  analyzeToneAndPersonality,
   assembleSystemContext,
   executeAutomationJob,
+  formatGeminiApiError,
+  generateShareableSummaryAndHashtags,
+  generateSocialPromoPack,
+  getGeminiBetaClient,
   getGeminiClient,
+  getGeminiHttpStatus,
+  JARVIS_PERSONA_INSTRUCTIONS,
+  PERSONALITY_STYLE_GUIDANCE,
+  previewQueryRouting,
   processHandsFreeVoiceCommand,
   runGroundedResearch,
   runHarnessOrchestration,
@@ -40,7 +57,17 @@ import {
   streamSamayChat,
   synthesizeVoiceSpeech,
   transcribeVoiceAudio,
+  withGeminiRetryAndFallback,
+  type JarvisPersonaId,
 } from './server/gemini.ts';
+import {
+  addByokKey,
+  deleteByokKey,
+  getByokSummary,
+  updateByokKey,
+  validateAllByokKeys,
+  validateByokKey,
+} from './server/byokVault.ts';
 import {
   deletePollSourceToken,
   isValidEnvVarName,
@@ -50,7 +77,7 @@ import {
   triageMessageAndScheduleNotification,
   validatePublicPollUrl,
 } from './server/poller.ts';
-import { getState, recordOfflineSyncAck, updateState } from './server/store.ts';
+import { getState, recordAiUsage, recordOfflineSyncAck, updateState } from './server/store.ts';
 
 // Short-lived CSRF state store for GitHub OAuth popups
 const oauthStates = new Map<string, number>();
@@ -317,13 +344,46 @@ async function startServer() {
         })),
       };
 
+      const latestState = getState();
+      const activeProjectName = latestState.projects.find(
+        (p) => p.id === latestState.activeProjectId
+      )?.name;
+
+      let toneSnapshot: ToneAdaptationSnapshot | null = latestState.toneProfile?.currentSnapshot ?? null;
+      if (latestState.toneProfile?.autoAdapt || latestState.toneProfile?.lockedStyle) {
+        const isManualLock = !latestState.toneProfile.autoAdapt && Boolean(latestState.toneProfile.lockedStyle);
+        const lastToneAt = latestState.toneProfile.currentSnapshot?.updatedAt
+          ? new Date(latestState.toneProfile.currentSnapshot.updatedAt).getTime()
+          : 0;
+        const wordCount = message.trim().split(/\s+/).filter(Boolean).length;
+        // Avoid spending a second Gemini API request on rapid back-to-back or very short turns
+        const shouldRefreshTone =
+          isManualLock || (!lastToneAt && wordCount > 4) || (Date.now() - lastToneAt >= 45_000 && wordCount > 4);
+
+        if (shouldRefreshTone) {
+          try {
+            toneSnapshot = await analyzeToneAndPersonality({
+              message: message.trim(),
+              recentTurns: historyBefore.slice(-4).map((m) => ({ role: m.role, content: m.content })),
+              config: latestState.toneProfile,
+              source: 'chat',
+              activeProjectName,
+            });
+            sendEvent('tone', { snapshot: toneSnapshot });
+          } catch {
+            toneSnapshot = latestState.toneProfile.currentSnapshot ?? null;
+          }
+        }
+      }
+
       const result = await streamSamayChat({
-        state: getState(),
+        state: latestState,
         history: historyBefore,
         message: message.trim(),
-        mood,
+        mood: toneSnapshot?.mappedMood || mood,
         attachments,
         forceSearch,
+        toneSnapshot,
         onChunk: (chunkText) => {
           sendEvent('chunk', { text: chunkText });
         },
@@ -334,10 +394,11 @@ async function startServer() {
         role: 'assistant',
         content: result.fullText,
         createdAt: new Date().toISOString(),
-        moodUsed: mood,
+        moodUsed: toneSnapshot?.mappedMood || mood,
         routing: result.routing,
         citations: result.citations,
         activeSkillsUsed: result.activeSkillsUsed,
+        toneAdaptation: toneSnapshot ?? undefined,
       };
 
       const updated = updateState((draft) => {
@@ -349,6 +410,13 @@ async function startServer() {
           target.messages.push(userMsg, assistantMsg);
           target.updatedAt = assistantMsg.createdAt;
         }
+        if (toneSnapshot) {
+          draft.toneProfile.currentSnapshot = toneSnapshot;
+          draft.toneProfile.history = [toneSnapshot, ...(draft.toneProfile.history || [])].slice(
+            0,
+            12
+          );
+        }
         draft.auditLogs.unshift({
           id: `audit-${Date.now()}`,
           timestamp: assistantMsg.createdAt,
@@ -356,7 +424,9 @@ async function startServer() {
           action: `Routed chat to ${result.routing.model} (${result.routing.category})`,
           riskLevel: 'low',
           outcome: 'completed',
-          detail: result.routing.reason,
+          detail: toneSnapshot
+            ? `${result.routing.reason} · Tone: ${toneSnapshot.recommendedStyle} (${toneSnapshot.emotionalState})`
+            : result.routing.reason,
         });
         draft.auditLogs = draft.auditLogs.slice(0, 60);
       });
@@ -365,11 +435,12 @@ async function startServer() {
         conversationId: conv.id,
         assistantMessage: assistantMsg,
         retrievedMemories: result.retrievedMemories,
+        toneSnapshot,
         state: updated,
       });
       res.end();
     } catch (err) {
-      const errMsg = err instanceof Error ? err.message : 'Unexpected Gemini API error.';
+      const errMsg = formatGeminiApiError(err, 'Unexpected Gemini API error.');
       sendEvent('error', { error: errMsg });
       res.end();
     }
@@ -1202,8 +1273,8 @@ async function startServer() {
 
       res.json({ run, state: updated });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Orchestration failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Orchestration failed.'),
       });
     }
   });
@@ -1257,8 +1328,8 @@ async function startServer() {
 
       res.json({ report, state: updated });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Research synthesis failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Research synthesis failed.'),
       });
     }
   });
@@ -1278,8 +1349,8 @@ async function startServer() {
       const transcript = await transcribeVoiceAudio(audioBase64, mimeType, language);
       res.json({ transcript });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Audio transcription failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Audio transcription failed.'),
       });
     }
   });
@@ -1302,8 +1373,8 @@ async function startServer() {
       });
       res.json({ audioBase64, mimeType: 'audio/wav' });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Speech synthesis failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Speech synthesis failed.'),
       });
     }
   });
@@ -1495,17 +1566,94 @@ async function startServer() {
       });
       res.json({ state: updated });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Automation execution failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Automation execution failed.'),
       });
     }
+  });
+
+  app.post('/api/automations', (req, res) => {
+    const body = req.body as {
+      name?: string;
+      schedule?: string;
+      intervalMinutes?: number;
+      prompt?: string;
+      agentId?: string;
+    };
+    const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 140) : '';
+    const prompt = typeof body?.prompt === 'string' ? body.prompt.trim().slice(0, 2000) : '';
+    if (!name || !prompt) {
+      res.status(400).json({ error: 'Workflow name and prompt are required.' });
+      return;
+    }
+    const intervalMinutes =
+      typeof body.intervalMinutes === 'number' && Number.isFinite(body.intervalMinutes)
+        ? Math.max(5, Math.min(1440, Math.round(body.intervalMinutes)))
+        : 60;
+    const schedule =
+      typeof body.schedule === 'string' && body.schedule.trim()
+        ? body.schedule.trim().slice(0, 80)
+        : intervalMinutes >= 60
+        ? `Every ${Math.round(intervalMinutes / 60)}h`
+        : `Every ${intervalMinutes}m`;
+
+    const now = new Date().toISOString();
+    const job = {
+      id: `auto-${Date.now()}`,
+      name,
+      schedule,
+      intervalMinutes,
+      triggerType: 'schedule' as const,
+      agentId: typeof body.agentId === 'string' && body.agentId.trim() ? body.agentId.trim() : 'agent-research',
+      prompt,
+      enabled: true,
+      lastStatus: 'idle' as const,
+    };
+
+    const updated = updateState((draft) => {
+      draft.automations.unshift(job);
+      draft.auditLogs.unshift({
+        id: `audit-${Date.now()}`,
+        timestamp: now,
+        actor: 'Human Operator',
+        action: `Created scheduled workflow "${job.name}"`,
+        riskLevel: 'low',
+        outcome: 'completed',
+        detail: `Schedule: ${job.schedule} (${intervalMinutes}m interval).`,
+      });
+    });
+    res.json({ job, state: updated });
   });
 
   app.patch('/api/automations/:id', (req, res) => {
     const updated = updateState((draft) => {
       const job = draft.automations.find((j) => j.id === req.params.id);
-      if (job && typeof req.body.enabled === 'boolean') {
-        job.enabled = req.body.enabled;
+      if (job) {
+        if (typeof req.body.enabled === 'boolean') {
+          job.enabled = req.body.enabled;
+        }
+        if (typeof req.body.intervalMinutes === 'number' && Number.isFinite(req.body.intervalMinutes)) {
+          job.intervalMinutes = Math.max(5, Math.min(1440, Math.round(req.body.intervalMinutes)));
+        }
+      }
+    });
+    res.json({ state: updated });
+  });
+
+  app.delete('/api/automations/:id', (req, res) => {
+    const updated = updateState((draft) => {
+      const existing = draft.automations.find((j) => j.id === req.params.id);
+      draft.automations = draft.automations.filter((j) => j.id !== req.params.id);
+      if (existing) {
+        draft.auditLogs.unshift({
+          id: `audit-${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          actor: 'Human Operator',
+          action: `Deleted workflow "${existing.name}"`,
+          riskLevel: 'low',
+          outcome: 'completed',
+          detail: 'Removed custom automation workflow.',
+        });
       }
     });
     res.json({ state: updated });
@@ -1569,24 +1717,178 @@ async function startServer() {
   });
 
   app.patch('/api/settings', (req, res) => {
+    const validModes = ['cloud-first', 'hybrid', 'offline-only'] as const;
+    const body = req.body || {};
     const updated = updateState((draft) => {
+      const nextMode =
+        typeof body.aiOperationMode === 'string' &&
+        (validModes as readonly string[]).includes(body.aiOperationMode)
+          ? (body.aiOperationMode as (typeof validModes)[number])
+          : draft.settings.aiOperationMode;
+
+      const nextLocalModel =
+        typeof body.localModelId === 'string' && body.localModelId.trim().length <= 120
+          ? body.localModelId.trim()
+          : draft.settings.localModelId;
+
       draft.settings = {
         ...draft.settings,
-        ...req.body,
+        ...body,
+        aiOperationMode: nextMode,
+        localModelId: nextLocalModel,
         routingModels: {
           ...draft.settings.routingModels,
-          ...(req.body?.routingModels || {}),
+          ...(body.routingModels || {}),
+        },
+        hybridRouting: {
+          ...draft.settings.hybridRouting,
+          ...(body.hybridRouting || {}),
         },
         userProfile: {
           ...draft.settings.userProfile,
-          ...(req.body?.userProfile || {}),
+          ...(body.userProfile || {}),
         },
       };
     });
     res.json({ state: updated });
   });
 
-  // 12. Hands-Free MediaRecorder Voice-to-Text + Command Router
+  // 11b. BYOK Multi-Key Pool, Validation & Query-Aware Routing Preview
+  app.get('/api/byok/status', (_req, res) => {
+    res.json({ byok: getByokSummary() });
+  });
+
+  app.post('/api/byok/keys', async (req, res) => {
+    const {
+      provider,
+      label = '',
+      apiKey,
+      validateNow = true,
+    } = (req.body || {}) as {
+      provider: 'gemini' | 'openrouter';
+      label?: string;
+      apiKey: string;
+      validateNow?: boolean;
+    };
+
+    try {
+      const added = addByokKey({ provider, label, apiKey });
+      const validation = validateNow ? await validateByokKey(added.id) : null;
+      const byok = getByokSummary();
+
+      updateState((draft) => {
+        draft.auditLogs.unshift({
+          id: `audit-${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          actor: 'BYOK Vault',
+          action: `Added ${provider.toUpperCase()} BYOK key "${added.label}"`,
+          riskLevel: 'low',
+          outcome: validation?.status === 'invalid' ? 'error' : 'completed',
+          detail: validation
+            ? `${added.maskedKey} · ${validation.message}`
+            : `${added.maskedKey} stored in server memory.`,
+        });
+        draft.auditLogs = draft.auditLogs.slice(0, 60);
+      });
+
+      res.json({ key: added, validation, byok });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Unable to add BYOK key.',
+      });
+    }
+  });
+
+  app.patch('/api/byok/keys/:id', (req, res) => {
+    const { label, enabled, priority } = (req.body || {}) as {
+      label?: string;
+      enabled?: boolean;
+      priority?: number;
+    };
+    try {
+      const key = updateByokKey(req.params.id, { label, enabled, priority });
+      res.json({ key, byok: getByokSummary() });
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : 'API key not found.',
+      });
+    }
+  });
+
+  app.delete('/api/byok/keys/:id', (req, res) => {
+    try {
+      deleteByokKey(req.params.id);
+      res.json({ byok: getByokSummary() });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Unable to delete API key.',
+      });
+    }
+  });
+
+  app.post('/api/byok/keys/:id/validate', async (req, res) => {
+    try {
+      const validation = await validateByokKey(req.params.id);
+      res.json({ validation, byok: getByokSummary() });
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : 'Unable to validate API key.',
+      });
+    }
+  });
+
+  app.post('/api/byok/validate-all', async (_req, res) => {
+    try {
+      const results = await validateAllByokKeys();
+      res.json({ results, byok: getByokSummary() });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Bulk validation failed.',
+      });
+    }
+  });
+
+  app.post('/api/routing/preview', (req, res) => {
+    const { query = '', hasAttachment = false } = (req.body || {}) as {
+      query?: string;
+      hasAttachment?: boolean;
+    };
+    if (!query.trim()) {
+      res.status(400).json({ error: 'Enter a sample query to validate routing.' });
+      return;
+    }
+    const preview = previewQueryRouting(query.trim(), Boolean(hasAttachment), getState());
+    res.json({ preview });
+  });
+
+  app.post('/api/usage/local', (req, res) => {
+    const {
+      model = 'webgpu-local-llm',
+      category = 'chat',
+      inputTokens = 0,
+      outputTokens = 0,
+      latencyMs = 100,
+    } = req.body as {
+      model?: string;
+      category?: 'chat' | 'coding' | 'research' | 'voice' | 'vision' | 'triage' | 'agents';
+      inputTokens?: number;
+      outputTokens?: number;
+      latencyMs?: number;
+    };
+    const allowedCats = ['chat', 'coding', 'research', 'voice', 'vision', 'triage', 'agents'] as const;
+    const safeCat = allowedCats.includes(category) ? category : 'chat';
+    recordAiUsage({
+      model: String(model).slice(0, 80),
+      runtime: 'local',
+      category: safeCat,
+      inputTokens: Number(inputTokens) || 0,
+      outputTokens: Number(outputTokens) || 0,
+      latencyMs: Number(latencyMs) || 50,
+    });
+    res.json({ state: getState() });
+  });
+
+  // 12. Hands-Free MediaRecorder Voice-to-Text + Command Router (Open Jarvis × Kopila)
   app.post('/api/voice/handsfree', async (req, res) => {
     try {
       const {
@@ -1595,16 +1897,24 @@ async function startServer() {
         language,
         transcript: directTranscript,
         speakReply = true,
+        persona = 'auto',
+        mood,
+        voiceName,
       } = req.body as {
         audioBase64?: string;
         mimeType?: string;
         language?: string;
         transcript?: string;
         speakReply?: boolean;
+        persona?: JarvisPersonaId;
+        mood?: MoodMode;
+        voiceName?: VoiceName;
       };
 
       const currentState = getState();
       const langHint = language || currentState.settings.voiceLanguage || 'Multilingual';
+      const activeMood: MoodMode = mood || currentState.settings.defaultMood || 'adaptive';
+      const activeVoice: VoiceName = voiceName || currentState.settings.voiceName || 'Zephyr';
 
       let transcript = typeof directTranscript === 'string' ? directTranscript.trim() : '';
       if (!transcript && audioBase64) {
@@ -1622,9 +1932,20 @@ async function startServer() {
         return;
       }
 
+      const validPersonas: JarvisPersonaId[] = [
+        'auto',
+        'kopila',
+        'open-jarvis',
+        'vibe-architect',
+        'calm-companion',
+      ];
+      const safePersona: JarvisPersonaId = validPersonas.includes(persona) ? persona : 'auto';
+
       const cmd = await processHandsFreeVoiceCommand({
         state: currentState,
         transcript: cleaned,
+        persona: safePersona,
+        mood: activeMood,
       });
 
       const now = new Date().toISOString();
@@ -1655,11 +1976,11 @@ async function startServer() {
           draft.auditLogs.unshift({
             id: `audit-${Date.now()}`,
             timestamp: now,
-            actor: 'Hands-Free Voice',
+            actor: 'Open Jarvis × Kopila',
             action: `Voice intent: ${cmd.intent}`,
             riskLevel: 'low',
             outcome: 'completed',
-            detail: cleaned.slice(0, 120),
+            detail: `${cleaned.slice(0, 90)} · ${cmd.adaptedTone || 'Adaptive'}`,
           });
           draft.auditLogs = draft.auditLogs.slice(0, 60);
         }
@@ -1670,8 +1991,8 @@ async function startServer() {
         try {
           replyAudioBase64 = await synthesizeVoiceSpeech({
             text: cmd.spokenReply,
-            voiceName: updated.settings.voiceName || 'Zephyr',
-            mood: updated.settings.defaultMood || 'adaptive',
+            voiceName: activeVoice,
+            mood: activeMood,
           });
         } catch {
           // Graceful fallback: return text reply even if TTS temporarily fails
@@ -1682,14 +2003,16 @@ async function startServer() {
         transcript: cleaned,
         intent: cmd.intent,
         spokenReply: cmd.spokenReply,
+        detectedSituation: cmd.detectedSituation,
+        adaptedTone: cmd.adaptedTone,
         autoCapturePhoto: Boolean(cmd.autoCapturePhoto),
         audioBase64: replyAudioBase64,
         audioMimeType: replyAudioBase64 ? 'audio/wav' : undefined,
         state: updated,
       });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Hands-free voice processing failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Hands-free voice processing failed.'),
       });
     }
   });
@@ -1748,8 +2071,8 @@ async function startServer() {
 
       res.json({ run, state: updated });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Vibe coding agent failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Vibe coding agent failed.'),
       });
     }
   });
@@ -1837,9 +2160,8 @@ async function startServer() {
     res.json({ appliedCount, state: updated });
   });
 
-  // 14. Daily Free Models & App Update Checker (Strictly 100% Free Models Only)
-  app.get('/api/updates/check', async (req, res) => {
-    const force = req.query.force === '1';
+  // 14. Daily Latest Gemini + Free OpenRouter/OpenCode Models Auto-Updater
+  const syncDailyFreeModelsCatalog = async (force: boolean) => {
     const current = getState();
     const lastCheckedMs = current.updateState.lastCheckedAt
       ? new Date(current.updateState.lastCheckedAt).getTime()
@@ -1847,28 +2169,20 @@ async function startServer() {
     const oneDayMs = 24 * 60 * 60 * 1000;
 
     if (!force && lastCheckedMs > 0 && Date.now() - lastCheckedMs < oneDayMs) {
-      res.json({ updateState: current.updateState, state: current });
-      return;
+      return current;
     }
 
     const now = new Date().toISOString();
-    const coreFreeModels: FreeModelInfo[] = [
+    const coreGeminiModels: FreeModelInfo[] = [
       {
         id: 'gemini-4-hydrogen',
         name: 'Gemini 4 Flash (Hydrogen)',
         provider: 'Gemini Free',
         contextLength: 1_048_576,
-        capabilities: ['Coding', 'Reasoning', 'Vision', 'Search Grounding'],
+        capabilities: ['Fast All-Rounder', 'XHIGH Reasoning', 'Vision', 'Search Grounding'],
         isFree: true,
-        updatedAt: now,
-      },
-      {
-        id: 'gemini-3.8-live',
-        name: 'Gemini 3.8 Live Native Audio',
-        provider: 'Gemini Free',
-        contextLength: 131_072,
-        capabilities: ['Real-Time Voice', 'Barge-In', 'Multilingual'],
-        isFree: true,
+        tier: 'free',
+        category: 'chat',
         updatedAt: now,
       },
       {
@@ -1876,8 +2190,54 @@ async function startServer() {
         name: 'Gemini 3.1 Flash Lite',
         provider: 'Gemini Free',
         contextLength: 1_048_576,
-        capabilities: ['Fast Chat', 'Voice Commands', 'Inbox Summary'],
+        capabilities: ['Ultra-Fast Chat', 'High Free Quota', 'Voice Commands'],
         isFree: true,
+        tier: 'free',
+        category: 'chat',
+        updatedAt: now,
+      },
+      {
+        id: 'gemini-4-neon',
+        name: 'Gemini 4 Pro (Neon)',
+        provider: 'Gemini Latest',
+        contextLength: 1_048_576,
+        capabilities: ['Flagship Coding', 'STEM & Math', 'XHIGH Reasoning'],
+        isFree: false,
+        tier: 'latest-pro',
+        category: 'coding',
+        updatedAt: now,
+      },
+      {
+        id: 'gemini-4-carbon',
+        name: 'Gemini 4 Deep Reasoning (Carbon)',
+        provider: 'Gemini Latest',
+        contextLength: 1_048_576,
+        capabilities: ['Deep Architecture', 'Root-Cause Debug', 'Security Audits'],
+        isFree: false,
+        tier: 'latest-pro',
+        category: 'reasoning',
+        updatedAt: now,
+      },
+      {
+        id: 'gemini-4-argon',
+        name: 'Gemini 4 Balanced Pro (Argon)',
+        provider: 'Gemini Latest',
+        contextLength: 1_048_576,
+        capabilities: ['Structured Planning', 'Synthesis', 'HIGH Reasoning'],
+        isFree: false,
+        tier: 'latest-pro',
+        category: 'reasoning',
+        updatedAt: now,
+      },
+      {
+        id: 'gemini-4-live',
+        name: 'Gemini 4 Live Native Audio',
+        provider: 'Gemini Free',
+        contextLength: 131_072,
+        capabilities: ['Real-Time Voice', 'Barge-In', 'Multilingual'],
+        isFree: true,
+        tier: 'free',
+        category: 'voice',
         updatedAt: now,
       },
       {
@@ -1887,6 +2247,8 @@ async function startServer() {
         contextLength: 128_000,
         capabilities: ['Real-Time STT', 'English/Nepali/Hindi'],
         isFree: true,
+        tier: 'free',
+        category: 'voice',
         updatedAt: now,
       },
       {
@@ -1896,16 +2258,18 @@ async function startServer() {
         contextLength: 64_000,
         capabilities: ['Natural Speech', 'Mood Prosody'],
         isFree: true,
+        tier: 'free',
+        category: 'voice',
         updatedAt: now,
       },
     ];
 
     const openRouterFreeModels: FreeModelInfo[] = [];
-    let liveSyncNote = 'Synced latest free Gemini + open-source catalog.';
+    let liveSyncNote = 'Synced latest Gemini 4 + daily free OpenRouter open-source catalog.';
 
     try {
       const resp = await fetch('https://openrouter.ai/api/v1/models', {
-        signal: AbortSignal.timeout(4500),
+        signal: AbortSignal.timeout(6500),
       });
       if (resp.ok) {
         const json = (await resp.json()) as {
@@ -1917,9 +2281,10 @@ async function startServer() {
           }>;
         };
         const strictFree = (json.data || []).filter((m) => {
+          if (typeof m.id !== 'string' || !m.id.includes('/')) return false;
           const p = Number(m.pricing?.prompt ?? 1);
           const c = Number(m.pricing?.completion ?? 1);
-          return p === 0 && c === 0 && typeof m.id === 'string';
+          return (p === 0 && c === 0) || m.id.endsWith(':free');
         });
 
         const preferredKeywords = [
@@ -1929,9 +2294,11 @@ async function startServer() {
           'llama',
           'gemma',
           'mistral',
+          'devstral',
           'nemotron',
           'kimi',
           'glm',
+          'phi',
           'opencode',
         ];
         strictFree.sort((a, b) => {
@@ -1941,36 +2308,60 @@ async function startServer() {
           return (b.context_length ?? 0) - (a.context_length ?? 0);
         });
 
-        for (const m of strictFree.slice(0, 10)) {
+        for (const m of strictFree.slice(0, 48)) {
+          const lowerId = m.id.toLowerCase();
+          const isCoder =
+            lowerId.includes('coder') || lowerId.includes('devstral') || lowerId.includes('codestral');
+          const isReasoning =
+            lowerId.includes('r1') ||
+            lowerId.includes('think') ||
+            lowerId.includes('reason') ||
+            lowerId.includes('nemotron');
+          const isVision =
+            lowerId.includes('vl') || lowerId.includes('vision') || lowerId.includes('multimodal');
+
           openRouterFreeModels.push({
             id: m.id,
             name: (m.name || m.id).replace(/\s*\(free\)\s*/i, '').trim(),
-            provider: m.id.toLowerCase().includes('qwen') || m.id.toLowerCase().includes('coder')
-              ? 'OpenCode Open-Source'
-              : 'OpenRouter Free',
+            provider:
+              isCoder || lowerId.includes('qwen') ? 'OpenCode Open-Source' : 'OpenRouter Free',
             contextLength: m.context_length || 65_536,
-            capabilities: m.id.toLowerCase().includes('coder')
-              ? ['Open-Source Coding', 'Agentic Refactor', '100% Free']
-              : ['Open-Source Chat', 'Reasoning', '100% Free'],
+            capabilities: isCoder
+              ? ['Open-Source Coding', 'Refactor & Debug', 'Free Tier']
+              : isReasoning
+              ? ['Deep Reasoning', 'Step-by-Step Analysis', 'Free Tier']
+              : isVision
+              ? ['Vision & Multimodal', 'Open-Source', 'Free Tier']
+              : ['Open-Source Chat', 'Fast Fallback', 'Free Tier'],
             isFree: true,
+            tier: 'free',
+            category: isCoder
+              ? 'coding'
+              : isReasoning
+              ? 'reasoning'
+              : isVision
+              ? 'multimodal'
+              : 'chat',
             updatedAt: now,
           });
         }
 
         if (openRouterFreeModels.length > 0) {
-          liveSyncNote = `Live-synced ${openRouterFreeModels.length} zero-cost OpenRouter/OpenCode models + ${coreFreeModels.length} free Gemini models (zero paid models).`;
+          liveSyncNote = `Daily sync complete: ${openRouterFreeModels.length} zero-cost OpenRouter/OpenCode models + ${coreGeminiModels.length} latest Gemini models.`;
         }
       }
     } catch {
-      // Fallback curated 100% free open-source models if outbound registry times out
+      // Curated zero-cost open-source fallback list when outbound OpenRouter registry times out
       openRouterFreeModels.push(
         {
           id: 'qwen/qwen3-coder:free',
           name: 'Qwen 3 Coder (OpenCode)',
           provider: 'OpenCode Open-Source',
           contextLength: 262_144,
-          capabilities: ['Open-Source Coding', 'Multi-File Edits', '100% Free'],
+          capabilities: ['Open-Source Coding', 'Multi-File Edits', 'Free Tier'],
           isFree: true,
+          tier: 'free',
+          category: 'coding',
           updatedAt: now,
         },
         {
@@ -1978,8 +2369,10 @@ async function startServer() {
           name: 'DeepSeek R1 Open',
           provider: 'OpenRouter Free',
           contextLength: 163_840,
-          capabilities: ['Deep Reasoning', 'Architecture', '100% Free'],
+          capabilities: ['Deep Reasoning', 'Architecture', 'Free Tier'],
           isFree: true,
+          tier: 'free',
+          category: 'reasoning',
           updatedAt: now,
         },
         {
@@ -1987,27 +2380,66 @@ async function startServer() {
           name: 'Llama 3.3 70B Instruct',
           provider: 'OpenRouter Free',
           contextLength: 131_072,
-          capabilities: ['General Coding', 'Fast Assistant', '100% Free'],
+          capabilities: ['General Chat', 'Fast Fallback', 'Free Tier'],
           isFree: true,
+          tier: 'free',
+          category: 'chat',
+          updatedAt: now,
+        },
+        {
+          id: 'google/gemma-3-27b-it:free',
+          name: 'Gemma 3 27B Instruct',
+          provider: 'OpenRouter Free',
+          contextLength: 131_072,
+          capabilities: ['Multilingual', 'Vision & Chat', 'Free Tier'],
+          isFree: true,
+          tier: 'free',
+          category: 'multimodal',
+          updatedAt: now,
+        },
+        {
+          id: 'mistralai/devstral-small:free',
+          name: 'Mistral Devstral Small',
+          provider: 'OpenCode Open-Source',
+          contextLength: 131_072,
+          capabilities: ['Agentic Coding', 'Fast Patches', 'Free Tier'],
+          isFree: true,
+          tier: 'free',
+          category: 'coding',
+          updatedAt: now,
+        },
+        {
+          id: 'nvidia/llama-3.1-nemotron-ultra-253b-v1:free',
+          name: 'Nemotron Ultra 253B',
+          provider: 'OpenRouter Free',
+          contextLength: 131_072,
+          capabilities: ['Deep Reasoning', 'STEM & Analysis', 'Free Tier'],
+          isFree: true,
+          tier: 'free',
+          category: 'reasoning',
           updatedAt: now,
         }
       );
-      liveSyncNote = 'Verified built-in free Gemini + open-source catalog (offline cache).';
+      liveSyncNote = 'Loaded built-in latest Gemini + free open-source fallback catalog.';
     }
 
-    const mergedModels = [...coreFreeModels, ...openRouterFreeModels];
+    const mergedModels = [...coreGeminiModels, ...openRouterFreeModels];
 
-    const updated = updateState((draft) => {
+    return updateState((draft) => {
       draft.updateState = {
-        appVersion: draft.updateState.appVersion || '2.4.0',
-        latestAppVersion: '2.4.0',
+        appVersion: draft.updateState.appVersion || '2.5.0',
+        latestAppVersion: '2.5.0',
         lastCheckedAt: now,
         updateAvailable: false,
         notes: liveSyncNote,
         freeModels: mergedModels,
       };
     });
+  };
 
+  app.get('/api/updates/check', async (req, res) => {
+    const force = req.query.force === '1';
+    const updated = await syncDailyFreeModelsCatalog(force);
     res.json({ updateState: updated.updateState, state: updated });
   });
 
@@ -2154,9 +2586,13 @@ async function startServer() {
         )
         .join('\n\n');
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.1-flash-lite',
-        contents: `You are SAMAY's private local inbox reader. Summarize the user's private sandbox emails and messages clearly in 3-5 concise spoken-friendly sentences, highlighting urgent actions or replies needed. Do not use raw markdown symbols.\n\n${digest}`,
+      const { result: response } = await withGeminiRetryAndFallback({
+        primaryModel: 'gemini-3.1-flash-lite',
+        run: (model, client) =>
+          client.models.generateContent({
+            model,
+            contents: `You are SAMAY's private local inbox reader. Summarize the user's private sandbox emails and messages clearly in 3-5 concise spoken-friendly sentences, highlighting urgent actions or replies needed. Do not use raw markdown symbols.\n\n${digest}`,
+          }),
       });
 
       const summary = response.text?.trim() || 'Checked your private sandbox inbox.';
@@ -2168,8 +2604,8 @@ async function startServer() {
 
       res.json({ summary, state: updated });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Unable to summarize sandbox inbox.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Unable to summarize sandbox inbox.'),
       });
     }
   });
@@ -2454,16 +2890,364 @@ async function startServer() {
       const node = updated.files.find((f) => f.id === fileId)!;
       res.json({ node, analysis, state: updated });
     } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Camera capture analysis failed.',
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Camera capture analysis failed.'),
       });
     }
   });
 
+  // 19. Social Media Showcase & Project Promotion AI Generator
+  app.post('/api/social/generate-post', async (req, res) => {
+    try {
+      const {
+        title,
+        summary = '',
+        platform = 'linkedin',
+        tone = 'founder',
+        demoUrl,
+        repoUrl,
+        tags = [],
+      } = req.body as {
+        title: string;
+        summary?: string;
+        platform?: 'x' | 'linkedin' | 'facebook' | 'instagram' | 'reddit' | 'whatsapp';
+        tone?: 'founder' | 'technical' | 'storytelling' | 'bilingual';
+        demoUrl?: string;
+        repoUrl?: string;
+        tags?: string[];
+      };
+
+      if (!title || typeof title !== 'string' || !title.trim()) {
+        res.status(400).json({ error: 'Project title is required.' });
+        return;
+      }
+
+      const validPlatforms = ['x', 'linkedin', 'facebook', 'instagram', 'reddit', 'whatsapp'] as const;
+      const validTones = ['founder', 'technical', 'storytelling', 'bilingual'] as const;
+      const safePlatform = validPlatforms.includes(platform) ? platform : 'linkedin';
+      const safeTone = validTones.includes(tone) ? tone : 'founder';
+      const state = getState();
+
+      const pack = await generateSocialPromoPack({
+        title: title.trim().slice(0, 120),
+        summary: String(summary || '').trim().slice(0, 600),
+        platform: safePlatform,
+        tone: safeTone,
+        demoUrl: typeof demoUrl === 'string' ? demoUrl.trim().slice(0, 300) : undefined,
+        repoUrl: typeof repoUrl === 'string' ? repoUrl.trim().slice(0, 300) : undefined,
+        tags: Array.isArray(tags) ? tags.slice(0, 10).map((t) => String(t).slice(0, 40)) : [],
+        authorName: state.settings.userProfile.name,
+      });
+
+      res.json(pack);
+    } catch (err) {
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Could not generate promotional post.'),
+      });
+    }
+  });
+
+  // 16. AI Tone & Personality Manager Controls & On-Demand Live Analysis
+  app.patch('/api/tone/config', (req, res) => {
+    const validStyles: PersonalityStyle[] = [
+      'professional',
+      'casual',
+      'empathetic',
+      'technical',
+      'concise',
+      'playful',
+    ];
+    const body = req.body as {
+      autoAdapt?: boolean;
+      lockedStyle?: PersonalityStyle | null;
+      empathyBoost?: boolean;
+    };
+
+    const updated = updateState((draft) => {
+      if (typeof body.autoAdapt === 'boolean') {
+        draft.toneProfile.autoAdapt = body.autoAdapt;
+      }
+      if (typeof body.empathyBoost === 'boolean') {
+        draft.toneProfile.empathyBoost = body.empathyBoost;
+      }
+      if (body.lockedStyle === null) {
+        draft.toneProfile.lockedStyle = null;
+      } else if (
+        typeof body.lockedStyle === 'string' &&
+        validStyles.includes(body.lockedStyle as PersonalityStyle)
+      ) {
+        const style = body.lockedStyle as PersonalityStyle;
+        draft.toneProfile.lockedStyle = style;
+        draft.toneProfile.autoAdapt = false;
+        const styleToMood: Record<PersonalityStyle, MoodMode> = {
+          professional: 'professional',
+          casual: 'relaxed',
+          empathetic: 'calm',
+          technical: 'focused',
+          concise: 'direct',
+          playful: 'brainstorming',
+        };
+        const manualSnap: ToneAdaptationSnapshot = {
+          id: `tone-manual-${Date.now()}`,
+          emotionalState: 'focused',
+          detectedContext: 'Manual personality selection',
+          recommendedStyle: style,
+          mappedMood: styleToMood[style],
+          confidence: 100,
+          rationale: `Conversational personality set to ${style}.`,
+          styleDirective: PERSONALITY_STYLE_GUIDANCE[style],
+          source: 'manual',
+          updatedAt: new Date().toISOString(),
+        };
+        draft.toneProfile.currentSnapshot = manualSnap;
+        draft.toneProfile.history = [manualSnap, ...(draft.toneProfile.history || [])].slice(0, 12);
+      }
+    });
+
+    res.json({ toneProfile: updated.toneProfile, state: updated });
+  });
+
+  app.post('/api/tone/analyze', async (req, res) => {
+    try {
+      const { message, source = 'chat' } = req.body as {
+        message?: string;
+        source?: 'chat' | 'live-voice' | 'manual';
+      };
+      if (!message || typeof message !== 'string' || !message.trim()) {
+        res.status(400).json({ error: 'Message text is required for tone analysis.' });
+        return;
+      }
+      const state = getState();
+      const activeProjectName = state.projects.find((p) => p.id === state.activeProjectId)?.name;
+      const snapshot = await analyzeToneAndPersonality({
+        message: message.trim(),
+        config: state.toneProfile,
+        source: source === 'live-voice' ? 'live-voice' : 'chat',
+        activeProjectName,
+      });
+      const updated = updateState((draft) => {
+        draft.toneProfile.currentSnapshot = snapshot;
+        draft.toneProfile.history = [snapshot, ...(draft.toneProfile.history || [])].slice(0, 12);
+      });
+      res.json({ snapshot, toneProfile: updated.toneProfile, state: updated });
+    } catch (err) {
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Tone analysis failed.'),
+      });
+    }
+  });
+
+  // 17. Public Shareable Links for Projects, Vibe Coding Runs & Research Reports
+  app.post('/api/shares', async (req, res) => {
+    try {
+      const {
+        sourceType = 'project',
+        sourceId = '',
+        title,
+        summary = '',
+        rawContent = '',
+        tags = [],
+        demoUrl,
+        repoUrl,
+        metadata,
+      } = req.body as {
+        sourceType?: SharedArtifact['sourceType'];
+        sourceId?: string;
+        title?: string;
+        summary?: string;
+        rawContent?: string;
+        tags?: string[];
+        demoUrl?: string;
+        repoUrl?: string;
+        metadata?: SharedArtifact['metadata'];
+      };
+
+      if (!title || typeof title !== 'string' || !title.trim()) {
+        res.status(400).json({ error: 'Title is required to generate a shareable link.' });
+        return;
+      }
+
+      const validTypes: SharedArtifact['sourceType'][] = [
+        'project',
+        'vibe-code',
+        'research',
+        'website-item',
+      ];
+      const safeType = validTypes.includes(sourceType) ? sourceType : 'project';
+
+      const state = getState();
+      const baseSlug = title
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 40);
+      const shortHash = crypto.randomBytes(3).toString('hex');
+      const slug = `${baseSlug || 'samay-share'}-${shortHash}`;
+
+      const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'http').split(',')[0].trim();
+      const host = req.headers['x-forwarded-host'] || req.get('host') || `localhost:${PORT}`;
+      const publicUrl = `${proto}://${host}/share/${slug}`;
+
+      const generated = await generateShareableSummaryAndHashtags({
+        sourceType: safeType,
+        title: title.trim().slice(0, 180),
+        summary: String(summary || title).trim().slice(0, 1000),
+        rawContent: typeof rawContent === 'string' ? rawContent.slice(0, 4000) : undefined,
+        tags: Array.isArray(tags) ? tags.slice(0, 10).map((t) => String(t).slice(0, 40)) : [],
+        authorName: state.settings.userProfile.name,
+        publicUrl,
+        metadata,
+      });
+
+      const share: SharedArtifact = {
+        id: `shr-${Date.now()}-${shortHash}`,
+        slug,
+        sourceType: safeType,
+        sourceId: String(sourceId || '').slice(0, 120),
+        title: title.trim().slice(0, 180),
+        summary: String(summary || title).trim().slice(0, 1000),
+        markdownSummary: generated.markdownSummary,
+        socialSnippet: generated.socialSnippet,
+        hashtags: generated.hashtags,
+        demoUrl: typeof demoUrl === 'string' && demoUrl.trim() ? demoUrl.trim().slice(0, 300) : undefined,
+        repoUrl: typeof repoUrl === 'string' && repoUrl.trim() ? repoUrl.trim().slice(0, 300) : undefined,
+        authorName: state.settings.userProfile.name || 'SAMAY Builder',
+        authorHandle: state.settings.userProfile.handle || undefined,
+        metadata,
+        createdAt: new Date().toISOString(),
+        views: 0,
+      };
+
+      const updated = updateState((draft) => {
+        draft.sharedArtifacts = [share, ...(draft.sharedArtifacts || [])].slice(0, 60);
+      });
+
+      res.json({ share, publicUrl, state: updated });
+    } catch (err) {
+      res.status(getGeminiHttpStatus(err)).json({
+        error: formatGeminiApiError(err, 'Unable to create public share link.'),
+      });
+    }
+  });
+
+  app.get('/api/public/share/:slug', (req, res) => {
+    const slug = String(req.params.slug || '').trim();
+    const state = getState();
+    const found = (state.sharedArtifacts || []).find((s) => s.slug === slug);
+    if (!found) {
+      res.status(404).json({ error: 'Shared showcase not found.' });
+      return;
+    }
+    updateState((draft) => {
+      const target = (draft.sharedArtifacts || []).find((s) => s.slug === slug);
+      if (target) target.views += 1;
+    });
+    res.json({ share: { ...found, views: found.views + 1 } });
+  });
+
+  app.get('/share/:slug', (req, res) => {
+    const slug = String(req.params.slug || '').trim();
+    const state = getState();
+    const found = (state.sharedArtifacts || []).find((s) => s.slug === slug);
+    const esc = (v: string) =>
+      v
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    if (!found) {
+      res.status(404).type('html').send(`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Not Found — SAMAY</title><meta name="viewport" content="width=device-width,initial-scale=1"/><style>body{font-family:system-ui,sans-serif;background:#071913;color:#ecfdf5;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;}a{color:#34d399;}</style></head><body><main><h1>Showcase link not found</h1><p>This SAMAY public link does not exist or was removed.</p><p><a href="/">Open SAMAY Workspace</a></p></main></body></html>`);
+      return;
+    }
+
+    updateState((draft) => {
+      const target = (draft.sharedArtifacts || []).find((s) => s.slug === slug);
+      if (target) target.views += 1;
+    });
+
+    const typeTitle: Record<SharedArtifact['sourceType'], string> = {
+      project: 'Project Showcase',
+      'vibe-code': 'Vibe Coding Build',
+      research: 'Grounded Research Summary',
+      'website-item': 'Portfolio Showcase',
+    };
+
+    const mdLines = found.markdownSummary.split('\n').map((line) => {
+      const t = line.trim();
+      if (t.startsWith('### ')) return `<h3>${esc(t.slice(4))}</h3>`;
+      if (t.startsWith('## ')) return `<h2>${esc(t.slice(3))}</h2>`;
+      if (t.startsWith('# ')) return `<h1>${esc(t.slice(2))}</h1>`;
+      if (t.startsWith('- ') || t.startsWith('* ')) return `<li>${esc(t.slice(2))}</li>`;
+      if (!t) return '<br/>';
+      return `<p>${esc(t)}</p>`;
+    });
+
+    const safeDemo = found.demoUrl && /^https?:\/\//i.test(found.demoUrl) ? found.demoUrl : '';
+    const safeRepo = found.repoUrl && /^https?:\/\//i.test(found.repoUrl) ? found.repoUrl : '';
+    const hashtagsText = found.hashtags.map((h) => `#${h}`).join(' ');
+
+    res.type('html').send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(found.title)} — ${esc(typeTitle[found.sourceType])}</title>
+  <meta name="description" content="${esc(found.socialSnippet || found.summary)}" />
+  <meta property="og:title" content="${esc(found.title)}" />
+  <meta property="og:description" content="${esc(found.socialSnippet || found.summary)}" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.65;}
+    .wrap{max-width:780px;margin:48px auto;padding:0 20px;}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;box-shadow:0 12px 32px rgba(15,23,42,0.06);}
+    .meta{font-size:12px;color:#64748b;margin-bottom:10px;}
+    h1{font-size:28px;line-height:1.25;margin:0 0 12px;letter-spacing:-0.02em;}
+    h2{font-size:18px;margin:20px 0 8px;}
+    h3{font-size:15px;margin:16px 0 6px;}
+    .content{margin-top:20px;padding-top:20px;border-top:1px solid #e2e8f0;font-size:15px;color:#334155;}
+    .content li{margin:6px 0 6px 18px;}
+    .tags{margin-top:20px;font-family:ui-monospace,monospace;font-size:13px;color:#0e3a5d;}
+    .actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #cbd5e1;color:#0f172a;}
+    .btn.primary{background:#0e3a5d;color:#fff;border-color:#0e3a5d;}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card">
+      <div class="meta">${esc(typeTitle[found.sourceType])} &middot; By ${esc(found.authorName)}${found.authorHandle ? ` (@${esc(found.authorHandle)})` : ''} &middot; ${new Date(found.createdAt).toLocaleDateString()}</div>
+      <h1>${esc(found.title)}</h1>
+      <p style="margin:0;color:#475569;font-size:15px;">${esc(found.summary)}</p>
+      <div class="content">${mdLines.join('\n')}</div>
+      ${hashtagsText ? `<div class="tags">${esc(hashtagsText)}</div>` : ''}
+      <div class="actions">
+        <a class="btn primary" href="/">Open SAMAY OS</a>
+        ${safeDemo ? `<a class="btn" href="${esc(safeDemo)}" target="_blank" rel="noopener noreferrer">View Live Demo</a>` : ''}
+        ${safeRepo ? `<a class="btn" href="${esc(safeRepo)}" target="_blank" rel="noopener noreferrer">View Source Code</a>` : ''}
+      </div>
+    </article>
+  </main>
+</body>
+</html>`);
+  });
+
+  // Create HTTP server before Vite so both Gemini Live Voice and Vite (when enabled) share port 3000
+  const httpServer = http.createServer(app);
+  const wss = new WebSocketServer({ noServer: true });
+
   // Vite middleware in dev; static dist in production
   if (process.env.NODE_ENV !== 'production') {
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: !hmrDisabled,
+        ws: { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -2475,19 +3259,20 @@ async function startServer() {
     });
   }
 
-  // Create HTTP server so we can attach the real-time Gemini Live Voice WebSocket bridge
-  const httpServer = http.createServer(app);
-  const wss = new WebSocketServer({ noServer: true });
-
   httpServer.on('upgrade', (request, socket, head) => {
     const reqUrl = new URL(request.url || '/', 'http://localhost');
     if (reqUrl.pathname === '/api/live-voice') {
       wss.handleUpgrade(request, socket, head, (ws) => {
         wss.emit('connection', ws, request);
       });
-    } else {
-      socket.destroy();
+      return;
     }
+    // Preserve Vite HMR WebSocket upgrades when HMR is enabled on httpServer
+    const proto = String(request.headers['sec-websocket-protocol'] || '');
+    if (proto.includes('vite-hmr') || reqUrl.searchParams.has('token')) {
+      return;
+    }
+    socket.destroy();
   });
 
   wss.on('connection', async (clientWs: WebSocket, request: http.IncomingMessage) => {
@@ -2495,24 +3280,119 @@ async function startServer() {
     const state = getState();
     const voiceParam = (reqUrl.searchParams.get('voice') || state.settings.voiceName || 'Zephyr') as VoiceName;
     const moodParam = (reqUrl.searchParams.get('mood') || state.settings.defaultMood || 'adaptive') as MoodMode;
+    const personaParam = (reqUrl.searchParams.get('persona') || 'auto') as JarvisPersonaId;
     const validVoices: VoiceName[] = ['Kore', 'Puck', 'Charon', 'Fenrir', 'Zephyr'];
+    const validPersonas: JarvisPersonaId[] = [
+      'auto',
+      'kopila',
+      'open-jarvis',
+      'vibe-architect',
+      'calm-companion',
+    ];
     const voiceName = validVoices.includes(voiceParam) ? voiceParam : 'Zephyr';
+    const personaId: JarvisPersonaId = validPersonas.includes(personaParam) ? personaParam : 'auto';
 
     const { systemInstruction } = assembleSystemContext(
       state,
       moodParam,
-      'Live real-time voice conversation with the user.'
+      'Live real-time Open Jarvis × Kopila continuous voice conversation with the user.'
     );
 
-    const liveSystemPrompt = `${systemInstruction}\n\nLIVE VOICE RULES: Speak naturally, warmly, and concisely like Jarvis or a trusted co-pilot. Keep spoken turns crisp (1-3 sentences unless asked to elaborate). Never read out raw markdown symbols or bullet characters.`;
+    const liveSystemPrompt = [
+      JARVIS_PERSONA_INSTRUCTIONS[personaId],
+      systemInstruction,
+      `OPEN JARVIS × KOPILA CONTINUOUS VOICE RULES:
+1. Continuously read how the user is speaking (tone, urgency, energy, stress, casualness, English/Nepali/Hindi language mix) and shift your spoken persona and cadence dynamically to match their situation.
+2. Keep spoken turns natural and crisp (1-3 sentences unless asked to explain deeply). Never read out raw markdown symbols, asterisks, or bullet characters.
+3. Support full continuous back-and-forth conversation; if the user interrupts, adapt smoothly.
+4. When the user asks to set a reminder, switch day/night theme, navigate to files/vibe-coding/research/website/settings, or take a photo, call the matching Open Jarvis tool immediately and confirm aloud.`,
+    ].join('\n\n');
 
-    let session: Awaited<ReturnType<ReturnType<typeof getGeminiClient>['live']['connect']>> | null = null;
+    const jarvisLiveTools: FunctionDeclaration[] = [
+      {
+        name: 'setReminder',
+        description: 'Creates a personal reminder in SAMAY for the user.',
+        parameters: {
+          type: Type.OBJECT,
+          properties: {
+            title: { type: Type.STRING, description: 'What to remind the user about.' },
+            delayMinutes: {
+              type: Type.NUMBER,
+              description: 'Minutes from now until the reminder triggers (default 10).',
+            },
+          },
+          required: ['title'],
+        },
+      },
+      {
+        name: 'switchTheme',
+        description: 'Switches SAMAY between light/day mode and dark/night mode.',
+        parameters: {
+          type: Type.OBJECT,
+          properties: {
+            mode: {
+              type: Type.STRING,
+              description: 'Requested theme: light, dark, or toggle.',
+            },
+          },
+        },
+      },
+      {
+        name: 'navigateWorkspace',
+        description: 'Opens a section inside SAMAY OS (files, vibe-code, website, research, agents, settings, home).',
+        parameters: {
+          type: Type.OBJECT,
+          properties: {
+            section: {
+              type: Type.STRING,
+              description: 'Target section id: files, vibe-code, website, research, agents, settings, or home.',
+            },
+          },
+          required: ['section'],
+        },
+      },
+      {
+        name: 'openCamera',
+        description: 'Opens SAMAY privacy camera sandbox, optionally auto-capturing a photo.',
+        parameters: {
+          type: Type.OBJECT,
+          properties: {
+            autoCapture: { type: Type.BOOLEAN },
+          },
+        },
+      },
+    ];
+
+    let session: Awaited<ReturnType<ReturnType<typeof getGeminiBetaClient>['live']['connect']>> | null = null;
     let isClosed = false;
+    let liveUserUtterance = '';
+
+    const extractLiveError = (err: unknown): string => {
+      if (err instanceof Error && err.message) return err.message;
+      if (err && typeof err === 'object') {
+        const maybe = err as {
+          message?: unknown;
+          reason?: unknown;
+          error?: { message?: unknown };
+        };
+        if (typeof maybe.error?.message === 'string' && maybe.error.message) {
+          return maybe.error.message;
+        }
+        if (typeof maybe.message === 'string' && maybe.message) {
+          return maybe.message;
+        }
+        if (typeof maybe.reason === 'string' && maybe.reason) {
+          return maybe.reason;
+        }
+      }
+      return 'Live voice stream could not connect. Switch to Voice-to-Text mode or retry.';
+    };
 
     try {
-      const ai = getGeminiClient();
+      // Gemini Live BidiGenerateContent requires v1beta endpoint
+      const ai = getGeminiBetaClient();
       session = await ai.live.connect({
-        model: 'gemini-3.8-live',
+        model: 'gemini-4-live',
         config: {
           responseModalities: [Modality.AUDIO],
           inputAudioTranscription: {},
@@ -2522,12 +3402,13 @@ async function startServer() {
               prebuiltVoiceConfig: { voiceName },
             },
           },
+          tools: [{ functionDeclarations: jarvisLiveTools }],
           systemInstruction: liveSystemPrompt,
         },
         callbacks: {
           onopen: () => {
             if (!isClosed && clientWs.readyState === 1) {
-              clientWs.send(JSON.stringify({ type: 'ready', voiceName }));
+              clientWs.send(JSON.stringify({ type: 'ready', voiceName, persona: personaId }));
             }
           },
           onmessage: (message: LiveServerMessage) => {
@@ -2537,6 +3418,7 @@ async function startServer() {
               clientWs.send(JSON.stringify({ type: 'interrupted' }));
             }
             if (sc?.inputTranscription?.text) {
+              liveUserUtterance += sc.inputTranscription.text;
               clientWs.send(
                 JSON.stringify({
                   type: 'input_transcript',
@@ -2562,25 +3444,141 @@ async function startServer() {
                 );
               }
             }
+            if (message.toolCall?.functionCalls?.length && session) {
+              const responses = message.toolCall.functionCalls.map((call) => {
+                const args = (call.args || {}) as Record<string, unknown>;
+                let resultText = 'Done.';
+                if (call.name === 'setReminder') {
+                  const title = String(args.title || 'Voice Reminder').slice(0, 120);
+                  const delayMins = Math.max(1, Number(args.delayMinutes) || 10);
+                  const now = new Date().toISOString();
+                  const dueIso = new Date(Date.now() + delayMins * 60 * 1000).toISOString();
+                  const updated = updateState((draft) => {
+                    draft.reminders.unshift({
+                      id: `rem-${Date.now()}-${crypto.randomBytes(2).toString('hex')}`,
+                      title,
+                      dueAt: dueIso,
+                      repeat: 'none',
+                      completed: false,
+                      triggered: false,
+                      source: 'voice',
+                      createdAt: now,
+                    });
+                  });
+                  clientWs.send(
+                    JSON.stringify({
+                      type: 'jarvis_action',
+                      action: 'set_reminder',
+                      detail: title,
+                      state: updated,
+                    })
+                  );
+                  resultText = `Reminder "${title}" scheduled in ${delayMins} minutes.`;
+                } else if (call.name === 'switchTheme') {
+                  clientWs.send(
+                    JSON.stringify({
+                      type: 'jarvis_action',
+                      action: 'toggle_theme',
+                      mode: String(args.mode || 'toggle'),
+                    })
+                  );
+                  resultText = 'Theme switched.';
+                } else if (call.name === 'navigateWorkspace') {
+                  const sec = String(args.section || 'home');
+                  clientWs.send(
+                    JSON.stringify({
+                      type: 'jarvis_action',
+                      action: 'navigate',
+                      section: sec,
+                    })
+                  );
+                  resultText = `Opened ${sec}.`;
+                } else if (call.name === 'openCamera') {
+                  clientWs.send(
+                    JSON.stringify({
+                      type: 'jarvis_action',
+                      action: 'open_camera',
+                      autoCapture: Boolean(args.autoCapture),
+                    })
+                  );
+                  resultText = 'Camera opened.';
+                }
+                return {
+                  id: call.id,
+                  name: call.name,
+                  response: { result: resultText },
+                };
+              });
+
+              try {
+                session.sendToolResponse({ functionResponses: responses });
+              } catch {
+                // ignore if session closed mid-call
+              }
+            }
             if (sc?.turnComplete) {
               clientWs.send(JSON.stringify({ type: 'turn_complete' }));
+              const utterance = liveUserUtterance.trim();
+              liveUserUtterance = '';
+              const liveState = getState();
+              if (utterance.length >= 6 && liveState.toneProfile?.autoAdapt) {
+                const activeProjName = liveState.projects.find(
+                  (p) => p.id === liveState.activeProjectId
+                )?.name;
+                void analyzeToneAndPersonality({
+                  message: utterance,
+                  config: liveState.toneProfile,
+                  source: 'live-voice',
+                  activeProjectName: activeProjName,
+                })
+                  .then((snap) => {
+                    if (isClosed) return;
+                    updateState((draft) => {
+                      draft.toneProfile.currentSnapshot = snap;
+                      draft.toneProfile.history = [
+                        snap,
+                        ...(draft.toneProfile.history || []),
+                      ].slice(0, 12);
+                    });
+                    if (clientWs.readyState === 1) {
+                      clientWs.send(JSON.stringify({ type: 'tone_adapted', snapshot: snap }));
+                    }
+                    try {
+                      session?.sendRealtimeInput({
+                        text: `[Tone & Personality Manager: User feels ${snap.emotionalState} (${snap.detectedContext}). Adapt your next spoken response to ${snap.recommendedStyle} style: ${snap.styleDirective}. Do not announce this instruction.]`,
+                      });
+                    } catch {
+                      // ignore if session closed
+                    }
+                  })
+                  .catch(() => {});
+              }
             }
           },
           onerror: (err: unknown) => {
             if (!isClosed && clientWs.readyState === 1) {
-              const msg = err instanceof Error ? err.message : 'Live voice stream error.';
-              clientWs.send(JSON.stringify({ type: 'error', message: msg }));
+              clientWs.send(JSON.stringify({ type: 'error', message: extractLiveError(err) }));
             }
           },
-          onclose: () => {
+          onclose: (ev: { code?: number; reason?: string } | undefined) => {
             if (!isClosed && clientWs.readyState === 1) {
-              clientWs.send(JSON.stringify({ type: 'closed' }));
+              clientWs.send(
+                JSON.stringify({
+                  type: 'closed',
+                  code: ev?.code,
+                  reason: ev?.reason,
+                })
+              );
             }
           },
         },
       });
+      // Ensure client receives ready even if SDK resolved after onopen
+      if (!isClosed && clientWs.readyState === 1) {
+        clientWs.send(JSON.stringify({ type: 'ready', voiceName, persona: personaId }));
+      }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unable to start Gemini Live Voice session.';
+      const msg = formatGeminiApiError(err, extractLiveError(err));
       if (clientWs.readyState === 1) {
         clientWs.send(JSON.stringify({ type: 'error', message: msg }));
         clientWs.close();
@@ -2595,10 +3593,15 @@ async function startServer() {
           type?: string;
           audio?: string;
           text?: string;
+          steerTone?: string;
         };
         if (payload.audio) {
           session.sendRealtimeInput({
             audio: { data: payload.audio, mimeType: 'audio/pcm;rate=16000' },
+          });
+        } else if (payload.steerTone) {
+          session.sendRealtimeInput({
+            text: `[System context update: Shift your tone and persona immediately to: ${payload.steerTone}. Acknowledge naturally only when the user speaks next.]`,
           });
         } else if (payload.text) {
           session.sendRealtimeInput({ text: payload.text });
@@ -2621,6 +3624,11 @@ async function startServer() {
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`SAMAY Personal AI OS running on http://0.0.0.0:${PORT}`);
     startBackgroundPoller();
+    // Auto-sync latest Gemini + free OpenRouter open-source catalog on boot and every 24h
+    void syncDailyFreeModelsCatalog(false).catch(() => {});
+    setInterval(() => {
+      void syncDailyFreeModelsCatalog(true).catch(() => {});
+    }, 24 * 60 * 60 * 1000);
   });
 }
 

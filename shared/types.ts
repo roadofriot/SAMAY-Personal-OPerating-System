@@ -65,6 +65,74 @@ export interface RoutingDecision {
   reason: string;
   estimatedTokens: number;
   latencyMs?: number;
+  provider?: 'gemini' | 'openrouter' | 'local';
+  keyLabel?: string;
+  fallbackChain?: string[];
+}
+
+export type PersonalityStyle =
+  | 'professional'
+  | 'casual'
+  | 'empathetic'
+  | 'technical'
+  | 'concise'
+  | 'playful';
+
+export type EmotionalState =
+  | 'neutral'
+  | 'stressed'
+  | 'excited'
+  | 'frustrated'
+  | 'curious'
+  | 'focused'
+  | 'tired'
+  | 'reflective';
+
+export interface ToneAdaptationSnapshot {
+  id: string;
+  emotionalState: EmotionalState;
+  detectedContext: string;
+  recommendedStyle: PersonalityStyle;
+  mappedMood: MoodMode;
+  confidence: number;
+  rationale: string;
+  styleDirective: string;
+  source: 'chat' | 'live-voice' | 'manual';
+  updatedAt: string;
+}
+
+export interface TonePersonalityConfig {
+  autoAdapt: boolean;
+  lockedStyle: PersonalityStyle | null;
+  empathyBoost: boolean;
+  currentSnapshot: ToneAdaptationSnapshot | null;
+  history: ToneAdaptationSnapshot[];
+}
+
+export interface SharedArtifact {
+  id: string;
+  slug: string;
+  sourceType: 'project' | 'vibe-code' | 'research' | 'website-item';
+  sourceId: string;
+  title: string;
+  summary: string;
+  markdownSummary: string;
+  socialSnippet: string;
+  hashtags: string[];
+  demoUrl?: string;
+  repoUrl?: string;
+  authorName: string;
+  authorHandle?: string;
+  metadata?: {
+    modelUsed?: string;
+    languageStack?: string;
+    citationStyle?: string;
+    citationCount?: number;
+    filesCount?: number;
+    tags?: string[];
+  };
+  createdAt: string;
+  views: number;
 }
 
 export interface ChatMessage {
@@ -78,6 +146,7 @@ export interface ChatMessage {
   attachments?: Array<{ name: string; mimeType: string; previewDataUrl?: string }>;
   memoryExtracted?: string[];
   activeSkillsUsed?: string[];
+  toneAdaptation?: ToneAdaptationSnapshot;
 }
 
 export interface Conversation {
@@ -224,6 +293,7 @@ export interface AutomationJob {
   id: string;
   name: string;
   schedule: string;
+  intervalMinutes?: number;
   triggerType: 'schedule' | 'event' | 'watcher';
   agentId: string;
   prompt: string;
@@ -314,11 +384,71 @@ export interface WebsiteConfig {
 export interface FreeModelInfo {
   id: string;
   name: string;
-  provider: 'Gemini Free' | 'OpenRouter Free' | 'OpenCode Open-Source';
+  provider: 'Gemini Latest' | 'Gemini Free' | 'OpenRouter Free' | 'OpenCode Open-Source';
   contextLength: number;
   capabilities: string[];
-  isFree: true;
+  isFree: boolean;
+  tier?: 'free' | 'latest-pro';
+  category?: 'chat' | 'coding' | 'reasoning' | 'voice' | 'multimodal';
   updatedAt: string;
+}
+
+export type ByokProvider = 'gemini' | 'openrouter';
+
+export type ByokKeyStatus = 'untested' | 'valid' | 'quota_limited' | 'invalid';
+
+export interface ByokKeySummary {
+  id: string;
+  provider: ByokProvider;
+  label: string;
+  maskedKey: string;
+  enabled: boolean;
+  priority: number;
+  status: ByokKeyStatus;
+  lastValidatedAt?: string;
+  lastLatencyMs?: number;
+  lastError?: string;
+  cooldownUntil?: string;
+  requestsServed: number;
+  source: 'byok' | 'env';
+}
+
+export interface ByokConfigSummary {
+  geminiKeyCount: number;
+  activeGeminiKeys: number;
+  openRouterConfigured: boolean;
+  envGeminiConfigured: boolean;
+  envOpenRouterConfigured: boolean;
+  keys: ByokKeySummary[];
+}
+
+export interface ByokValidationResult {
+  id: string;
+  provider: ByokProvider;
+  label: string;
+  status: ByokKeyStatus;
+  latencyMs: number;
+  message: string;
+  modelsVerified?: string[];
+}
+
+export type ReasoningProfile = 'adaptive' | 'fast' | 'balanced' | 'deep';
+
+export interface HybridRoutingSettings {
+  autoRouteByQuery: boolean;
+  preferLatestGeminiPro: boolean;
+  enableMultiKeyRotation: boolean;
+  enableOpenRouterFallback: boolean;
+  enableLocalWebGpuFallback: boolean;
+  preferredOpenRouterModel: string;
+  reasoningProfile: ReasoningProfile;
+}
+
+export interface RoutingPreviewResult {
+  query: string;
+  decision: RoutingDecision;
+  fallbackChain: string[];
+  activePoolSummary: string;
 }
 
 export interface UpdateCheckState {
@@ -522,8 +652,12 @@ export interface UserProfile {
   workingStyle: string;
 }
 
+export type AiOperationMode = 'cloud-first' | 'hybrid' | 'offline-only';
+
 export interface SamaySettings {
   theme: 'light' | 'dark';
+  aiOperationMode: AiOperationMode;
+  localModelId: string;
   defaultMood: MoodMode;
   voiceName: VoiceName;
   voiceLanguage: 'English' | 'Nepali' | 'Hindi' | 'Multilingual';
@@ -539,6 +673,7 @@ export interface SamaySettings {
     research: string;
     voice: string;
   };
+  hybridRouting: HybridRoutingSettings;
   userProfile: UserProfile;
 }
 
@@ -574,5 +709,7 @@ export interface SamayState {
   privacyConsent: PrivacyConsentSettings;
   vibeCodeRuns: VibeCodeRun[];
   usageMetrics: UsageMetricsState;
+  toneProfile: TonePersonalityConfig;
+  sharedArtifacts: SharedArtifact[];
   settings: SamaySettings;
 }

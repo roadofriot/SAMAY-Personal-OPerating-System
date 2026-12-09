@@ -361,7 +361,7 @@ export function ResumableDownloadManager({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-3 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[440px] z-40 samay-glass rounded-3xl border border-slate-200/80 dark:border-emerald-400/25 shadow-2xl overflow-hidden flex flex-col max-h-[70vh]">
+    <div className="fixed samay-safe-download-dock sm:w-[440px] z-40 samay-glass rounded-3xl border border-slate-200/80 dark:border-emerald-400/25 shadow-2xl overflow-hidden flex flex-col max-h-[70dvh]">
       {/* Header */}
       <div className="px-4 py-3 border-b border-slate-200/70 dark:border-emerald-400/15 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">

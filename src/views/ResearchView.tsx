@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Download, ExternalLink, FlaskConical, Loader2 } from 'lucide-react';
+import { Download, ExternalLink, FlaskConical, Loader2, Share2 } from 'lucide-react';
 import type { ResearchReport, SamayState } from '../../shared/types';
 import { samayApi } from '../lib/api';
 import { MarkdownView } from '../components/MarkdownView';
+import { ShareArtifactModal, type ShareSourcePayload } from '../components/ShareArtifactModal';
 
 interface ResearchViewProps {
   state: SamayState;
@@ -25,6 +26,27 @@ export function ResearchView({ state, onStateChange }: ResearchViewProps) {
   const [activeReportId, setActiveReportId] = useState<string | null>(
     state.researchReports[0]?.id ?? null
   );
+  const [shareTarget, setShareTarget] = useState<ShareSourcePayload | null>(null);
+
+  const openShareReport = (report: ResearchReport) => {
+    const citationsBlock = report.citations
+      .slice(0, 6)
+      .map((c) => `- ${c.title} (${c.uri})`)
+      .join('\n');
+    setShareTarget({
+      sourceType: 'research',
+      sourceId: report.id,
+      title: report.question,
+      summary: report.executiveSummary || report.scope || report.question,
+      rawContent: `${report.markdownBody.slice(0, 2800)}\n\nVerified Sources (${report.citations.length}):\n${citationsBlock}`,
+      tags: ['AIResearch', report.citationStyle.replace(/\s+/g, ''), 'EvidenceBased', 'SAMAY'],
+      metadata: {
+        modelUsed: report.modelUsed,
+        citationStyle: report.citationStyle,
+        citationCount: report.citations.length,
+      },
+    });
+  };
 
   const activeReport: ResearchReport | undefined =
     state.researchReports.find((r) => r.id === activeReportId) ??
@@ -233,13 +255,24 @@ export function ResearchView({ state, onStateChange }: ResearchViewProps) {
                   </span>
                 </div>
               </div>
-              <button
-                onClick={() => exportMarkdown(activeReport)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Export Markdown</span>
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openShareReport(activeReport)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Share</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => exportMarkdown(activeReport)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Export Markdown</span>
+                </button>
+              </div>
             </div>
 
             <div className="rounded-xl bg-white dark:bg-[#11131A] border border-zinc-200 dark:border-zinc-800 p-6">
@@ -321,6 +354,14 @@ export function ResearchView({ state, onStateChange }: ResearchViewProps) {
           </p>
         </section>
       )}
+
+      <ShareArtifactModal
+        open={Boolean(shareTarget)}
+        source={shareTarget}
+        state={state}
+        onStateChange={onStateChange}
+        onClose={() => setShareTarget(null)}
+      />
     </div>
   );
 }

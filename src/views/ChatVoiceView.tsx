@@ -14,9 +14,15 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import type { AttachmentPayload, MoodMode, SamayState } from '../../shared/types';
+import type {
+  AttachmentPayload,
+  MoodMode,
+  SamayState,
+  ToneAdaptationSnapshot,
+} from '../../shared/types';
 import { samayApi } from '../lib/api';
 import { MarkdownView } from '../components/MarkdownView';
+import { TonePersonalityManager } from '../components/TonePersonalityManager';
 
 interface ChatVoiceViewProps {
   state: SamayState;
@@ -59,6 +65,9 @@ export function ChatVoiceView({
   const [isStreaming, setIsStreaming] = useState(false);
   const [streamingText, setStreamingText] = useState('');
   const [pendingUserText, setPendingUserText] = useState('');
+  const [liveTone, setLiveTone] = useState<ToneAdaptationSnapshot | null>(
+    state.toneProfile?.currentSnapshot ?? null
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Voice STT & TTS states
@@ -76,6 +85,10 @@ export function ChatVoiceView({
   const activeConv =
     state.conversations.find((c) => c.id === activeConversationId) ??
     state.conversations[0];
+
+  useEffect(() => {
+    setMood(state.settings.defaultMood);
+  }, [state.settings.defaultMood]);
 
   useEffect(() => {
     scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -252,11 +265,18 @@ export function ChatVoiceView({
         mood,
         attachments: payloadAttachments,
         forceSearch,
+        onTone: (snapshot) => {
+          setLiveTone(snapshot);
+          if (snapshot.mappedMood) setMood(snapshot.mappedMood);
+        },
         onChunk: (chunk) => {
           setStreamingText((prev) => prev + chunk);
         },
       });
 
+      if (result.toneSnapshot) {
+        setLiveTone(result.toneSnapshot);
+      }
       onStateChange(result.state);
       onSelectConversation(result.conversationId);
       onMemoriesRetrieved(result.retrievedMemories);
@@ -365,14 +385,19 @@ export function ChatVoiceView({
               </button>
             )}
 
-            <label htmlFor="samay-mood-select" className="text-xs text-slate-500 dark:text-emerald-200/70">
-              Tone
-            </label>
+            <TonePersonalityManager
+              state={state}
+              liveSnapshot={liveTone}
+              onStateChange={onStateChange}
+              compact
+            />
+
             <select
               id="samay-mood-select"
+              aria-label="Mood override"
               value={mood}
               onChange={(e) => setMood(e.target.value as MoodMode)}
-              className="rounded-xl border border-slate-200/80 dark:border-emerald-400/20 bg-white/80 dark:bg-[#051811]/80 px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-emerald-100 focus:outline-none"
+              className="hidden sm:block rounded-xl border border-slate-200/80 dark:border-emerald-400/20 bg-white/80 dark:bg-[#051811]/80 px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-emerald-100 focus:outline-none"
             >
               {MOODS.map((m) => (
                 <option key={m.id} value={m.id} className="bg-white dark:bg-[#051811]">
@@ -488,6 +513,14 @@ export function ChatVoiceView({
                                 <span>{(msg.routing.latencyMs / 1000).toFixed(2)}s</span>
                               </>
                             )}
+                          </>
+                        )}
+                        {msg.toneAdaptation && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-sans text-slate-500 dark:text-emerald-300/80 capitalize">
+                              {msg.toneAdaptation.recommendedStyle} ({msg.toneAdaptation.emotionalState})
+                            </span>
                           </>
                         )}
                       </div>

@@ -19,6 +19,11 @@ import {
 } from 'lucide-react';
 import type { SamayState, SocialConnection, SocialPlatform } from '../../shared/types';
 import { samayApi } from '../lib/api';
+import {
+  signInWithGoogleAccount,
+  signOutGoogleDrive,
+  useGoogleAccount,
+} from '../lib/googleDrive';
 
 interface ProfileViewProps {
   state: SamayState;
@@ -105,7 +110,9 @@ export function ProfileView({ state, onStateChange }: ProfileViewProps) {
     null
   );
 
-  // GitHub OAuth popup state
+  // Google & GitHub OAuth state
+  const googleAccount = useGoogleAccount();
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [ghLoading, setGhLoading] = useState(false);
   const [ghSetupNote, setGhSetupNote] = useState<string | null>(null);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
@@ -255,6 +262,42 @@ export function ProfileView({ state, onStateChange }: ProfileViewProps) {
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setGoogleLoading(true);
+    setProfileNotice(null);
+    try {
+      const { user } = await signInWithGoogleAccount();
+      const { state: next } = await samayApi.updateProfile({
+        name: user.displayName || profile.name,
+        email: user.email || profile.email,
+        avatarUrl: user.photoURL || profile.avatarUrl,
+      });
+      onStateChange(next);
+      setProfileNotice({
+        kind: 'ok',
+        text: `Signed in with Google (${user.email || user.displayName || 'Account synced'}).`,
+      });
+    } catch (err) {
+      setProfileNotice({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Google sign-in was cancelled or failed.',
+      });
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
+
+  const handleGoogleSignOut = async () => {
+    setGoogleLoading(true);
+    setProfileNotice(null);
+    try {
+      await signOutGoogleDrive();
+      setProfileNotice({ kind: 'ok', text: 'Signed out of Google.' });
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
+
   const beginEditSocial = (soc: SocialConnection) => {
     setEditingSocialId(soc.id);
     setSocialHandle(soc.handle || '');
@@ -328,8 +371,14 @@ export function ProfileView({ state, onStateChange }: ProfileViewProps) {
               <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-emerald-50">
                 {profile.name}
               </h1>
+              {googleAccount.user && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Google Connected</span>
+                </span>
+              )}
               {gh?.connected && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>GitHub Verified</span>
                 </span>
@@ -352,15 +401,62 @@ export function ProfileView({ state, onStateChange }: ProfileViewProps) {
           </div>
         </div>
 
-        {/* Primary GitHub Login Action */}
-        <div className="w-full md:w-auto flex flex-col items-stretch md:items-end gap-2">
+        {/* Primary Google & GitHub Sign-In Actions */}
+        <div className="w-full md:w-auto flex flex-wrap items-center md:justify-end gap-2">
+          {googleAccount.user ? (
+            <button
+              type="button"
+              disabled={googleLoading}
+              onClick={() => void handleGoogleSignOut()}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium samay-card text-slate-700 dark:text-emerald-100 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300 whitespace-nowrap cursor-pointer"
+            >
+              {googleLoading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <LogOut className="w-3.5 h-3.5" />
+              )}
+              <span>Sign out Google</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={googleLoading}
+              onClick={() => void handleGoogleSignIn()}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#1f1f1f] border border-[#747775]/45 hover:bg-slate-50 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {googleLoading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-600" />
+              ) : (
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  />
+                </svg>
+              )}
+              <span>Sign in with Google</span>
+            </button>
+          )}
+
           {gh?.connected ? (
             <div className="flex items-center gap-2">
               <a
                 href={gh.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-emerald-500/20 dark:text-emerald-100 dark:border dark:border-emerald-400/30 hover:opacity-90 whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-emerald-500/20 dark:text-emerald-100 dark:border dark:border-emerald-400/30 hover:opacity-90 whitespace-nowrap"
               >
                 <Github className="w-4 h-4" />
                 <span>@{gh.login}</span>
@@ -370,7 +466,7 @@ export function ProfileView({ state, onStateChange }: ProfileViewProps) {
                 type="button"
                 disabled={ghLoading}
                 onClick={() => void handleGitHubSignOut()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium samay-card text-rose-600 dark:text-rose-300 hover:bg-rose-500/10 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium samay-card text-rose-600 dark:text-rose-300 hover:bg-rose-500/10 whitespace-nowrap cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
@@ -381,7 +477,7 @@ export function ProfileView({ state, onStateChange }: ProfileViewProps) {
               type="button"
               disabled={ghLoading}
               onClick={() => void handleGitHubSignIn()}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-emerald-500 dark:text-emerald-950 hover:opacity-95 shadow-lg shadow-slate-900/15 dark:shadow-emerald-950/50 transition-all whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-emerald-500 dark:text-emerald-950 hover:opacity-95 transition-all whitespace-nowrap cursor-pointer"
             >
               {ghLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

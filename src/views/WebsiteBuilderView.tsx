@@ -15,6 +15,7 @@ import {
   Layers,
   Plus,
   Save,
+  Share2,
   Sparkles,
   Star,
   Trash2,
@@ -31,6 +32,10 @@ import type {
 import { samayApi } from '../lib/api';
 import { detectPreviewType } from '../components/FilePreviewPanel';
 import { MarkdownView } from '../components/MarkdownView';
+import {
+  SocialSharePromoteStudio,
+  type PromoSeedItem,
+} from '../components/SocialSharePromoteStudio';
 
 interface WebsiteBuilderViewProps {
   state: SamayState;
@@ -77,9 +82,21 @@ export function WebsiteBuilderView({ state, onStateChange }: WebsiteBuilderViewP
   const items = state.websiteItems || [];
   const profile = state.settings.userProfile;
 
-  const [tab, setTab] = useState<'manage' | 'preview' | 'embed'>('manage');
+  const [tab, setTab] = useState<'manage' | 'preview' | 'promote' | 'embed'>('manage');
   const [filterKind, setFilterKind] = useState<'all' | WebsiteItemKind>('all');
   const [inspectItem, setInspectItem] = useState<WebsiteContentItem | null>(null);
+  const [promoSeed, setPromoSeed] = useState<PromoSeedItem | null>(null);
+
+  const openPromoteForItem = (item: WebsiteContentItem) => {
+    setPromoSeed({
+      title: item.title,
+      summary: item.summary,
+      liveUrl: item.liveUrl,
+      repoUrl: item.repoUrl,
+      tags: item.tags,
+    });
+    setTab('promote');
+  };
 
   // Site Identity Settings Form
   const [siteTitle, setSiteTitle] = useState(cfg.siteTitle);
@@ -408,11 +425,12 @@ export function WebsiteBuilderView({ state, onStateChange }: WebsiteBuilderViewP
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-2xl p-1 samay-card">
+          <div className="inline-flex flex-wrap rounded-2xl p-1 samay-card">
             {(
               [
                 { id: 'manage', label: 'Manage Content', icon: Layers },
                 { id: 'preview', label: 'Live Preview', icon: Eye },
+                { id: 'promote', label: 'Promote & Share', icon: Share2 },
                 { id: 'embed', label: 'Embed & Export', icon: Code2 },
               ] as const
             ).map((t) => {
@@ -810,6 +828,16 @@ export function WebsiteBuilderView({ state, onStateChange }: WebsiteBuilderViewP
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
+                          onClick={() => openPromoteForItem(item)}
+                          title="Share & Promote on Social Media"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold samay-card text-[#0E3A5D] dark:text-emerald-300 hover:border-[#0E3A5D] dark:hover:border-emerald-400 transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <Share2 className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">Promote</span>
+                        </button>
+
+                        <button
+                          type="button"
                           onClick={() => void handleToggleItem(item, { featured: !item.featured })}
                           title={item.featured ? 'Unfeature' : 'Feature on website'}
                           className={`p-2 rounded-xl transition-colors cursor-pointer ${
@@ -1028,15 +1056,25 @@ export function WebsiteBuilderView({ state, onStateChange }: WebsiteBuilderViewP
                         )}
                       </div>
 
-                      {(item.body || item.fileDataUrl) && (
+                      <div className="flex items-center gap-3">
                         <button
                           type="button"
-                          onClick={() => setInspectItem(item)}
-                          className="text-xs font-semibold text-[#0E3A5D] dark:text-emerald-300 hover:underline cursor-pointer"
+                          onClick={() => openPromoteForItem(item)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-emerald-200/80 hover:text-[#0E3A5D] dark:hover:text-emerald-300 cursor-pointer"
                         >
-                          Read / View →
+                          <Share2 className="w-3.5 h-3.5" />
+                          <span>Share</span>
                         </button>
-                      )}
+                        {(item.body || item.fileDataUrl) && (
+                          <button
+                            type="button"
+                            onClick={() => setInspectItem(item)}
+                            className="text-xs font-semibold text-[#0E3A5D] dark:text-emerald-300 hover:underline cursor-pointer"
+                          >
+                            Read / View →
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </article>
                 ))}
@@ -1046,7 +1084,12 @@ export function WebsiteBuilderView({ state, onStateChange }: WebsiteBuilderViewP
         </div>
       )}
 
-      {/* TAB 3: DIRECT EMBED & STANDALONE EXPORT */}
+      {/* TAB 3: SOCIAL MEDIA SHOWCASE & PROMOTE STUDIO */}
+      {tab === 'promote' && (
+        <SocialSharePromoteStudio state={state} initialItem={promoSeed} />
+      )}
+
+      {/* TAB 4: DIRECT EMBED & STANDALONE EXPORT */}
       {tab === 'embed' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="samay-glass rounded-3xl p-6 space-y-4">

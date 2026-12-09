@@ -9,16 +9,19 @@ import {
   Plus,
   Search,
   Send,
+  Share2,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
   Terminal,
 } from 'lucide-react';
-import type { NavSection, SamayState } from '../../shared/types';
+import type { NavSection, ProjectWorkspace, SamayState } from '../../shared/types';
 import { SamayOrb } from '../components/SamayOrb';
+import { ShareArtifactModal, type ShareSourcePayload } from '../components/ShareArtifactModal';
 
 interface HomeViewProps {
   state: SamayState;
+  onStateChange: (next: SamayState) => void;
   onStartChatWithPrompt: (prompt: string, voiceMode?: boolean) => void;
   onNavigate: (section: NavSection) => void;
   onSelectProject: (projectId: string) => void;
@@ -66,6 +69,7 @@ const FEATURE_TILES: Array<{
 
 export function HomeView({
   state,
+  onStateChange,
   onStartChatWithPrompt,
   onNavigate,
   onSelectProject,
@@ -80,6 +84,23 @@ export function HomeView({
   const [newProjName, setNewProjName] = useState('');
   const [newProjGoal, setNewProjGoal] = useState('');
   const [savingProj, setSavingProj] = useState(false);
+  const [shareTarget, setShareTarget] = useState<ShareSourcePayload | null>(null);
+
+  const openShareProject = (project: ProjectWorkspace) => {
+    setShareTarget({
+      sourceType: 'project',
+      sourceId: project.id,
+      title: project.name,
+      summary: project.summary || project.goal,
+      rawContent: `Goal: ${project.goal}\nStatus: ${project.status}\nSummary: ${project.summary}\nTags: ${project.tags.join(', ')}`,
+      tags: project.tags,
+      demoUrl: state.settings.userProfile.website || undefined,
+      repoUrl: project.repoUrl,
+      metadata: {
+        tags: project.tags,
+      },
+    });
+  };
 
   const pendingApprovals = state.approvals.filter((a) => a.status === 'pending');
 
@@ -304,18 +325,35 @@ export function HomeView({
         {/* Secondary Workspace Overview: Projects & Approvals */}
         <section className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2">
           <div className="md:col-span-7 samay-glass rounded-3xl p-5 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-sm font-bold text-slate-900 dark:text-emerald-50">
                 Active Projects
               </h2>
-              <button
-                type="button"
-                onClick={() => setCreatingProject((v) => !v)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] dark:text-emerald-300 hover:underline cursor-pointer"
-              >
-                <FolderPlus className="w-3.5 h-3.5" />
-                <span>{creatingProject ? 'Cancel' : 'New project'}</span>
-              </button>
+              <div className="flex items-center gap-3">
+                {state.projects.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target =
+                        state.projects.find((p) => p.id === state.activeProjectId) ||
+                        state.projects[0];
+                      if (target) openShareProject(target);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-emerald-200/80 hover:text-[#0E3A5D] dark:hover:text-emerald-300 cursor-pointer whitespace-nowrap"
+                  >
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span>Share to Social</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setCreatingProject((v) => !v)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] dark:text-emerald-300 hover:underline cursor-pointer whitespace-nowrap"
+                >
+                  <FolderPlus className="w-3.5 h-3.5" />
+                  <span>{creatingProject ? 'Cancel' : 'New project'}</span>
+                </button>
+              </div>
             </div>
 
             {creatingProject && (
@@ -365,16 +403,27 @@ export function HomeView({
                         {project.summary}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelectProject(project.id);
-                        onNavigate('chat');
-                      }}
-                      className="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/5 dark:bg-emerald-400/12 text-slate-800 dark:text-emerald-100 hover:bg-[#0E3A5D] hover:text-white dark:hover:bg-emerald-500 dark:hover:text-emerald-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      {isActive ? 'Open' : 'Switch'}
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => openShareProject(project)}
+                        title={`Share ${project.name} to social media`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200/80 dark:border-emerald-400/20 text-slate-600 dark:text-emerald-200 hover:border-[#0E3A5D] hover:text-[#0E3A5D] dark:hover:border-emerald-400 dark:hover:text-emerald-100 transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <Share2 className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Share</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelectProject(project.id);
+                          onNavigate('chat');
+                        }}
+                        className="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/5 dark:bg-emerald-400/12 text-slate-800 dark:text-emerald-100 hover:bg-[#0E3A5D] hover:text-white dark:hover:bg-emerald-500 dark:hover:text-emerald-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {isActive ? 'Open' : 'Switch'}
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -458,6 +507,14 @@ export function HomeView({
           </div>
         </section>
       </div>
+
+      <ShareArtifactModal
+        open={Boolean(shareTarget)}
+        source={shareTarget}
+        state={state}
+        onStateChange={onStateChange}
+        onClose={() => setShareTarget(null)}
+      />
     </div>
   );
 }

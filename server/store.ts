@@ -790,8 +790,8 @@ function createInitialState(): SamayState {
           updatedAt: now,
         },
         {
-          id: 'gemini-3.8-live',
-          name: 'Gemini 3.8 Live Voice',
+          id: 'gemini-4-live',
+          name: 'Gemini 4 Live Voice',
           provider: 'Gemini Free',
           contextLength: 128000,
           capabilities: ['Real-Time Voice', 'Interruptible Audio', 'Transcription'],
@@ -890,8 +890,18 @@ function createInitialState(): SamayState {
     },
     vibeCodeRuns: [],
     usageMetrics: createInitialUsageMetrics(now),
+    toneProfile: {
+      autoAdapt: true,
+      lockedStyle: null,
+      empathyBoost: true,
+      currentSnapshot: null,
+      history: [],
+    },
+    sharedArtifacts: [],
     settings: {
       theme: 'light',
+      aiOperationMode: 'cloud-first',
+      localModelId: 'onnx-community/Qwen2.5-0.5B-Instruct',
       defaultMood: 'adaptive',
       voiceName: 'Kore',
       voiceLanguage: 'English',
@@ -903,9 +913,18 @@ function createInitialState(): SamayState {
       routingModels: {
         fast: 'gemini-3.1-flash-lite',
         standard: 'gemini-4-hydrogen',
-        coding: 'gemini-4-hydrogen',
+        coding: 'gemini-4-neon',
         research: 'gemini-4-hydrogen',
         voice: 'gemini-3.8-flash-lite-tts',
+      },
+      hybridRouting: {
+        autoRouteByQuery: true,
+        preferLatestGeminiPro: true,
+        enableMultiKeyRotation: true,
+        enableOpenRouterFallback: true,
+        enableLocalWebGpuFallback: true,
+        preferredOpenRouterModel: 'auto',
+        reasoningProfile: 'adaptive',
       },
       userProfile: {
         name: 'Alex',
@@ -992,12 +1011,37 @@ export function getState(): SamayState {
                 : defaults.usageMetrics.recentEvents,
             }
           : defaults.usageMetrics,
+        toneProfile: parsed.toneProfile
+          ? {
+              ...defaults.toneProfile,
+              ...parsed.toneProfile,
+              history: Array.isArray(parsed.toneProfile.history)
+                ? parsed.toneProfile.history
+                : defaults.toneProfile.history,
+            }
+          : defaults.toneProfile,
+        sharedArtifacts: Array.isArray(parsed.sharedArtifacts)
+          ? parsed.sharedArtifacts
+          : defaults.sharedArtifacts,
         settings: {
           ...defaults.settings,
           ...(parsed.settings || {}),
+          aiOperationMode:
+            parsed.settings?.aiOperationMode === 'hybrid' ||
+            parsed.settings?.aiOperationMode === 'offline-only'
+              ? parsed.settings.aiOperationMode
+              : 'cloud-first',
+          localModelId:
+            typeof parsed.settings?.localModelId === 'string' && parsed.settings.localModelId.trim()
+              ? parsed.settings.localModelId.trim()
+              : defaults.settings.localModelId,
           routingModels: {
             ...defaults.settings.routingModels,
             ...(parsed.settings?.routingModels || {}),
+          },
+          hybridRouting: {
+            ...defaults.settings.hybridRouting,
+            ...(parsed.settings?.hybridRouting || {}),
           },
           userProfile: {
             ...defaults.settings.userProfile,

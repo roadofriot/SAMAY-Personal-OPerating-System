@@ -14,6 +14,7 @@ import {
   FolderPlus,
   Globe,
   Grid2x2,
+  HardDrive,
   HardDriveDownload,
   Image as ImageIcon,
   List,
@@ -31,6 +32,7 @@ import {
   FilePreviewPanel,
   formatBytes,
 } from '../components/FilePreviewPanel';
+import { GoogleDrivePanel } from '../components/GoogleDrivePanel';
 import { ResumableDownloadManager } from '../components/ResumableDownloadManager';
 
 interface FilesWorkspaceViewProps {
@@ -52,6 +54,7 @@ export function FilesWorkspaceView({
   );
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('grid');
+  const [activeSource, setActiveSource] = useState<'workspace' | 'google-drive'>('workspace');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Inline create folder/file state
@@ -543,15 +546,48 @@ export function FilesWorkspaceView({
 
   return (
     <div className="h-full flex flex-col p-4 sm:p-6 gap-4 max-w-[1440px] mx-auto">
-      {/* Top Action Header */}
-      <div className="samay-glass rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-emerald-50">
-            Workspace Files & Preview
-          </h1>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
-            Organize folders & files, preview images, PDFs, Markdown & code, and publish straight to your website.
-          </p>
+      {/* Top Action Header with Clean Segmented Source Tabs */}
+      <div className="samay-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div
+            role="tablist"
+            aria-label="File storage source"
+            className="inline-flex items-center p-1 rounded-xl bg-slate-100/90 dark:bg-emerald-950/70 border border-slate-200/70 dark:border-emerald-400/15"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSource === 'workspace'}
+              onClick={() => setActiveSource('workspace')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                activeSource === 'workspace'
+                  ? 'bg-white dark:bg-emerald-500 text-slate-900 dark:text-emerald-950 shadow-xs'
+                  : 'text-slate-600 dark:text-emerald-200/75 hover:text-slate-900 dark:hover:text-emerald-50'
+              }`}
+            >
+              <Folder className="w-3.5 h-3.5" />
+              <span>Workspace</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSource === 'google-drive'}
+              onClick={() => setActiveSource('google-drive')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                activeSource === 'google-drive'
+                  ? 'bg-white dark:bg-emerald-500 text-slate-900 dark:text-emerald-950 shadow-xs'
+                  : 'text-slate-600 dark:text-emerald-200/75 hover:text-slate-900 dark:hover:text-emerald-50'
+              }`}
+            >
+              <HardDrive className="w-3.5 h-3.5" />
+              <span>Google Drive</span>
+            </button>
+          </div>
+          <span className="hidden xl:inline text-xs text-slate-500 dark:text-emerald-200/70">
+            {activeSource === 'google-drive'
+              ? 'Browse native Google Drive files and import into SAMAY'
+              : `${files.length} workspace items`}
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -564,48 +600,52 @@ export function FilesWorkspaceView({
             className="hidden"
           />
 
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => uploadInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold samay-card text-slate-800 dark:text-emerald-100 hover:border-sky-400 dark:hover:border-emerald-400/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Upload className="w-3.5 h-3.5" />
-            <span>Upload File</span>
-          </button>
+          {activeSource === 'workspace' && (
+            <>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => uploadInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/80 dark:border-emerald-400/20 bg-white/80 dark:bg-[#071F17]/80 text-slate-800 dark:text-emerald-100 hover:bg-slate-100 dark:hover:bg-emerald-500/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Upload</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setCreateMode({ kind: 'folder', parentId: currentFolderId });
-              setCreateName('');
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <FolderPlus className="w-3.5 h-3.5" />
-            <span>{currentFolderId ? 'New Subfolder' : 'New Folder'}</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCreateMode({ kind: 'folder', parentId: currentFolderId });
+                  setCreateName('');
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950 hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FolderPlus className="w-3.5 h-3.5" />
+                <span>{currentFolderId ? 'Subfolder' : 'Folder'}</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setCreateMode({ kind: 'file', parentId: currentFolderId });
-              setCreateName('');
-              setCreateContent('');
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold samay-card text-slate-800 dark:text-emerald-100 hover:border-sky-400 dark:hover:border-emerald-400/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <FilePlus2 className="w-3.5 h-3.5" />
-            <span>New File</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCreateMode({ kind: 'file', parentId: currentFolderId });
+                  setCreateName('');
+                  setCreateContent('');
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/80 dark:border-emerald-400/20 bg-white/80 dark:bg-[#071F17]/80 text-slate-800 dark:text-emerald-100 hover:bg-slate-100 dark:hover:bg-emerald-500/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FilePlus2 className="w-3.5 h-3.5" />
+                <span>File</span>
+              </button>
+            </>
+          )}
 
           <button
             type="button"
             onClick={() => setDownloadMgrOpen((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
               downloadMgrOpen || downloadCount.active > 0
-                ? 'bg-[#0E3A5D] text-white dark:bg-emerald-500 dark:text-emerald-950'
-                : 'samay-card text-slate-800 dark:text-emerald-100 hover:border-sky-400 dark:hover:border-emerald-400/50'
+                ? 'bg-[#0E3A5D] text-white border-[#0E3A5D] dark:bg-emerald-500 dark:text-emerald-950 dark:border-emerald-400'
+                : 'border-slate-200/80 dark:border-emerald-400/20 bg-white/80 dark:bg-[#071F17]/80 text-slate-800 dark:text-emerald-100'
             }`}
           >
             <HardDriveDownload className="w-3.5 h-3.5" />
@@ -618,10 +658,10 @@ export function FilesWorkspaceView({
           <button
             type="button"
             onClick={onOpenWebsiteStudio}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-500/12 text-[#0E3A5D] dark:bg-emerald-500/15 dark:text-emerald-300 border border-sky-400/30 dark:border-emerald-400/30 hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/80 dark:border-emerald-400/20 bg-white/80 dark:bg-[#071F17]/80 text-slate-800 dark:text-emerald-100 hover:bg-slate-100 dark:hover:bg-emerald-500/15 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5" />
-            <span>My Website ({websiteItems.filter((w) => w.published).length})</span>
+            <span>Website ({websiteItems.filter((w) => w.published).length})</span>
           </button>
         </div>
       </div>
@@ -652,7 +692,19 @@ export function FilesWorkspaceView({
         </div>
       )}
 
-      {/* Main 3-Pane Responsive Explorer */}
+      {/* Google Drive Explorer OR Main 3-Pane Responsive Workspace Explorer */}
+      {activeSource === 'google-drive' ? (
+        <GoogleDrivePanel
+          state={state}
+          currentFolderId={currentFolderId}
+          onStateChange={onStateChange}
+          onImportedFile={(node) => {
+            setActiveSource('workspace');
+            openPreviewForFile(node);
+          }}
+          onNotify={(kind, text) => notify(kind, text)}
+        />
+      ) : (
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left Folder Tree */}
         <aside className="lg:col-span-3 samay-glass rounded-2xl p-3 flex flex-col min-h-[200px] lg:min-h-0 overflow-hidden">
@@ -1185,6 +1237,7 @@ export function FilesWorkspaceView({
           />
         )}
       </div>
+      )}
 
       {/* Move Selected Modal */}
       {movingIds && (

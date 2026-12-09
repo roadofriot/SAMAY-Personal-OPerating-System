@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "UserWorkspaceProfile": {
+      "title": "User Workspace Profile",
+      "description": "Per-user SAMAY workspace profile, preferences, AI mode, theme, and onboarding state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "workingStyle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "aiOperationMode": {
+          "type": "string",
+          "enum": ["cloud-first", "hybrid", "offline-only"]
+        },
+        "voiceLanguage": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "defaultMood": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "activeProjectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "notificationsEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "theme", "aiOperationMode", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "WorkspaceProject": {
+      "title": "Workspace Project",
+      "description": "A user-owned project tracked in SAMAY.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "goal": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "completed"]
+        },
+        "repoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tags": {
+          "type": "array",
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "summary", "goal", "status", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMemory": {
+      "title": "Workspace Memory",
+      "description": "A layered persistent memory record belonging to a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["working", "episodic", "semantic", "procedural", "project", "profile"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "layer", "title", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "WorkspaceReminder": {
+      "title": "Workspace Reminder",
+      "description": "Timed personal reminder with trigger and completion state.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dueAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "repeat": {
+          "type": "string",
+          "enum": ["none", "daily", "weekly"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "triggered": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["voice", "manual", "agent"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "dueAt", "repeat", "completed", "triggered", "source", "createdAt", "updatedAt"]
+    },
+    "WorkspaceAutomation": {
+      "title": "Workspace Automation",
+      "description": "User-defined scheduled AI workflow and latest execution output.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "intervalMinutes": {
+          "type": "number"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "lastRunAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastOutput": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "schedule", "prompt", "enabled", "createdAt", "updatedAt"]
+    },
+    "WorkspaceConversation": {
+      "title": "Workspace Conversation",
+      "description": "Bounded chat thread synced across user devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "messageCount": {
+          "type": "number"
+        },
+        "latestSnippet": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "messages": {
+          "type": "array",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "messageCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspaceProfile" },
+      "description": "Private per-user SAMAY settings, profile, and cloud sync anchor."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/WorkspaceProject" },
+      "description": "Per-user projects synced across devices."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMemory" },
+      "description": "Per-user 5-layer memory entries."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/WorkspaceReminder" },
+      "description": "Per-user timed reminders."
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/WorkspaceAutomation" },
+      "description": "Per-user scheduled AI automation workflows."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/WorkspaceConversation" },
+      "description": "Per-user bounded conversation summaries and synced messages."
+    }
+  }
+}
